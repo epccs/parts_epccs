@@ -1,10 +1,10 @@
-# Inventree 1.0.x Developer mode on Ubuntu 24.04
+# Inventree 1.7.x Developer mode on Ubuntu 26.04
 
-This guide will help you Install Inventree 1.x in Developer mode on Ubuntu 24.04 (<http://dev-inventree.local>). In Dev mode media content is served directly from a Django webserver so that changes can be looked at in real time, but this is not considered safe for production. I run this on a small private network behinde a NAT box that only I have access to.
+This guide will help you Install Inventree 1.x in Developer mode on Ubuntu 26.04 (<http://dev-inventree.local>). In Dev mode media content is served directly from a Django webserver so that changes can be looked at in real time, but this is not considered safe for production. I run this on a small private network behinde a NAT box that only I have access to.
 
 ## Prerequisite Docker
 
-To install Docker on Ubuntu 24.04 desktop, first update the apt package index to use the official Docker repository (in ca-certificates) to allow apt to use a repository over HTTPS
+To install Docker on Ubuntu 26.04 desktop, first update the apt package index to use the official Docker repository (in ca-certificates) to allow apt to use a repository over HTTPS
 
 ```bash
 # Update the apt package index to use the official Docker repository (in ca-certificates) 
@@ -188,27 +188,29 @@ mkdir -p ~/git
 cd ~/git
 git clone --branch stable https://github.com/inventree/InvenTree.git ~/git/InvenTree
 cd ~/git/InvenTree
+DC="sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
 
-# 2. Install Python dependencies
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke install
+# 2. Install Python dependencies 
+$DC run --rm -T inventree-dev-server invoke install
+# -T : run without a TTY added as workaround for the invoke bug... costs interactive prompts... can drop once invoke releases a fixed version
 
 # 3. Run database migrations (ensures schema is up-to-date)
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke migrate
+$DC run --rm -T inventree-dev-server invoke migrate
 
 # 4. Set up test data and default admin user (admin / inventree)
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke dev.setup-test --dev
+$DC run --rm -T inventree-dev-server invoke dev.setup-test --dev
 
 # 5. Install frontend dependencies
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke int.frontend-install
+$DC run --rm -T inventree-dev-server bash -c 'source ~/.nvm/nvm.sh && invoke int.frontend-install'
 
 # 6. Compile frontend translations
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke int.frontend-trans
+$DC run --rm -T inventree-dev-server bash -c 'source ~/.nvm/nvm.sh && invoke int.frontend-trans'
 
 # 7. Build frontend assets
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke int.frontend-build
+$DC run --rm -T inventree-dev-server bash -c 'source ~/.nvm/nvm.sh && invoke int.frontend-build'
 
 # 8. Collect static files
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke static
+$DC run --rm -T inventree-dev-server invoke static
 ```
 
 ### b. Start Containers in detached mode
