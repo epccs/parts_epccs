@@ -1,0 +1,17 @@
+{
+    "name": "Soft Warez",
+    "description": "Software supplier",
+    "website": "",
+    "phone": "",
+    "email": "",
+    "currency": "USD",
+    "contact": "",
+    "link": "",
+    "active": true,
+    "is_customer": false,
+    "is_manufacturer": false,
+    "is_supplier": true,
+    "is_internal": false,
+    "tax_id": "",
+    "addresses": []
+}

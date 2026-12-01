@@ -1,18 +1,17 @@
 {
-    "name": "Vishay_Dale",
+    "name": "Vishay Dale",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "7608 Ryan Prairie, 07211, Gibsonbury, New Mexico, Greenland",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Amandaton",
             "province": "Delaware",
             "country": "Montenegro",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Gibsonbury",
             "province": "New Mexico",
             "country": "Greenland",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

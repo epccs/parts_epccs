@@ -1,18 +1,17 @@
 {
-    "name": "Customer_E",
+    "name": "Customer E",
     "description": "Another company we sell things to",
     "website": "",
     "phone": "",
-    "address": "Hope Street 45, 23861, Wyano, Eritrea",
     "email": "",
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": true,
     "is_manufacturer": false,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Wyano",
             "province": "",
             "country": "Eritrea",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Otranto",
             "province": "",
             "country": "Jordan",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

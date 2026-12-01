@@ -1,0 +1,17 @@
+{
+    "name": "Secondary Company",
+    "description": "Secondary internal company",
+    "website": "",
+    "phone": "",
+    "email": "",
+    "currency": "USD",
+    "contact": "",
+    "link": "",
+    "active": true,
+    "is_customer": false,
+    "is_manufacturer": false,
+    "is_supplier": false,
+    "is_internal": true,
+    "tax_id": "",
+    "addresses": []
+}

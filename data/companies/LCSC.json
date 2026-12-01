@@ -3,16 +3,15 @@
     "description": "Electronic components distributor",
     "website": "https://lcsc.com/",
     "phone": "",
-    "address": "77673 Bishop Turnpike, 74969, North Cheryl, Hawaii, Portugal",
     "email": "",
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": false,
     "is_supplier": true,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Port Jeffreyton",
             "province": "Maryland",
             "country": "New Caledonia",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "North Cheryl",
             "province": "Hawaii",
             "country": "Portugal",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

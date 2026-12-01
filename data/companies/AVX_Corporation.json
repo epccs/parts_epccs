@@ -1,18 +1,17 @@
 {
-    "name": "AVX_Corporation",
+    "name": "AVX Corporation",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "Surf Avenue 9, 16825, Albany, Bahamas",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Albany",
             "province": "",
             "country": "Bahamas",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

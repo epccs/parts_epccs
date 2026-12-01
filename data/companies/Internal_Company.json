@@ -1,0 +1,33 @@
+{
+    "name": "Internal Company",
+    "description": "Primary internal copmany",
+    "website": "",
+    "phone": "",
+    "email": "",
+    "currency": "USD",
+    "contact": "",
+    "link": "",
+    "active": true,
+    "is_customer": false,
+    "is_manufacturer": false,
+    "is_supplier": false,
+    "is_internal": true,
+    "tax_id": "",
+    "addresses": [
+        {
+            "title": "Primary Internal Address",
+            "primary": true,
+            "line1": "123 Avenue Street",
+            "line2": "",
+            "postal_code": "1234",
+            "postal_city": "Reegawn",
+            "province": "Prawvence",
+            "country": "Australia",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        }
+    ]
+}

@@ -1,182 +1,142 @@
 #!/usr/bin/env python3
 # file name: json2inv-companies.py
-# version: 2025-11-09-v2  # Updated for full address import
+# version: 2026-12-01-v3
 # --------------------------------------------------------------
-# Import companies + all addresses from data/companies/*.json -> InvenTree
-#
-# * CLI glob patterns (e.g. "Customer_?.json", "Bourns_Inc.json")
-# * No arguments: import **all** JSON files (equivalent to "*.json")
-# * Skips duplicates (checks by exact name)
-# * Compatible with inv-companies2json.py export
-#
+# Import companies + addresses from data/companies/*.json -> InvenTree
+# * Company name comes from the JSON "name" (not the file name)
+# * Existing companies are matched by exact name, falling back to the sanitized form
+#   (older JSON files stored 'Bourns_Inc' for 'Bourns Inc.'), so re-runs do not duplicate
+# * Default: create missing companies (with their addresses); existing ones are left alone
+# * --update: also bring existing companies in line with the JSON (changed fields,
+#   missing/changed addresses). Addresses on the server but not in the JSON are reported, not deleted.
+# * --dry-run shows what would be created/changed without writing to the server
+# --------------------------------------------------------------
 # example usage:
-# python3 ./api/json2inv-companies.py "Customer_?.json"
+# python3 ./api/json2inv-companies.py --dry-run          # show what would happen (all files)
+# python3 ./api/json2inv-companies.py                    # create missing companies
+# python3 ./api/json2inv-companies.py --update           # create missing + update existing
+# python3 ./api/json2inv-companies.py "Customer_?"       # Customer_A .. Customer_E
 # python3 ./api/json2inv-companies.py "Bourns_Inc.json"
-# python3 ./api/json2inv-companies.py # all
-# python3 ./api/json2inv-companies.py "*.json"
 # --------------------------------------------------------------
-# if debugging is needed: https://grok.com/share/c2hhcmQtMw%3D%3D_5cacf023-0403-4114-82c1-8decc20f700a
-import requests
-import json
-import os
-import glob
 import argparse
-# ----------------------------------------------------------------------
-# API endpoint & auth
-# ----------------------------------------------------------------------
-BASE_URL = os.getenv("INVENTREE_URL")
-if BASE_URL:
-    BASE_URL = BASE_URL.rstrip("/") + "/api/company/"
-    ADDRESS_URL = BASE_URL.rstrip("/") + "/address/"
-else:
-    BASE_URL = None
-    ADDRESS_URL = None
-TOKEN = os.getenv("INVENTREE_TOKEN")
-HEADERS = {
-    "Authorization": f"Token {TOKEN}",
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-}
-# ----------------------------------------------------------------------
-# Helper: check if company exists (by exact name)
-# ----------------------------------------------------------------------
-def check_company_exists(name):
-    """Return list of matching companies (or empty list)."""
-    print(f"DEBUG: Checking if company '{name}' exists")
-    params = {"name": name}
-    try:
-        r = requests.get(BASE_URL, headers=HEADERS, params=params)
-        print(f"DEBUG: Company check status {r.status_code}")
-        if r.status_code != 200:
-            raise Exception(f"Check failed: {r.status_code} – {r.text}")
-        data = r.json()
-        results = data.get("results", data) if isinstance(data, dict) else data
-        print(f"DEBUG: Found {len(results)} matches")
-        return results
-    except requests.RequestException as e:
-        raise Exception(f"Network error checking company: {e}")
-# ----------------------------------------------------------------------
-# Import addresses for a newly created company
-# ----------------------------------------------------------------------
-def import_addresses(new_pk, addresses):
-    """Create addresses for the new company PK."""
-    imported_addresses = 0
-    for addr in addresses:
-        # Allowed writable fields for address
-        allowed_addr = [
-            "title", "primary", "line1", "line2", "postal_code", "postal_city",
-            "province", "country", "shipping_notes", "internal_shipping_notes", "link"
-        ]
-        payload = {k: addr.get(k) for k in allowed_addr if k in addr}
-        payload["company"] = new_pk
-        print(f"DEBUG: Address payload ? {payload}")
-        try:
-            r = requests.post(ADDRESS_URL, headers=HEADERS, json=payload)
-            print(f"DEBUG: POST address ? {r.status_code}")
-            if r.status_code != 201:
-                raise Exception(f"Address create failed: {r.text}")
-            new_addr = r.json()
-            print(f"DEBUG: Created address '{new_addr['title']}' (PK {new_addr['pk']}) for company {new_pk}")
-            imported_addresses += 1
-        except requests.RequestException as e:
-            print(f"ERROR: Network error creating address: {e}")
-    return imported_addresses
-# ----------------------------------------------------------------------
-# Import one company from a JSON file (now includes addresses)
-# ----------------------------------------------------------------------
-def import_company(filepath):
-    """Read JSON, validate, create company, then import addresses."""
-    print(f"DEBUG: Importing {filepath}")
-    try:
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
-    except Exception as e:
-        raise Exception(f"Failed to read {filepath}: {e}")
-    if isinstance(data, list):
-        data = data[0]
-    # Allowed writable fields for company
-    allowed = [
-        "name", "description", "website", "address", "phone", "email",
-        "contact", "currency", "is_supplier", "is_manufacturer", "is_customer"
-    ]
-    payload = {k: data.get(k) for k in allowed if k in data}
-    if not payload.get("name"):
-        print("DEBUG: Skipping – no name")
-        return None
-    print(f"DEBUG: Company payload -> {payload}")
-    # Skip if already exists
-    existing = check_company_exists(payload["name"])
-    if existing:
-        pk = existing[0]["pk"]
-        print(f"DEBUG: Company already exists (PK {pk}) – skipping")
-        return pk
-    # Create company
-    try:
-        r = requests.post(BASE_URL, headers=HEADERS, json=payload)
-        print(f"DEBUG: POST company -> {r.status_code}")
-        if r.status_code != 201:
-            raise Exception(f"Create failed: {r.text}")
-        new = r.json()
-        new_pk = new["pk"]
-        print(f"DEBUG: Created company '{new['name']}' (PK {new_pk})")
-        # Import addresses if present
-        addresses = data.get("addresses", [])
-        if addresses:
-            imported_addrs = import_addresses(new_pk, addresses)
-            print(f"DEBUG: Imported {imported_addrs} addresses for company {new_pk}")
-        return new_pk
-    except requests.RequestException as e:
-        raise Exception(f"Network error creating company: {e}")
-# ----------------------------------------------------------------------
-# CLI + glob handling
-# ----------------------------------------------------------------------
+
+from inv_common import (
+    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_FIELDS,
+    ApiError, CompanyIndex, InvenTreeAPI, address_key, load_company_files, norm,
+    sanitize_filename, set_verbose,
+)
+
+
+def company_payload(data: dict) -> dict:
+    payload = {k: data[k] for k in COMPANY_FIELDS if k in data}
+    if not payload.get("currency"):
+        payload.pop("currency", None)  # let the server use its default currency
+    return payload
+
+
+def address_payload(addr: dict) -> dict:
+    return {k: addr[k] for k in ADDRESS_FIELDS if k in addr}
+
+
+def sync_addresses(api, company_pk, json_addrs, server_addrs, dry_run, label) -> int:
+    """Create/patch addresses so the server has every address in the JSON. Returns # of changes."""
+    changes = 0
+    remaining = list(server_addrs)
+    # create primary last, so it ends up primary even if the server flips others
+    for addr in sorted(json_addrs, key=lambda a: bool(a.get("primary"))):
+        key = address_key(addr)
+        match = next((s for s in remaining if address_key(s) == key), None)
+        payload = address_payload(addr)
+        if match is None:
+            changes += 1
+            print(f"  {'would add' if dry_run else 'add'} address '{addr.get('title')}' ({addr.get('line1')}) to {label}")
+            if not dry_run:
+                api.post(ADDRESS_API, {**payload, "company": company_pk})
+            continue
+        remaining.remove(match)
+        diff = {k: v for k, v in payload.items() if norm(v) != norm(match.get(k))}
+        if diff:
+            changes += 1
+            print(f"  {'would update' if dry_run else 'update'} address '{addr.get('title')}' of {label}: {sorted(diff)}")
+            if not dry_run:
+                api.patch(f"{ADDRESS_API}{match['pk']}/", diff)
+    for extra in remaining:
+        print(f"  note: server address '{extra.get('title')}' ({extra.get('line1')}) of {label} "
+              f"is not in the JSON (left as is)")
+    return changes
+
+
 def main():
-    parser = argparse.ArgumentParser(
-        description="Import InvenTree companies from data/companies/*.json"
-    )
-    parser.add_argument(
-        "patterns", nargs="*",
-        help="Glob patterns (e.g. 'Customer_?.json'). Default: all *.json"
-    )
+    parser = argparse.ArgumentParser(description="Import InvenTree companies from data/companies/*.json")
+    parser.add_argument("patterns", nargs="*",
+                        help="Glob patterns for file names or company names (e.g. 'Customer_?.json'). Default: all")
+    parser.add_argument("--update", action="store_true",
+                        help="Also update existing companies (fields and addresses) to match the JSON")
+    parser.add_argument("--dry-run", action="store_true", help="Show what would be done; change nothing")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Print every API request")
     args = parser.parse_args()
-    if not TOKEN:
-        raise Exception("INVENTREE_TOKEN not set")
-    if not BASE_URL:
-        raise Exception("INVENTREE_URL not set")
-    print(f"DEBUG: Using BASE_URL: {BASE_URL}")
-    dirname = "data/companies"
-    if not os.path.isdir(dirname):
-        raise FileNotFoundError(f"{dirname} not found")
-    # ------------------------------------------------------------------
-    # Resolve files
-    # ------------------------------------------------------------------
-    files = []
-    for pat in args.patterns or ["*.json"]:
-        full = os.path.join(dirname, pat)
-        matches = glob.glob(full, recursive=False)
-        files.extend(matches)
-    # Fallback: treat args as literal filenames
+    set_verbose(args.verbose)
+
+    files = load_company_files(args.patterns)
     if not files:
-        for pat in args.patterns:
-            fp = os.path.join(dirname, pat)
-            if os.path.isfile(fp) and fp.endswith(".json"):
-                files.append(fp)
-    files = sorted(set(f for f in files if f.endswith(".json")))
-    print(f"DEBUG: {len(files)} files to import")
-    if not files:
-        print("DEBUG: No JSON files found – exiting")
+        print("No matching JSON files in data/companies")
         return
-    # ------------------------------------------------------------------
-    # Import loop
-    # ------------------------------------------------------------------
-    imported = 0
-    for f in files:
+    api = InvenTreeAPI()
+    print(f"Server: {api.base}   {len(files)} files" + ("   (dry run)" if args.dry_run else ""))
+    index = CompanyIndex(api.get_all(COMPANY_API))
+    server_addrs: dict[int, list] = {}
+    for a in api.get_all(ADDRESS_API):
+        server_addrs.setdefault(a["company"], []).append(a)
+
+    counts = {"created": 0, "updated": 0, "unchanged": 0, "skipped": 0, "failed": 0}
+    for path, data in files:
+        name = data["name"]
+        json_addrs = data.get("addresses") or []
         try:
-            pk = import_company(f)
-            if pk:
-                imported += 1
-        except Exception as e:
-            print(f"ERROR: {e}")
-    print(f"SUMMARY: Imported {imported} companies")
+            existing = index.find(name)
+            if existing is None:
+                print(f"{'would create' if args.dry_run else 'create'} '{name}' ({path.name}, {len(json_addrs)} addresses)")
+                if args.dry_run:
+                    new_pk = None
+                else:
+                    new = api.post(COMPANY_API, company_payload(data))
+                    index.add(new)
+                    new_pk = new["pk"]
+                sync_addresses(api, new_pk, json_addrs, [], args.dry_run, name)
+                counts["created"] += 1
+                continue
+
+            label = f"'{existing['name']}' (pk {existing['pk']})"
+            if existing["name"] != name:
+                print(f"note: {path.name} name '{name}' matched server company {label}")
+            if not args.update:
+                counts["skipped"] += 1
+                continue
+            payload = company_payload(data)
+            diff = {k: v for k, v in payload.items() if norm(v) != norm(existing.get(k))}
+            if "name" in diff and sanitize_filename(existing["name"]) == name:
+                # an old sanitized name must not overwrite the real name on the server
+                diff.pop("name")
+            changed = bool(diff)
+            if diff:
+                print(f"{'would update' if args.dry_run else 'update'} {label}: {sorted(diff)}")
+                if not args.dry_run:
+                    api.patch(f"{COMPANY_API}{existing['pk']}/", diff)
+            n = sync_addresses(api, existing["pk"], json_addrs, server_addrs.get(existing["pk"], []),
+                               args.dry_run, label)
+            changed = changed or bool(n)
+            counts["updated" if changed else "unchanged"] += 1
+        except ApiError as e:
+            counts["failed"] += 1
+            print(f"ERROR: {path.name}: {e}")
+
+    print("SUMMARY: " + ", ".join(f"{v} {k}" for k, v in counts.items() if v or k in ("created", "failed"))
+          + ("   (existing companies not checked; use --update)" if counts["skipped"] else "")
+          + ("   (dry run, nothing changed)" if args.dry_run else ""))
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ApiError as e:
+        raise SystemExit(f"ERROR: {e}")

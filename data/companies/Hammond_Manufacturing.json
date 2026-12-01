@@ -1,18 +1,17 @@
 {
-    "name": "Hammond_Manufacturing",
+    "name": "Hammond Manufacturing",
     "description": "Manufacturers of electronic enclosures, project boxes",
     "website": "https://www.hammfg.com/",
     "phone": "",
-    "address": "368 Todd Flat Apt. 519, 78447, West Darren, Louisiana, United States of America",
     "email": "",
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "East Mary",
             "province": "Alaska",
             "country": "Sudan",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "West Darren",
             "province": "Louisiana",
             "country": "United States of America",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

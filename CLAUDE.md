@@ -46,6 +46,11 @@ Priority 1 (needed before syncing dev -> prod):
 1. **Names altered on round-trip.** Pull writes the sanitized filename form into JSON (`' '`->`_`, `.`->`,`;
    categories drop `.`), and push uses it as the real name. Store the real `name` / category `pathstring`
    in JSON; sanitize only for file/dir paths. Push should take names from JSON, not from filenames/dirs.
+   - Companies: DONE 2026-12-01 (`data/companies` re-exported from dev with real names).
+   - Parts: still sanitized, incl. `supplier_name` / `manufacturer_name` in part JSON. Until fixed, do NOT push
+     parts to an instance with real-named companies: `json_to_inv-parts.py` get-or-creates companies by name and
+     would create duplicates like `Panasonic_Electronic_Components`. Fix pull+push together and re-pull from dev;
+     reuse `CompanyIndex` (exact name, sanitized fallback) from `api/inv_common.py` for the company lookup.
 2. **Revisions with `.` break filename parsing.** `parse_filename` uses `rsplit(".", 1)` but
    `sanitize_revision` doesn't replace `.`. Fix (e.g. read name/revision from JSON content, or escape `.` in revision).
 3. **Possible duplicate parts on re-push.** Existing-part match compares `p.get("IPN", "")` to `""`;
@@ -67,8 +72,12 @@ Priority 3 (cleanup):
 8. Pull: reuse `all_parts` for BOM sub-parts instead of one GET per BOM line.
 9. Push: create categories from `category.json` (description, icon, default keywords), not just dir names.
 10. Allow running from any cwd (resolve `data/` relative to the script / repo root).
+    Done for the company scripts via `api/inv_common.py` (also URL normalising, timeouts, pagination,
+    `--dry-run`, `-v`); move the parts/category scripts onto it.
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
+15. **Company contacts.** Not exported/imported (dev has ~2 per company). Add to `inv-companies2json.py` /
+    `json2inv-companies.py` (`/api/company/contact/`: name, phone, email, role), same pattern as addresses.
 
 ## TODO — server (inventree.local)
 

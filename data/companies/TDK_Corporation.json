@@ -1,18 +1,17 @@
 {
-    "name": "TDK_Corporation",
+    "name": "TDK Corporation",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "7282 Ashley Radial Apt. 869, 08612, Lake Curtistown, Pennsylvania, Monaco",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Port Darren",
             "province": "Georgia",
             "country": "Netherlands",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Lake Curtistown",
             "province": "Pennsylvania",
             "country": "Monaco",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

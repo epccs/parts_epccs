@@ -1,18 +1,17 @@
 {
-    "name": "Stackpole_Electronics_Inc",
+    "name": "Stackpole Electronics Inc",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "Tompkins Place 29, 10469, Camas, Congo",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Camas",
             "province": "",
             "country": "Congo",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

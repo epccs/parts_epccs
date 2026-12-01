@@ -1,0 +1,17 @@
+{
+    "name": "AMASS",
+    "description": "High current connectors",
+    "website": "https://www.amassconnectors.com/",
+    "phone": "",
+    "email": "",
+    "currency": "USD",
+    "contact": "",
+    "link": "",
+    "active": true,
+    "is_customer": false,
+    "is_manufacturer": true,
+    "is_supplier": true,
+    "is_internal": false,
+    "tax_id": "",
+    "addresses": []
+}

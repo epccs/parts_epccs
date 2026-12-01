@@ -3,16 +3,15 @@
     "description": "DigiKey Electronics",
     "website": "https://www.digikey.com/",
     "phone": "",
-    "address": "04964 Cox View Suite 815, 94832, Wesleyport, Delaware, Bolivia",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": false,
     "is_supplier": true,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "West Robert",
             "province": "Rhode Island",
             "country": "United Kingdom",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Wesleyport",
             "province": "Delaware",
             "country": "Bolivia",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

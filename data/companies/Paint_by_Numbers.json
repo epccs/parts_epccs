@@ -1,18 +1,17 @@
 {
-    "name": "Paint_by_Numbers",
+    "name": "Paint by Numbers",
     "description": "Supplier of high quality paint",
     "website": "",
     "phone": "",
-    "address": "Orient Avenue 59, 18609, Corinne, Alabama, France, Metropolitan",
     "email": "",
     "currency": "EUR",
     "contact": "Pippy Painter",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": false,
     "is_supplier": true,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Corinne",
             "province": "Alabama",
             "country": "France, Metropolitan",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

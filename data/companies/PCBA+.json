@@ -3,16 +3,15 @@
     "description": "PCB assembly house",
     "website": "",
     "phone": "",
-    "address": null,
     "email": "",
     "currency": "EUR",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": false,
     "is_supplier": true,
+    "is_internal": false,
     "tax_id": "",
     "addresses": []
 }

@@ -1,18 +1,17 @@
 {
-    "name": "W\u00fcrth_Elektronik",
+    "name": "Würth Elektronik",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "3741 Miller Circles Apt. 762, 73742, New Adrianside, Mississippi, Turkey",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "North Benjamintown",
             "province": "Delaware",
             "country": "Yemen",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "New Adrianside",
             "province": "Mississippi",
             "country": "Turkey",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

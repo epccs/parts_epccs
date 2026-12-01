@@ -1,18 +1,17 @@
 {
-    "name": "Panasonic_Electronic_Components",
+    "name": "Panasonic Electronic Components",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "Belvidere Street 51, 21202, Dola, Liberia",
     "email": "",
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Dola",
             "province": "",
             "country": "Liberia",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

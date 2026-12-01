@@ -3,16 +3,15 @@
     "description": "Supplier of wire",
     "website": "",
     "phone": "",
-    "address": "Preston Court 80, 4462, Manila, Russian Federation",
     "email": "",
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": false,
     "is_supplier": true,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Manila",
             "province": "",
             "country": "Russian Federation",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Weedville",
             "province": "",
             "country": "Turkmenistan",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

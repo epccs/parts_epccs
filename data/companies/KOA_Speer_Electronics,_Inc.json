@@ -1,18 +1,17 @@
 {
-    "name": "KOA_Speer_Electronics,_Inc",
+    "name": "KOA Speer Electronics, Inc.",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "Norfolk Street 33, Supplementary address, 16669, Bergoo, Gabon",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Bergoo",
             "province": "",
             "country": "Gabon",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
@@ -37,6 +38,8 @@
             "postal_city": "Finderne",
             "province": "",
             "country": "France",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

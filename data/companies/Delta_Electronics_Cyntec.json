@@ -1,18 +1,17 @@
 {
-    "name": "Delta_Electronics_Cyntec",
+    "name": "Delta Electronics/Cyntec",
     "description": "",
     "website": "",
     "phone": "",
-    "address": "Metropolitan Avenue 44, 3117, Esmont, Saint Lucia",
     "email": null,
     "currency": "USD",
     "contact": "",
     "link": "",
-    "image": "",
     "active": true,
     "is_customer": false,
     "is_manufacturer": true,
     "is_supplier": false,
+    "is_internal": false,
     "tax_id": "",
     "addresses": [
         {
@@ -24,6 +23,8 @@
             "postal_city": "Esmont",
             "province": "",
             "country": "Saint Lucia",
+            "phone": "",
+            "email": "",
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""

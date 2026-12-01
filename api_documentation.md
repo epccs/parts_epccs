@@ -26,72 +26,84 @@ and deleting data using JSON files in `data/companies` and `data/parts`.
 
 ## Scripts Overview
 
+### Company scripts (common to all three)
+
+- Shared code is in `api/inv_common.py` (URL/token, requests with timeouts, pagination, file names).
+- Can be run from any directory; `data/` is found relative to the script (`<repo>/data/companies`).
+- `INVENTREE_URL` works with or without a trailing `/`.
+- The JSON stores the real company `name` (e.g. `"Bourns Inc."`); only the file name is sanitized
+  (`Bourns_Inc.json`: spaces -> `_`, dots removed, `<>:"/\|?*` -> `_`).
+- Glob patterns match (case-insensitive) the file name or the real name; a `.json` suffix is optional.
+- Companies on the server are matched by exact name, falling back to the sanitized form, so JSON files
+  from older versions (which stored `"Bourns_Inc"`) still match `Bourns Inc.` instead of creating a duplicate.
+- `--dry-run` on every script shows what would happen without changing the server or files.
+- `-v` / `--verbose` prints every API request.
+- Contacts are not exported/imported yet (see TODO in `CLAUDE.md`).
+
 ### 1. inv-companies2json.py
 
-Exports companies from InvenTree to JSON files in `data/companies`.
-
-Usage:
+Exports companies + addresses from InvenTree to `data/companies/*.json`.
 
 ```bash
-python3 ./api/inv-companies2json.py
+python3 ./api/inv-companies2json.py [glob_pattern...] [--dry-run] [--prune] [-v]
 ```
 
-- Output: Creates JSON files (e.g., `data/companies/Customer_A.json`) with sanitized names.
-- - Export InvenTree companies -> data/companies/*.json
-- - CLI glob patterns (e.g. "Customer_?", "DigiKey")
-- - Matches sanitized company name (spaces to `_`, dots removed, `image` set to `""`)
-- - Strips .json from file name pattern automatically
-- - Compatible with json2inv-companies.py import script
-
-- Example:
+- Writes only files whose content changed and reports each as `new` / `changed`; the summary counts unchanged ones.
+- A full export (no patterns) lists JSON files with no matching company on the server as `stale`;
+  `--prune` deletes them.
+- Two companies whose names sanitize to the same file name get `-<pk>` appended to the second file name.
+- Examples:
 
   ```bash
-  # Export data/companies/Bourns_Inc.json with data from Inventree (sanitized "name": "Bourns Inc")
-  python3 ./api/inv-companies2json.py "Bourns_Inc"
-  # Export all InvenTree companies to data/companies/*.json after sanitizing company name
-  python3 ./api/inv-companies2json.py
+  python3 ./api/inv-companies2json.py --dry-run     # what would change
+  python3 ./api/inv-companies2json.py               # export all
+  python3 ./api/inv-companies2json.py "Customer_?"  # Customer A .. Customer E
+  python3 ./api/inv-companies2json.py "Bourns*"     # Bourns Inc. -> Bourns_Inc.json
   ```
 
 ### 2. json2inv-companies.py
 
-Imports companies from JSON files in `data/companies` to InvenTree.
-
-Usage:
+Imports companies + addresses from `data/companies/*.json` into InvenTree.
 
 ```bash
-python3 ./api/json2inv-companies.py [glob_pattern...] [--force]
+python3 ./api/json2inv-companies.py [glob_pattern...] [--update] [--dry-run] [-v]
 ```
 
-- Arguments:
-  - `glob_pattern`: Optional glob patterns (e.g., `Customer_?.json`, `Bourns_Inc.json`).
-    Defaults to `*.json`.
-  - `--force`: (Not implemented) Could overwrite existing companies.
+- Default: creates companies that do not exist (with their addresses); existing companies are skipped.
+- `--update`: also makes existing companies match the JSON: changed fields are PATCHed, missing addresses
+  are added, changed addresses are PATCHed. Addresses on the server that are not in the JSON are reported,
+  not deleted. Addresses are matched on title + street/city/province/country (titles alone repeat).
 - Examples:
 
   ```bash
-  python3 ./api/json2inv-companies.py "Customer_?.json"  # Imports Customer_A, Customer_B, etc.
-  python3 ./api/json2inv-companies.py "Bourns_Inc.json"  # Imports single company
-  python3 ./api/json2inv-companies.py                    # Imports all companies
+  python3 ./api/json2inv-companies.py --dry-run          # what would be created
+  python3 ./api/json2inv-companies.py                    # create all missing companies
+  python3 ./api/json2inv-companies.py --update --dry-run # what would change on existing ones
+  python3 ./api/json2inv-companies.py "Customer_?.json"  # Customer A .. Customer E
   ```
 
 ### 3. rm-inv-companies.py
 
-Deletes companies from InvenTree based on JSON files in `data/companies`.
-
-Usage:
+Deletes the InvenTree companies named by JSON files in `data/companies`.
 
 ```bash
-python3 ./api/rm-inv-companies.py [glob_pattern...] [--remove-json]
+python3 ./api/rm-inv-companies.py glob_pattern... [--dry-run] [--clean-dependencies] [--remove-json] [--yes] [-v]
 ```
 
-- Arguments:
-  - `glob_pattern`: Glob patterns (e.g., `Customer_?.json`, `*.json`).
-  - `--remove-json`: Deletes JSON files after successful deletion from InvenTree.
+- Patterns are required (use `"*"` for all).
+- Deleting a company in InvenTree 1.x also deletes (cascade) its addresses, contacts, supplier parts
+  (+ price breaks) and manufacturer parts. Purchase/sales/return orders are kept but lose their company link.
+  The script counts these for each company and shows them.
+- Companies with supplier parts, manufacturer parts or orders are BLOCKED unless `--clean-dependencies`
+  is given. The script never deletes orders itself.
+- Asks once (type `YES`) before deleting; `--yes` skips the question.
+- `--remove-json` deletes the JSON file of each company that was deleted.
 - Examples:
 
   ```bash
-  python3 ./api/rm-inv-companies.py "Customer_?.json" --remove-json  # Deletes Customer_A, Customer_B, etc., and their JSON files
-  python3 ./api/rm-inv-companies.py "*.json"                        # Deletes all companies
+  python3 ./api/rm-inv-companies.py "*" --dry-run                       # what would be deleted / blocked
+  python3 ./api/rm-inv-companies.py "Customer_?.json"                   # deletes them if nothing blocks
+  python3 ./api/rm-inv-companies.py "Bourns_Inc.json" --clean-dependencies
   ```
 
 ### 4. inv-parts2json.py
@@ -180,6 +192,8 @@ python3 ./api/rm-inv-categories.py [glob_pattern...] [--remove-json]
 ## Notes
 
 - Sanitization: Company and part names have spaces replaced with `_`, dots removed (companies) or replaced with `,` (parts). Categories use `_` for spaces.
+  Company JSON now keeps the real name (sanitized only in the file name); parts/categories still store the
+  sanitized form (TODO #1), including the `supplier_name` / `manufacturer_name` references to companies.
 - Safety: Test on a non-production instance, as deletions are irreversible. Use `--remove-json` cautiously.
 - Verification: After running scripts, verify results in the InvenTree web interface or via API:
 
