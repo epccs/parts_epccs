@@ -1,13 +1,14 @@
-# Inventree 1.x on Ubuntu 25.04
+# Inventree 1.x on Ubuntu 26.04
 
-This guide will help you Install Inventree 1.x on Ubuntu 24.04, (also seems to work on 25.10).
+This guide will help you Install Inventree 1.x on Ubuntu 26.04 (earlier versions of it were used on 24.04, 25.04 and 25.10).
+Last fresh install on `inventree.local`: 2026-12-01, InvenTree 1.7.5 (stable), Docker 29.10.1, Ubuntu 26.04.
 
 - ToDo: https is not working.
 - ToDo: email is not working (SMTP fail)
 
 ## Prerequisite Docker
 
-To install Docker on Ubuntu 25.04 desktop, first update the apt package index to use the official Docker repository (in ca-certificates) to allow apt to use a repository over HTTPS
+To install Docker on Ubuntu 26.04 desktop, first update the apt package index to use the official Docker repository (in ca-certificates) to allow apt to use a repository over HTTPS
 
 ```bash
 # Update the apt package index to use the official Docker repository (in ca-certificates) 
@@ -25,17 +26,26 @@ sudo apt-get update
 apt show docker-ce -a
 # now we are cooking, just need to install the official Docker packages
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+# add user to docker group so docker commands do not need sudo (also lets scripts/Claude run docker over ssh)
+sudo usermod -aG docker rsutherland
+exit
+# log back in so the change takes (check that the docker group is listed)
+groups
+docker ps
 # Verify Docker Installation
-sudo docker run hello-world
+docker run --rm hello-world
 ```
+
+Note: membership in the `docker` group is equivalent to root on the host, fine for a single-admin server.
+The rest of this guide runs `docker` without `sudo`.
 
 if somthing is wrong this is how to nuke docker
 
 ```bash
 apt list --installed docker-ce docker-ce-cli containerd.io
 docker version
-# the latest atm is 28.3.3
-sudo docker container ls
+# the latest atm is 29.10.1
+docker container ls
 # That should tell you what is going to stop, and this will stop the current Docker.
 service docker.socket stop
 service docker stop
@@ -252,6 +262,14 @@ INVENTREE_DB_PASSWORD=not-a-real-password  # @GitGuardian this is an example
 # ...
 ```
 
+Notes on `.env`:
+
+- `.env` is tracked in the InvenTree repo, so your edits show as a local modification and can conflict when upstream
+  changes the template (see Update). Keep a copy outside the repo, e.g. `cp .env ~/inventree.env.bak`.
+- The default `INVENTREE_EXT_VOLUME=./inventree-data` puts all persistent data (pgdb, media, static, caddy, backup,
+  config.yaml, secret_key.txt) in `~/git/InvenTree/contrib/container/inventree-data/`, owned by root.
+  This is what `inventree.local` actually uses; the `~/inventree-data` plan in the storage section above is not in use.
+
 InvenTree requires email settings for notifications (e.g., user invites, alerts). Configure these in the `.env` file. I am going to use a gmail account.
 
 Important:
@@ -293,49 +311,76 @@ sudo systemctl restart avahi-daemon
 
 ```bash
 cd ~/git/InvenTree/contrib/container/
-# with .env set up init the database
-sudo docker compose run --rm inventree-server invoke update
+docker compose pull
+docker compose up -d inventree-db inventree-cache
+# wait until postgres accepts connections
+until docker compose exec inventree-db pg_isready >/dev/null 2>&1; do sleep 2; done
+# with .env set up init the database (migrations, static files, plugins, admin user from .env).
+# Takes ~5-10 min on this box; --rm cleans up the temporary container.
+docker compose run --rm inventree-server invoke update
 ```
 
 ### e. Start Containers
 
 ```bash
-sudo docker compose up -d
-curl -v -L http://inventree.local
+docker compose up -d
+docker compose ps
+# the API root reports the running version
+curl -s http://inventree.local/api/ | head -c 200
 ```
 
 ### f. Update Containers
 
+Back up first, then update the repo (compose file, Caddyfile, `.env` template) before pulling images.
+
 ```bash
 cd ~/git/InvenTree/contrib/container/
-sudo docker compose pull
-sudo docker compose down
-sudo docker compose up -d inventree-db inventree-cache
-# wait for a while (~10 sec, slow system needs more, use top or htop.) Use --rm to clean up the temporary container
-sudo docker compose run --rm inventree-server invoke update
-# wait for migrations, Static file collection, plugin updates.  
-sudo docker compose up -d
-curl -v -L http://inventree.local
+docker compose exec inventree-server invoke backup
+cp .env ~/inventree.env.bak
+cd ~/git/InvenTree
+# upstream rebuilds the stable branch, so `git pull` fails with "diverged"; reset to it instead
+git stash
+git fetch
+git reset --hard origin/stable
+git stash pop
+# if .env conflicts: keep your values (site URL, admin, email, DB), keep new upstream settings,
+# remove the <<<<<<< ======= >>>>>>> markers, then:
+#   git restore --staged contrib/container/.env && git stash drop
+cd contrib/container
+# check the postgres image did not change major version (e.g. postgres:17 -> 18);
+# if it did, the old pgdb data dir will not load: backup/restore (invoke export-records/import-records) or nuke.
+grep -nE "image:|INVENTREE_TAG" docker-compose.yml .env
+docker compose pull
+docker compose down
+docker compose up -d inventree-db inventree-cache
+until docker compose exec inventree-db pg_isready >/dev/null 2>&1; do sleep 2; done
+docker compose run --rm inventree-server invoke update
+docker compose up -d
+curl -s http://inventree.local/api/ | head -c 200
 ```
 
 ### g. Stop Containers
 
 ```bash
-sudo docker compose down
+docker compose down
 ```
 
 ### h. Nuke Containers
 
-Development progresses in stages, from time to time a fresh install is needed.
+Development progresses in stages, from time to time a fresh install is needed (done 2026-12-01 going from 1.2.3 to 1.7.5,
+since the instance only had demo data; parts are re-pushed from dev with the `api/` scripts).
 
 ```bash
 cd ~/git/InvenTree/contrib/container
-# Removes associated volumes, including PostgreSQL data, to ensure a clean start
-sudo docker compose down --volumes --rmi all --remove-orphans
-sudo docker system prune
-# Clear the persistent folders [caddy|data|media|pgdata|static|***backup***] to avoid conflicts:
-sudo rm -rf ~/inventree-data
-# probably should update InvenTree repository so the local repo has the latest files
+cp .env ~/inventree.env.bak
+# Removes containers, images and associated volumes
+docker compose down --volumes --rmi all --remove-orphans
+# Clear the persistent data dir (root owned, so delete it from inside a throwaway container instead of sudo)
+docker run --rm -v "$PWD":/w alpine rm -rf /w/inventree-data
+docker volume prune -f
+docker system prune -af
+# update the InvenTree repository (see Update for the stash/reset/.env conflict steps)
 cd ~/git/InvenTree
-git pull
+git stash && git fetch && git reset --hard origin/stable && git stash pop
+# then back to d. (init database) and e. (start)
 ```

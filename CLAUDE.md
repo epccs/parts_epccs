@@ -11,9 +11,11 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - Owner works from a Windows machine (PowerShell / Git Bash); servers are Ubuntu running InvenTree 1.x in Docker.
 - Instances:
   - `dev-inventree.local` — dev install, updated to 1.7.4 (setup: `BACKEND_DEVSETUP_1.x.md`)
-  - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), needs updating
-- SSH: `ssh rsutherland@dev-inventree.local` works with key auth (non-interactive commands only;
-  no interactive `sudo` password prompts or editors from Claude's shell).
+  - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), fresh 1.7.5 install 2026-12-01
+    (empty; to be filled from dev with the scripts). Compose dir `~/git/InvenTree/contrib/container`.
+- SSH: `ssh rsutherland@dev-inventree.local` and `ssh rsutherland@inventree.local` work with key auth
+  (non-interactive commands only; no interactive `sudo` password prompts or editors from Claude's shell).
+  On `inventree.local` rsutherland is in the `docker` group, so `docker compose` works without sudo.
 - Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment and must be run from the repo root
   (they use the relative path `data/parts`).
 - Data in this public repo is from the dev instance's fictitious demo data.
@@ -33,7 +35,7 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - Prefer the live API schema (`<instance>/api/schema/`, browsable API) over memory for field names,
   filters and read-only fields — InvenTree 1.x changed things.
 - Keep changes compatible with existing JSON files in `data/`, or provide a migration step.
-- Order of work: update `inventree.local` (and keep `BACKEND_SETUP_1.x.md` in step) BEFORE the code changes below.
+- Keep `BACKEND_SETUP_1.x.md` / `BACKEND_DEVSETUP_1.x.md` in step with what is done on the servers.
 
 ## TODO — script fixes (from review 2026-11-30)
 
