@@ -22,9 +22,18 @@ sudo apt-get update
 apt show docker-ce -a
 # now we are cooking, just need to install the official Docker packages
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+# add user to docker group so docker commands do not need sudo (also lets scripts/Claude run docker over ssh)
+sudo usermod -aG docker rsutherland
+exit
+# log back in so the change takes (check that the docker group is listed)
+groups
+docker ps
 # Verify Docker Installation
-sudo docker run hello-world
+docker run --rm hello-world
 ```
+
+Note: membership in the `docker` group is equivalent to root on the host, fine for a single-admin machine.
+The rest of this guide runs `docker` without `sudo`.
 
 if somthing is wrong this is how to nuke docker
 
@@ -32,7 +41,7 @@ if somthing is wrong this is how to nuke docker
 apt list --installed docker-ce docker-ce-cli containerd.io
 docker version
 # the latest atm is 28.4.0
-sudo docker container ls
+docker container ls
 # That should tell you what is going to stop, and this will stop the current Docker.
 service docker.socket stop
 service docker stop
@@ -188,7 +197,7 @@ mkdir -p ~/git
 cd ~/git
 git clone --branch stable https://github.com/inventree/InvenTree.git ~/git/InvenTree
 cd ~/git/InvenTree
-DC="sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
+DC="docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
 
 # 2. Install Python dependencies 
 $DC run --rm -T inventree-dev-server invoke install
@@ -217,7 +226,7 @@ $DC run --rm -T inventree-dev-server invoke static
 
 ```bash
 cd ~/git/InvenTree/
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml up -d
+docker compose --project-directory . -f contrib/container/dev-docker-compose.yml up -d
 # default admin user is: admin / inventree
 curl -v -L http://localhost:8000
 ```
@@ -226,75 +235,96 @@ curl -v -L http://localhost:8000
 
 ```bash
 cd ~/git/InvenTree/
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml down
+docker compose --project-directory . -f contrib/container/dev-docker-compose.yml down
 # check logs
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml logs
+docker compose --project-directory . -f contrib/container/dev-docker-compose.yml logs
 ```
 
 ### d. Update Containers
 
-Updates are not working with dev just goto Nuke and remove everything (e.g., Down the docker services, prune, rm -rf InvenTree) then back to Clone form github.
+Updates work without a nuke (1.7.4 -> 1.7.5 on 2026-12-01). Things to know:
+
+- The dev database lives in `~/git/InvenTree/data/` (git-ignored, root owned), inside the repo folder.
+- The containers run as root and bind-mount the repo (`./:/home/inventree`), so build output
+  (`src/frontend/node_modules`, `src/backend/InvenTree/web/static`, `inventree-demo-dataset`) is root owned.
+- `int.frontend-trans` regenerates the tracked `src/frontend/src/locales/*/messages.po` files, so `git status`
+  always shows ~40 modified files. They are generated, not edits: discard them before pulling. (Stashing and
+  re-applying them is what made earlier updates fail with conflicts.)
+
+First see what the update touches; that decides patch vs. bigger update:
 
 ```bash
 cd ~/git/InvenTree
+DC="docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
+git fetch
+git log --oneline HEAD..@{u}
+git diff --name-only HEAD @{u} | grep -E "migrations/|requirements|package.json|yarn.lock|Dockerfile|compose"
+```
 
-# git is using the stable branch (git clone --branch stable) 
-git stash save "Local modifications before sync"
-git fetch origin
-git reset --hard origin/stable
-git stash pop
-git status # show all the output to Grok so you can see any other needed steps, but be ready to nuke and plow
+#### Patch update (nothing from the grep above, other than maybe migrations)
 
-# above did not work 
-git restore --staged .
-git checkout -- .
-git stash drop
-git checkout --track origin/stable
-git pull
+```bash
+cd ~/git/InvenTree
+DC="docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
+# 0. safety: DB + media backup (goes to data/backup), and/or pull JSON with api/inv-parts_to_json.py
+$DC exec inventree-dev-server invoke backup
+# 1. discard generated translation files, then fast-forward
+git checkout -- src/frontend/src/locales
+git pull --ff-only
+# 2. migrations, frontend (translations + build), static files
+$DC run --rm -T inventree-dev-server invoke migrate
+$DC run --rm -T inventree-dev-server bash -c 'source ~/.nvm/nvm.sh && invoke int.frontend-trans && invoke int.frontend-build'
+$DC run --rm -T inventree-dev-server invoke static
+# 3. restart so the bind-mounted Python code reloads, then check the version
+$DC restart
+curl -s http://localhost:8000/api/ | head -c 120
+```
 
-# 1. Stop everything and clear previous build (which can block)
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml down
-sudo rm -rf src/frontend/node_modules
-sudo rm src/frontend/yarn.lock
+Without migrations this can be undone with `git reset --hard <old commit>` and the same steps.
 
-# 2. Pull base images (only postgres, e.g. service inventree-dev-db)
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml pull inventree-dev-db
+#### Bigger update (Dockerfile, requirements, package.json/yarn.lock or compose changed)
 
-# 3. Build the dev (worker and server) image for local use
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml build inventree-dev-worker
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml build inventree-dev-server
+Not yet tried without a nuke; expected steps (back up first, and pull the JSON from dev):
 
-# 4. Start ONLY the database
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml up -d inventree-dev-db
-
-# 5. Wait for DB to be ready
-echo "Waiting for PostgreSQL..."
-until sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml exec inventree-dev-db pg_isready -U pguser -d inventree >/dev/null 2>&1; do
-  sleep 2
-done
-
-# 6. Run update (migrations, frontend, static)
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml run --rm inventree-dev-server invoke update
-
-# 7. Start everything
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml up -d
-curl -v -L http://localhost:8000
+```bash
+cd ~/git/InvenTree
+DC="docker compose --project-directory . -f contrib/container/dev-docker-compose.yml"
+$DC exec inventree-dev-server invoke backup
+$DC down
+git checkout -- src/frontend/src/locales
+git pull --ff-only      # or: git reset --hard origin/stable if upstream rebuilt the branch
+# clear root-owned frontend deps without sudo (throwaway container)
+docker run --rm -v "$PWD/src/frontend":/f alpine rm -rf /f/node_modules
+# check the postgres image did not change major version (old data/ dir will not load if it did)
+grep -n "image:" contrib/container/dev-docker-compose.yml
+$DC pull inventree-dev-db
+$DC build inventree-dev-server inventree-dev-worker
+$DC up -d inventree-dev-db
+until $DC exec inventree-dev-db pg_isready >/dev/null 2>&1; do sleep 2; done
+$DC run --rm -T inventree-dev-server invoke install
+$DC run --rm -T inventree-dev-server invoke migrate
+$DC run --rm -T inventree-dev-server bash -c 'source ~/.nvm/nvm.sh && invoke int.frontend-install && invoke int.frontend-trans && invoke int.frontend-build'
+$DC run --rm -T inventree-dev-server invoke static
+$DC up -d
+curl -s http://localhost:8000/api/ | head -c 120
 ```
 
 ### e. Nuke Containers
 
 Development progresses in stages, from time to time a fresh install is needed.
 
+WARNING: this deletes the dev database (`~/git/InvenTree/data/`) along with the repo folder. Dev is the source of
+the parts data, so first pull it to JSON (`api/inv-parts_to_json.py`) and commit, and/or copy `data/backup` somewhere safe.
+
 ```bash
 cd ~/git/InvenTree/
-# Removes associated volumes, including PostgreSQL data, to ensure a clean start
-sudo docker compose --project-directory . -f contrib/container/dev-docker-compose.yml down --volumes --rmi all --remove-orphans
-sudo docker system prune
-# Dev should run out of the github folder so no need to clear the persistent folders, such as caddy,data,media,pgdata,static to avoid conflicts:
-# sudo rm -rf ~/inventree-data/{caddy,data,media,pgdata,static}
-# probably should update InvenTree repository so the local repo has the latest files
+# Removes containers, images and associated volumes
+docker compose --project-directory . -f contrib/container/dev-docker-compose.yml down --volumes --rmi all --remove-orphans
+docker system prune
+# the repo folder holds root-owned files (data/, node_modules, static, demo dataset);
+# delete it from a throwaway container instead of sudo
 cd ~/git
-sudo rm -rf InvenTree
+docker run --rm -v "$PWD":/g alpine rm -rf /g/InvenTree
 git clone --branch stable https://github.com/inventree/InvenTree.git ~/git/InvenTree
 # other steps found after the previous instance of the above line.
 ```

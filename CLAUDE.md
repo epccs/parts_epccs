@@ -10,13 +10,14 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 
 - Owner works from a Windows machine (PowerShell / Git Bash); servers are Ubuntu running InvenTree 1.x in Docker.
 - Instances:
-  - `dev-inventree.local` — dev install, updated to 1.7.4 (setup: `BACKEND_DEVSETUP_1.x.md`)
+  - `dev-inventree.local` — dev install, updated in place to 1.7.5 on 2026-12-01 (setup: `BACKEND_DEVSETUP_1.x.md`).
+    Its database is in `~/git/InvenTree/data/` (inside the repo folder, so a nuke deletes it).
   - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), fresh 1.7.5 install 2026-12-01
     (empty; to be filled from dev with the scripts). Compose dir `~/git/InvenTree/contrib/container`;
     untracked `docker-compose.override.yml` there sends backups to the Samba-shared HDD.
 - SSH: `ssh rsutherland@dev-inventree.local` and `ssh rsutherland@inventree.local` work with key auth
   (non-interactive commands only; no interactive `sudo` password prompts or editors from Claude's shell).
-  On `inventree.local` rsutherland is in the `docker` group, so `docker compose` works without sudo.
+  On both machines rsutherland is in the `docker` group, so `docker compose` works without sudo.
 - Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment and must be run from the repo root
   (they use the relative path `data/parts`).
 - Data in this public repo is from the dev instance's fictitious demo data.
