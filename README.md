@@ -99,8 +99,3 @@ The python scritps in the /api folder need some environment variables set. The t
 export INVENTREE_TOKEN='your-token'
 export INVENTREE_URL='http://inventree.local/'
 ```
-
-## Some help from AI
-
-- [Grok share - Parts & Categories, Companies](https://grok.com/share/c2hhcmQtMw%3D%3D_601f02d4-222d-4c51-bfcc-f0c03f4112b6)
-- [Grok share - Resolve git merge conflict](https://grok.com/share/c2hhcmQtMw%3D%3D_3f2fb7da-5d90-45d7-b483-9f28a2f9108e)
