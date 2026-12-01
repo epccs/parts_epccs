@@ -59,5 +59,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Mary Green",
+            "phone": "",
+            "email": "mary.green@rohm.com",
+            "role": ""
+        },
+        {
+            "name": "James Reeb",
+            "phone": "",
+            "email": "james.reeb@rohm.com",
+            "role": ""
+        }
     ]
 }

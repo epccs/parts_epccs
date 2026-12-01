@@ -38,6 +38,10 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
   filters and read-only fields — InvenTree 1.x changed things.
 - Keep changes compatible with existing JSON files in `data/`, or provide a migration step.
 - Keep `BACKEND_SETUP_1.x.md` / `BACKEND_DEVSETUP_1.x.md` in step with what is done on the servers.
+- Scripts run on the servers (Windows Python has no `requests`); each server has its own, often stale,
+  `~/git/parts_epccs` checkout. To run uncommitted scripts/data, scp `api/` + the needed `data/` subdir to a
+  scratch dir (e.g. `~/claude-test/`), run from there with `. ~/.profile` for URL/token, then delete it.
+  Always `--dry-run` first; never run deletes against dev (it is the source of the data).
 
 ## TODO — script fixes (from review 2026-11-30)
 
@@ -76,8 +80,7 @@ Priority 3 (cleanup):
     `--dry-run`, `-v`); move the parts/category scripts onto it.
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
-15. **Company contacts.** Not exported/imported (dev has ~2 per company). Add to `inv-companies2json.py` /
-    `json2inv-companies.py` (`/api/company/contact/`: name, phone, email, role), same pattern as addresses.
+15. ~~Company contacts~~ DONE 2026-12-01: exported/imported with the companies (70 on dev, pushed to inventree.local).
 
 ## TODO — server (inventree.local)
 

@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Ethel King",
+            "phone": "",
+            "email": "ethel.king@texas.com",
+            "role": ""
+        },
+        {
+            "name": "Joseph Mason",
+            "phone": "",
+            "email": "joseph.mason@texas.com",
+            "role": ""
+        }
     ]
 }

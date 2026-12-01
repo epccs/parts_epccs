@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Mary Pate",
+            "phone": "",
+            "email": "mary.pate@kemet.com",
+            "role": ""
+        },
+        {
+            "name": "Lori Meyer",
+            "phone": "",
+            "email": "lori.meyer@kemet.com",
+            "role": ""
+        }
     ]
 }

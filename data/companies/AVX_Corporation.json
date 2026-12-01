@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Ross Santos",
+            "phone": "",
+            "email": "ross.santos@avx.com",
+            "role": ""
+        },
+        {
+            "name": "David Yates",
+            "phone": "",
+            "email": "david.yates@avx.com",
+            "role": ""
+        }
     ]
 }

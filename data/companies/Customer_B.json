@@ -59,5 +59,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Fred Harris",
+            "phone": "",
+            "email": "fred.harris@customer.com",
+            "role": ""
+        },
+        {
+            "name": "Richard Tomlin",
+            "phone": "",
+            "email": "richard.tomlin@customer.com",
+            "role": ""
+        }
     ]
 }

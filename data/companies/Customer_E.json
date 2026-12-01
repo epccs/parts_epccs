@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Madeline Ransdell",
+            "phone": "",
+            "email": "madeline.ransdell@customer.com",
+            "role": ""
+        },
+        {
+            "name": "Carolyn Marble",
+            "phone": "",
+            "email": "carolyn.marble@customer.com",
+            "role": ""
+        }
     ]
 }

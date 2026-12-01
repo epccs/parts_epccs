@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Kerry French",
+            "phone": "",
+            "email": "kerry.french@stackpole.com",
+            "role": ""
+        },
+        {
+            "name": "Ethel Dozier",
+            "phone": "",
+            "email": "ethel.dozier@stackpole.com",
+            "role": ""
+        }
     ]
 }

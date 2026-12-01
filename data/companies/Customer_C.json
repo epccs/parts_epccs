@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Albert Mcleod",
+            "phone": "",
+            "email": "albert.mcleod@customer.com",
+            "role": ""
+        },
+        {
+            "name": "David Benson",
+            "phone": "",
+            "email": "david.benson@customer.com",
+            "role": ""
+        }
     ]
 }

@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Kay Cruz",
+            "phone": "",
+            "email": "kay.cruz@wirey.com",
+            "role": ""
+        },
+        {
+            "name": "Leonard Palmer",
+            "phone": "",
+            "email": "leonard.palmer@wirey.com",
+            "role": ""
+        }
     ]
 }

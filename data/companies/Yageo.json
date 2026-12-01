@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Robert Brunner",
+            "phone": "",
+            "email": "robert.brunner@yageo.com",
+            "role": ""
+        },
+        {
+            "name": "Nathaniel Ibarra",
+            "phone": "",
+            "email": "nathaniel.ibarra@yageo.com",
+            "role": ""
+        }
     ]
 }

@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Agnes Kisner",
+            "phone": "",
+            "email": "agnes.kisner@susumu.com",
+            "role": ""
+        },
+        {
+            "name": "Victor Blow",
+            "phone": "",
+            "email": "victor.blow@susumu.com",
+            "role": ""
+        }
     ]
 }

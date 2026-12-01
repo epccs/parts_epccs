@@ -59,5 +59,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Mary Kreiman",
+            "phone": "",
+            "email": "mary.kreiman@bourns.com",
+            "role": ""
+        },
+        {
+            "name": "Pedro Shaffer",
+            "phone": "",
+            "email": "pedro.shaffer@bourns.com",
+            "role": ""
+        }
     ]
 }

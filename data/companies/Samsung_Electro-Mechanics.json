@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Betty Moore",
+            "phone": "",
+            "email": "betty.moore@samsung.com",
+            "role": ""
+        },
+        {
+            "name": "Marilyn Vanschoick",
+            "phone": "",
+            "email": "marilyn.vanschoick@samsung.com",
+            "role": ""
+        }
     ]
 }

@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Sheri Barajas",
+            "phone": "",
+            "email": "sheri.barajas@delta.com",
+            "role": ""
+        },
+        {
+            "name": "Joel Crowe",
+            "phone": "",
+            "email": "joel.crowe@delta.com",
+            "role": ""
+        }
     ]
 }

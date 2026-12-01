@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Mary Hinkle",
+            "phone": "",
+            "email": "mary.hinkle@tdk.com",
+            "role": ""
+        },
+        {
+            "name": "James Zimmermann",
+            "phone": "",
+            "email": "james.zimmermann@tdk.com",
+            "role": ""
+        }
     ]
 }

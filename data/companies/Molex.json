@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Alpha Toney",
+            "phone": "",
+            "email": "alpha.toney@molex.com",
+            "role": ""
+        },
+        {
+            "name": "Paulette Walker",
+            "phone": "",
+            "email": "paulette.walker@molex.com",
+            "role": ""
+        }
     ]
 }

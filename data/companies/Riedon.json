@@ -59,5 +59,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Michael Palmer",
+            "phone": "",
+            "email": "michael.palmer@riedon.com",
+            "role": ""
+        },
+        {
+            "name": "Harry Raschke",
+            "phone": "",
+            "email": "harry.raschke@riedon.com",
+            "role": ""
+        }
     ]
 }

@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "David Shaw",
+            "phone": "",
+            "email": "david.shaw@mcmaster-carr.com",
+            "role": ""
+        },
+        {
+            "name": "Manuel Marlow",
+            "phone": "",
+            "email": "manuel.marlow@mcmaster-carr.com",
+            "role": ""
+        }
     ]
 }

@@ -38,11 +38,10 @@ and deleting data using JSON files in `data/companies` and `data/parts`.
   from older versions (which stored `"Bourns_Inc"`) still match `Bourns Inc.` instead of creating a duplicate.
 - `--dry-run` on every script shows what would happen without changing the server or files.
 - `-v` / `--verbose` prints every API request.
-- Contacts are not exported/imported yet (see TODO in `CLAUDE.md`).
 
 ### 1. inv-companies2json.py
 
-Exports companies + addresses from InvenTree to `data/companies/*.json`.
+Exports companies + addresses + contacts from InvenTree to `data/companies/*.json`.
 
 ```bash
 python3 ./api/inv-companies2json.py [glob_pattern...] [--dry-run] [--prune] [-v]
@@ -63,16 +62,18 @@ python3 ./api/inv-companies2json.py [glob_pattern...] [--dry-run] [--prune] [-v]
 
 ### 2. json2inv-companies.py
 
-Imports companies + addresses from `data/companies/*.json` into InvenTree.
+Imports companies + addresses + contacts from `data/companies/*.json` into InvenTree.
 
 ```bash
 python3 ./api/json2inv-companies.py [glob_pattern...] [--update] [--dry-run] [-v]
 ```
 
-- Default: creates companies that do not exist (with their addresses); existing companies are skipped.
+- Default: creates companies that do not exist (with their addresses and contacts); existing companies are skipped.
 - `--update`: also makes existing companies match the JSON: changed fields are PATCHed, missing addresses
-  are added, changed addresses are PATCHed. Addresses on the server that are not in the JSON are reported,
-  not deleted. Addresses are matched on title + street/city/province/country (titles alone repeat).
+  and contacts are added, changed ones are PATCHed. Addresses/contacts on the server that are not in the JSON
+  are reported, not deleted. Addresses are matched on title + street/city/province/country (titles alone
+  repeat), contacts on name (case-insensitive). A JSON file without a `contacts` key (older export) leaves
+  the server's contacts alone.
 - Examples:
 
   ```bash

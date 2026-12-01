@@ -13,5 +13,6 @@
     "is_supplier": false,
     "is_internal": true,
     "tax_id": "",
-    "addresses": []
+    "addresses": [],
+    "contacts": []
 }

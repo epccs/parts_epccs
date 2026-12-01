@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Earl Downey",
+            "phone": "",
+            "email": "earl.downey@mouser.com",
+            "role": ""
+        },
+        {
+            "name": "Shawanda Lopez",
+            "phone": "",
+            "email": "shawanda.lopez@mouser.com",
+            "role": ""
+        }
     ]
 }

@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Elsie Anderson",
+            "phone": "",
+            "email": "elsie.anderson@murata.com",
+            "role": ""
+        },
+        {
+            "name": "Lola Campos",
+            "phone": "",
+            "email": "lola.campos@murata.com",
+            "role": ""
+        }
     ]
 }

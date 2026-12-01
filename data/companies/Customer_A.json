@@ -89,5 +89,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Dorathy Gross",
+            "phone": "",
+            "email": "dorathy.gross@customer.com",
+            "role": ""
+        },
+        {
+            "name": "Melody Saunders",
+            "phone": "",
+            "email": "melody.saunders@customer.com",
+            "role": ""
+        }
     ]
 }

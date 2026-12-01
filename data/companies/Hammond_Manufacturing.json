@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Jill Paradis",
+            "phone": "",
+            "email": "jill.paradis@hammond.com",
+            "role": ""
+        },
+        {
+            "name": "Harley Kinney",
+            "phone": "",
+            "email": "harley.kinney@hammond.com",
+            "role": ""
+        }
     ]
 }

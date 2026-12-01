@@ -145,6 +145,7 @@ def norm(value):
 COMPANY_DIR = DATA_DIR / "companies"
 COMPANY_API = "company/"
 ADDRESS_API = "company/address/"
+CONTACT_API = "company/contact/"
 
 # Writable Company fields (InvenTree 1.7), in the order they are written to JSON
 COMPANY_FIELDS = [
@@ -160,8 +161,16 @@ ADDRESS_FIELDS = [
 ADDRESS_KEY = ["title", "line1", "line2", "postal_code", "postal_city", "province", "country"]
 
 
+# Writable Contact fields (minus "company"); contacts are matched by name within a company
+CONTACT_FIELDS = ["name", "phone", "email", "role"]
+
+
 def address_key(addr: dict) -> tuple:
     return tuple(str(norm(addr.get(k))).strip() for k in ADDRESS_KEY)
+
+
+def contact_key(contact: dict) -> tuple:
+    return (str(norm(contact.get("name"))).strip().lower(),)
 
 
 def company_file(name: str) -> Path:

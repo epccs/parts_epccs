@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # file name: json2inv-companies.py
-# version: 2026-12-01-v3
+# version: 2026-12-01-v4
 # --------------------------------------------------------------
-# Import companies + addresses from data/companies/*.json -> InvenTree
+# Import companies + addresses + contacts from data/companies/*.json -> InvenTree
 # * Company name comes from the JSON "name" (not the file name)
 # * Existing companies are matched by exact name, falling back to the sanitized form
 #   (older JSON files stored 'Bourns_Inc' for 'Bourns Inc.'), so re-runs do not duplicate
-# * Default: create missing companies (with their addresses); existing ones are left alone
+# * Default: create missing companies (with addresses and contacts); existing ones are left alone
 # * --update: also bring existing companies in line with the JSON (changed fields,
-#   missing/changed addresses). Addresses on the server but not in the JSON are reported, not deleted.
+#   missing/changed addresses and contacts). Ones on the server but not in the JSON are reported, not deleted.
+#   Addresses match on title + street/city/country, contacts on name (case-insensitive).
 # * --dry-run shows what would be created/changed without writing to the server
 # --------------------------------------------------------------
 # example usage:
@@ -21,10 +22,20 @@
 import argparse
 
 from inv_common import (
-    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_FIELDS,
-    ApiError, CompanyIndex, InvenTreeAPI, address_key, load_company_files, norm,
+    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_FIELDS, CONTACT_API, CONTACT_FIELDS,
+    ApiError, CompanyIndex, InvenTreeAPI, address_key, contact_key, load_company_files, norm,
     sanitize_filename, set_verbose,
 )
+
+# Child records synced per company: (JSON key, endpoint, fields, match key, description, create order)
+CHILDREN = [
+    ("addresses", ADDRESS_API, ADDRESS_FIELDS, address_key,
+     lambda a: f"address '{a.get('title')}' ({a.get('line1')})",
+     lambda a: bool(a.get("primary"))),  # create primary last, so it ends up primary
+    ("contacts", CONTACT_API, CONTACT_FIELDS, contact_key,
+     lambda c: f"contact '{c.get('name')}'",
+     lambda c: 0),
+]
 
 
 def company_payload(data: dict) -> dict:
@@ -34,36 +45,38 @@ def company_payload(data: dict) -> dict:
     return payload
 
 
-def address_payload(addr: dict) -> dict:
-    return {k: addr[k] for k in ADDRESS_FIELDS if k in addr}
-
-
-def sync_addresses(api, company_pk, json_addrs, server_addrs, dry_run, label) -> int:
-    """Create/patch addresses so the server has every address in the JSON. Returns # of changes."""
+def sync_children(api, company_pk, data, server_children, dry_run, label) -> int:
+    """Create/patch addresses and contacts so the server has every one in the JSON.
+    A JSON file without a 'contacts' (or 'addresses') key is from an older export: that kind is skipped.
+    Returns the number of changes."""
     changes = 0
-    remaining = list(server_addrs)
-    # create primary last, so it ends up primary even if the server flips others
-    for addr in sorted(json_addrs, key=lambda a: bool(a.get("primary"))):
-        key = address_key(addr)
-        match = next((s for s in remaining if address_key(s) == key), None)
-        payload = address_payload(addr)
-        if match is None:
-            changes += 1
-            print(f"  {'would add' if dry_run else 'add'} address '{addr.get('title')}' ({addr.get('line1')}) to {label}")
-            if not dry_run:
-                api.post(ADDRESS_API, {**payload, "company": company_pk})
+    for key, endpoint, fields, keyfn, describe, order in CHILDREN:
+        if key not in data:
             continue
-        remaining.remove(match)
-        diff = {k: v for k, v in payload.items() if norm(v) != norm(match.get(k))}
-        if diff:
-            changes += 1
-            print(f"  {'would update' if dry_run else 'update'} address '{addr.get('title')}' of {label}: {sorted(diff)}")
-            if not dry_run:
-                api.patch(f"{ADDRESS_API}{match['pk']}/", diff)
-    for extra in remaining:
-        print(f"  note: server address '{extra.get('title')}' ({extra.get('line1')}) of {label} "
-              f"is not in the JSON (left as is)")
+        remaining = list(server_children.get(key, {}).get(company_pk, []))
+        for item in sorted(data[key] or [], key=order):
+            payload = {k: item[k] for k in fields if k in item}
+            match = next((s for s in remaining if keyfn(s) == keyfn(item)), None)
+            if match is None:
+                changes += 1
+                print(f"  {'would add' if dry_run else 'add'} {describe(item)} to {label}")
+                if not dry_run:
+                    api.post(endpoint, {**payload, "company": company_pk})
+                continue
+            remaining.remove(match)
+            diff = {k: v for k, v in payload.items() if norm(v) != norm(match.get(k))}
+            if diff:
+                changes += 1
+                print(f"  {'would update' if dry_run else 'update'} {describe(item)} of {label}: {sorted(diff)}")
+                if not dry_run:
+                    api.patch(f"{endpoint}{match['pk']}/", diff)
+        for extra in remaining:
+            print(f"  note: server {describe(extra)} of {label} is not in the JSON (left as is)")
     return changes
+
+
+def summary_counts(data: dict) -> str:
+    return ", ".join(f"{len(data[k] or [])} {k}" for k, *_ in CHILDREN if k in data)
 
 
 def main():
@@ -71,7 +84,7 @@ def main():
     parser.add_argument("patterns", nargs="*",
                         help="Glob patterns for file names or company names (e.g. 'Customer_?.json'). Default: all")
     parser.add_argument("--update", action="store_true",
-                        help="Also update existing companies (fields and addresses) to match the JSON")
+                        help="Also update existing companies (fields, addresses, contacts) to match the JSON")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be done; change nothing")
     parser.add_argument("-v", "--verbose", action="store_true", help="Print every API request")
     args = parser.parse_args()
@@ -84,25 +97,26 @@ def main():
     api = InvenTreeAPI()
     print(f"Server: {api.base}   {len(files)} files" + ("   (dry run)" if args.dry_run else ""))
     index = CompanyIndex(api.get_all(COMPANY_API))
-    server_addrs: dict[int, list] = {}
-    for a in api.get_all(ADDRESS_API):
-        server_addrs.setdefault(a["company"], []).append(a)
+    server_children: dict[str, dict[int, list]] = {}
+    for key, endpoint, *_ in CHILDREN:
+        grouped = server_children.setdefault(key, {})
+        for item in api.get_all(endpoint):
+            grouped.setdefault(item["company"], []).append(item)
 
     counts = {"created": 0, "updated": 0, "unchanged": 0, "skipped": 0, "failed": 0}
     for path, data in files:
         name = data["name"]
-        json_addrs = data.get("addresses") or []
         try:
             existing = index.find(name)
             if existing is None:
-                print(f"{'would create' if args.dry_run else 'create'} '{name}' ({path.name}, {len(json_addrs)} addresses)")
+                print(f"{'would create' if args.dry_run else 'create'} '{name}' ({path.name}, {summary_counts(data)})")
                 if args.dry_run:
                     new_pk = None
                 else:
                     new = api.post(COMPANY_API, company_payload(data))
                     index.add(new)
                     new_pk = new["pk"]
-                sync_addresses(api, new_pk, json_addrs, [], args.dry_run, name)
+                sync_children(api, new_pk, data, {}, args.dry_run, name)
                 counts["created"] += 1
                 continue
 
@@ -122,8 +136,7 @@ def main():
                 print(f"{'would update' if args.dry_run else 'update'} {label}: {sorted(diff)}")
                 if not args.dry_run:
                     api.patch(f"{COMPANY_API}{existing['pk']}/", diff)
-            n = sync_addresses(api, existing["pk"], json_addrs, server_addrs.get(existing["pk"], []),
-                               args.dry_run, label)
+            n = sync_children(api, existing["pk"], data, server_children, args.dry_run, label)
             changed = changed or bool(n)
             counts["updated" if changed else "unchanged"] += 1
         except ApiError as e:

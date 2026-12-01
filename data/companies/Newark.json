@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Amy Brogan",
+            "phone": "",
+            "email": "amy.brogan@newark.com",
+            "role": ""
+        },
+        {
+            "name": "Manuel Morrow",
+            "phone": "",
+            "email": "manuel.morrow@newark.com",
+            "role": ""
+        }
     ]
 }

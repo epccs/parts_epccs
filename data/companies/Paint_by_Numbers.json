@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Tony Hoard",
+            "phone": "",
+            "email": "tony.hoard@paint.com",
+            "role": ""
+        },
+        {
+            "name": "Terry Yale",
+            "phone": "",
+            "email": "terry.yale@paint.com",
+            "role": ""
+        }
     ]
 }

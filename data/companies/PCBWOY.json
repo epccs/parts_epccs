@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Robert Bagby",
+            "phone": "",
+            "email": "robert.bagby@pcbwoy.com",
+            "role": ""
+        },
+        {
+            "name": "Thomas Fleck",
+            "phone": "",
+            "email": "thomas.fleck@pcbwoy.com",
+            "role": ""
+        }
     ]
 }

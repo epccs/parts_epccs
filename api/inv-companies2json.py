@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # file name: inv-companies2json.py
-# version: 2026-12-01-v2
+# version: 2026-12-01-v3
 # --------------------------------------------------------------
-# Export InvenTree companies + their addresses to data/companies/*.json
+# Export InvenTree companies + their addresses and contacts to data/companies/*.json
 # * The JSON keeps the real company name ("Bourns Inc."); only the file name is
 #   sanitized (Bourns_Inc.json: spaces -> _, dots removed, invalid chars -> _)
 # * Optional glob patterns, matched (case-insensitive) against the real name or the file name
@@ -22,18 +22,29 @@ import argparse
 import json
 
 from inv_common import (
-    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_DIR, COMPANY_FIELDS,
+    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_DIR, COMPANY_FIELDS, CONTACT_API, CONTACT_FIELDS,
     ApiError, InvenTreeAPI, debug, glob_match, sanitize_filename, set_verbose,
 )
 
 
-def company_to_json(company: dict, addresses: list[dict]) -> dict:
+def company_to_json(company: dict, addresses: list[dict], contacts: list[dict]) -> dict:
     data = {k: company.get(k) for k in COMPANY_FIELDS}
     data["addresses"] = [
         {k: a.get(k) for k in ADDRESS_FIELDS}
         for a in sorted(addresses, key=lambda a: a["pk"])
     ]
+    data["contacts"] = [
+        {k: c.get(k) for k in CONTACT_FIELDS}
+        for c in sorted(contacts, key=lambda c: c["pk"])
+    ]
     return data
+
+
+def group_by_company(items: list[dict]) -> dict[int, list]:
+    out: dict[int, list] = {}
+    for it in items:
+        out.setdefault(it["company"], []).append(it)
+    return out
 
 
 def main():
@@ -54,10 +65,10 @@ def main():
     print(f"Server: {api.base}" + ("   (dry run)" if args.dry_run else ""))
     companies = api.get_all(COMPANY_API)
     addresses = api.get_all(ADDRESS_API)
-    by_company: dict[int, list] = {}
-    for a in addresses:
-        by_company.setdefault(a["company"], []).append(a)
-    print(f"Fetched {len(companies)} companies, {len(addresses)} addresses")
+    contacts = api.get_all(CONTACT_API)
+    addr_by_company = group_by_company(addresses)
+    cont_by_company = group_by_company(contacts)
+    print(f"Fetched {len(companies)} companies, {len(addresses)} addresses, {len(contacts)} contacts")
 
     selected = [c for c in companies
                 if not args.patterns
@@ -77,7 +88,9 @@ def main():
         used[stem.lower()] = c["name"]
         path = COMPANY_DIR / f"{stem}.json"
         written_files.add(path.name.lower())
-        text = json.dumps(company_to_json(c, by_company.get(c["pk"], [])), indent=4, ensure_ascii=False) + "\n"
+        c_addr = addr_by_company.get(c["pk"], [])
+        c_cont = cont_by_company.get(c["pk"], [])
+        text = json.dumps(company_to_json(c, c_addr, c_cont), indent=4, ensure_ascii=False) + "\n"
         old = path.read_text(encoding="utf-8") if path.exists() else None
         if old == text:
             counts["unchanged"] += 1
@@ -85,8 +98,8 @@ def main():
             continue
         state = "new" if old is None else "changed"
         counts[state] += 1
-        n_addr = len(by_company.get(c["pk"], []))
-        print(f"{'would write' if args.dry_run else 'wrote'} {state:7} {path.name}  ('{c['name']}', {n_addr} addresses)")
+        print(f"{'would write' if args.dry_run else 'wrote'} {state:7} {path.name}  "
+              f"('{c['name']}', {len(c_addr)} addresses, {len(c_cont)} contacts)")
         if not args.dry_run:
             COMPANY_DIR.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

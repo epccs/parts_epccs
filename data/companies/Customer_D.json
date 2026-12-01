@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Raymond Wagner",
+            "phone": "",
+            "email": "raymond.wagner@customer.com",
+            "role": ""
+        },
+        {
+            "name": "Robert Good",
+            "phone": "",
+            "email": "robert.good@customer.com",
+            "role": ""
+        }
     ]
 }

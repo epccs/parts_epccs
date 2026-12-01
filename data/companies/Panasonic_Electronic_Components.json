@@ -29,5 +29,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Priscilla Youngblood",
+            "phone": "",
+            "email": "priscilla.youngblood@panasonic.com",
+            "role": ""
+        },
+        {
+            "name": "Veta Banda",
+            "phone": "",
+            "email": "veta.banda@panasonic.com",
+            "role": ""
+        }
     ]
 }

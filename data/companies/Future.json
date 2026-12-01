@@ -74,5 +74,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Paula Yost",
+            "phone": "",
+            "email": "paula.yost@future.com",
+            "role": ""
+        },
+        {
+            "name": "Iola Shanahan",
+            "phone": "",
+            "email": "iola.shanahan@future.com",
+            "role": ""
+        }
     ]
 }

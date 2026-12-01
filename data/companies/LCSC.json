@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Elizabeth Ellis",
+            "phone": "",
+            "email": "elizabeth.ellis@lcsc.com",
+            "role": ""
+        },
+        {
+            "name": "Janice Bundy",
+            "phone": "",
+            "email": "janice.bundy@lcsc.com",
+            "role": ""
+        }
     ]
 }

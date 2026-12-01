@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Teresa Kenner",
+            "phone": "",
+            "email": "teresa.kenner@te.com",
+            "role": ""
+        },
+        {
+            "name": "Adrian Briggs",
+            "phone": "",
+            "email": "adrian.briggs@te.com",
+            "role": ""
+        }
     ]
 }

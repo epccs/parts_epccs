@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Glenn Short",
+            "phone": "",
+            "email": "glenn.short@würth.com",
+            "role": ""
+        },
+        {
+            "name": "Margie Brown",
+            "phone": "",
+            "email": "margie.brown@würth.com",
+            "role": ""
+        }
     ]
 }

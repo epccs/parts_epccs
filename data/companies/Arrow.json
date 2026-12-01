@@ -44,5 +44,19 @@
             "internal_shipping_notes": "",
             "link": ""
         }
+    ],
+    "contacts": [
+        {
+            "name": "Richard Black",
+            "phone": "",
+            "email": "richard.black@arrow.com",
+            "role": ""
+        },
+        {
+            "name": "Paul Shaw",
+            "phone": "",
+            "email": "paul.shaw@arrow.com",
+            "role": ""
+        }
     ]
 }
