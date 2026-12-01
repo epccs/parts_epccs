@@ -60,15 +60,12 @@ Ubuntu (apt) will update these packages the normal way.
 
 The computer I have to run this on has an NVM which has two mounts one for the root and the other for Linux EFI images. It also has a HDD. I was thinking of puting the PostgreSQL storage on the HDD but that will make Inventree slow, it would be better to use the HDD for backups, and just operate out of the NVM/SSD.
 
+- Working data (database, media, static) stays on the NVM: the default `INVENTREE_EXT_VOLUME=./inventree-data`
+  in `.env` (see 1b). Nothing to create; the containers make it, owned by root (the containers run as root, not UID 1000).
+- Backups go to the HDD at `/srv/samba-share/inventree-backup` via a compose override (see 1c), shared by Samba.
+
 ```bash
-# place working database on fast NVM/SSD e.g., in the .env file set INVENTREE_EXT_VOLUME=/homer/sutherland/inventree-data
-# mkdir -p ~/inventree-data/{pgdata,data,media,static,caddy}
-mkdir -p ~/inventree-data
-# set permissions for inventree docker containerâ€™s internal user (UID/GID 1000:1000)
-sudo chown -R 1000:1000 ~/inventree-data
-sudo chmod -R 755 ~/inventree-data
-# For me Caddy needed a custom container to use the system admin (UID/GID 1000:1000), more on that latter.
-# Make a mount ponit for the HDD (dev/sda on my setup), it needs chown -R 1000:1000 as well after HDD automount is setup.
+# Make a mount point for the HDD (dev/sda on my setup); it is chown'ed to rsutherland (1000:1000) after it is mounted.
 sudo mkdir /srv/samba-share
 
 # instructions for seting up the partition on /dev/sda is not provided here (I used gparted.), but the automount is.
@@ -109,9 +106,9 @@ sudo chmod -R 0775 /srv/samba-share
 sudo chmod 0775 /srv/samba-share   # for the dir itself
 # /srv/samba-share is NOT the root of an ext4 filesystem (it's mounted from /dev/sda2, so lost+found is just leftover from mkfs and not needed).
 sudo rmdir /srv/samba-share/lost+found
-# Create the backup subdirectory and set premissions for containers to use
-sudo mkdir -p /srv/samba-share/inventree-backup
-sudo chown -R 1000:1000 /srv/samba-share/inventree-backup
+# Create the backup subdirectory (owned by rsutherland; the root-run containers can still write to it,
+# and since rsutherland owns the dir, Samba can read/copy/delete the root-owned backup files in it)
+mkdir -p /srv/samba-share/inventree-backup
 # install samba if not done
 sudo apt-get install samba cifs-utils samba-common
 # Add and set passwd for user in Samba
@@ -135,7 +132,7 @@ User map
 rsutherland = INVENTREE\rsutherland
 ```
 
-Samba config to serve the HDD mount. It forces all files created to be owned by 1000:1000 on the server, matching the system admin account that the InvenTree container uses. No client-side UID/GID config is needed in Windows or Linux, just map the drive with the credential(s) for valid users.
+Samba config to serve the HDD mount. It forces all files created through Samba to be owned by 1000:1000 (rsutherland) on the server. (The InvenTree containers run as root, so backups they write are root-owned 0644: readable and deletable over Samba, not editable.) No client-side UID/GID config is needed in Windows or Linux, just map the drive with the credential(s) for valid users.
 
 ```conf
 # modify the workgroup to reduce confusion for the Credential Manager 
@@ -203,9 +200,8 @@ sudo systemctl daemon-reload
 sudo systemctl start home-rsutherland-samba.automount
 # check samba logs
 sudo journalctl -u smbd
-# with the HDD mounted create the backup volume
-mkdir -p ~/samba/inventree-backup
-# the samba mount will force the uid and gid to be what the container is happy with
+# the backup dir is then also visible locally through the samba mount
+ls ~/samba/inventree-backup
 ```
 
 Sometime it works sometimes not so much
@@ -267,8 +263,8 @@ Notes on `.env`:
 - `.env` is tracked in the InvenTree repo, so your edits show as a local modification and can conflict when upstream
   changes the template (see Update). Keep a copy outside the repo, e.g. `cp .env ~/inventree.env.bak`.
 - The default `INVENTREE_EXT_VOLUME=./inventree-data` puts all persistent data (pgdb, media, static, caddy, backup,
-  config.yaml, secret_key.txt) in `~/git/InvenTree/contrib/container/inventree-data/`, owned by root.
-  This is what `inventree.local` actually uses; the `~/inventree-data` plan in the storage section above is not in use.
+  config.yaml, secret_key.txt) in `~/git/InvenTree/contrib/container/inventree-data/` on the NVM, owned by root.
+  Backups are redirected to the HDD by the override in 1c.
 
 InvenTree requires email settings for notifications (e.g., user invites, alerts). Configure these in the `.env` file. I am going to use a gmail account.
 
@@ -278,9 +274,42 @@ Important:
 
 - INVENTREE_EMAIL_HOST_USER and INVENTREE_EMAIL_SENDER: It's best practice to use the same email address for both of these variables.
 
-- Understanding inventree-server Service Volumes: The Inventree containers will operate on data that is on a NVM (or SSD) at ~/inventree-data/{data,media,static,backup}. Host Path: The left side (e.g., ${INVENTREE_HOST_DATA_DIR}/data) is the directory on your Ubuntu host (e.g., /home/rsutherland/inventree-data/data). Container Path: The right side (e.g., /var/lib/inventree/data) is where the container accesses the data inside its filesystem. Inside the Container: When InvenTree runs invoke backup, it writes backup files (e.g., DB dumps, media archives) to /var/lib/inventree/backup. Docker’s volume mapping ensures these files appear on the host at /srv/samba-share/inventree-backup, accessible via Samba (\\inventree2\Samba-Inventree\inventree-backup).
+### c. Backups on the HDD (compose override)
 
-### c. mDNS Setup (not needed, remove after more testing)
+By default `invoke backup` (also run by `invoke update`) writes to `INVENTREE_BACKUP_DIR=/home/inventree/data/backup`
+inside the container, i.e. `inventree-data/backup` on the NVM. A `docker-compose.override.yml` next to
+`docker-compose.yml` (docker compose loads it automatically) points it at the HDD. Being untracked, it is not touched
+by `git reset --hard` and does not conflict on updates the way `.env` does. Both server and worker get it, since
+scheduled backups run in the worker.
+
+```bash
+cd ~/git/InvenTree/contrib/container/
+cat > docker-compose.override.yml <<EOF
+# Local override (untracked): put InvenTree backups on the HDD shared by Samba.
+services:
+  inventree-server:
+    environment:
+      INVENTREE_BACKUP_DIR: /home/inventree/backup
+    volumes:
+      - /srv/samba-share/inventree-backup:/home/inventree/backup:z
+  inventree-worker:
+    environment:
+      INVENTREE_BACKUP_DIR: /home/inventree/backup
+    volumes:
+      - /srv/samba-share/inventree-backup:/home/inventree/backup:z
+EOF
+docker compose config -q
+# if the containers are already running, recreate them and test:
+docker compose up -d
+docker compose exec inventree-server invoke backup
+ls -la /srv/samba-share/inventree-backup
+```
+
+Backups are then at `\\INVENTREE-SRV\Samba-Inventree\inventree-backup` (restore with `invoke restore`).
+Caveat: fstab mounts the HDD with `nofail`; if it is not mounted, backups silently land in the empty
+`/srv/samba-share` dir on the NVM, so check the share is populated after a reboot.
+
+### d. mDNS Setup (not needed, remove after more testing)
 
 ```bash
 sudo apt update
@@ -307,7 +336,7 @@ sudo nano /etc/avahi/services/inventree.service
 sudo systemctl restart avahi-daemon
 ```
 
-### d. Compose container is used to setup the Databse
+### e. Compose container is used to setup the Databse
 
 ```bash
 cd ~/git/InvenTree/contrib/container/
@@ -320,7 +349,7 @@ until docker compose exec inventree-db pg_isready >/dev/null 2>&1; do sleep 2; d
 docker compose run --rm inventree-server invoke update
 ```
 
-### e. Start Containers
+### f. Start Containers
 
 ```bash
 docker compose up -d
@@ -329,7 +358,7 @@ docker compose ps
 curl -s http://inventree.local/api/ | head -c 200
 ```
 
-### f. Update Containers
+### g. Update Containers
 
 Back up first, then update the repo (compose file, Caddyfile, `.env` template) before pulling images.
 
@@ -359,13 +388,13 @@ docker compose up -d
 curl -s http://inventree.local/api/ | head -c 200
 ```
 
-### g. Stop Containers
+### h. Stop Containers
 
 ```bash
 docker compose down
 ```
 
-### h. Nuke Containers
+### i. Nuke Containers
 
 Development progresses in stages, from time to time a fresh install is needed (done 2026-12-01 going from 1.2.3 to 1.7.5,
 since the instance only had demo data; parts are re-pushed from dev with the `api/` scripts).
@@ -382,5 +411,5 @@ docker system prune -af
 # update the InvenTree repository (see Update for the stash/reset/.env conflict steps)
 cd ~/git/InvenTree
 git stash && git fetch && git reset --hard origin/stable && git stash pop
-# then back to d. (init database) and e. (start)
+# then back to e. (init database) and f. (start); the override in c. and the HDD backups survive
 ```

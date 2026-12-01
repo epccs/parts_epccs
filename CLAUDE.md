@@ -12,7 +12,8 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - Instances:
   - `dev-inventree.local` — dev install, updated to 1.7.4 (setup: `BACKEND_DEVSETUP_1.x.md`)
   - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), fresh 1.7.5 install 2026-12-01
-    (empty; to be filled from dev with the scripts). Compose dir `~/git/InvenTree/contrib/container`.
+    (empty; to be filled from dev with the scripts). Compose dir `~/git/InvenTree/contrib/container`;
+    untracked `docker-compose.override.yml` there sends backups to the Samba-shared HDD.
 - SSH: `ssh rsutherland@dev-inventree.local` and `ssh rsutherland@inventree.local` work with key auth
   (non-interactive commands only; no interactive `sudo` password prompts or editors from Claude's shell).
   On `inventree.local` rsutherland is in the `docker` group, so `docker compose` works without sudo.
@@ -67,3 +68,11 @@ Priority 3 (cleanup):
 10. Allow running from any cwd (resolve `data/` relative to the script / repo root).
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
+
+## TODO — server (inventree.local)
+
+13. **Email.** Never got SMTP working (gmail app password in `.env`). Work out a setup that works
+    (test with InvenTree's test-email action / `invoke` shell) and document it in `BACKEND_SETUP_1.x.md`.
+14. **Automatic backups.** Backups now go to the HDD (`/srv/samba-share/inventree-backup`, via
+    `docker-compose.override.yml`), but only when `invoke backup`/`invoke update` is run. Enable/schedule
+    InvenTree's automatic backup and decide on retention.
