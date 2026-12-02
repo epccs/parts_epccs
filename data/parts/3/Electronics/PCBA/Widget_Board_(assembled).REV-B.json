@@ -1,0 +1,62 @@
+{
+    "format": 2,
+    "name": "Widget Board (assembled)",
+    "revision": "REV-B",
+    "IPN": "002.01-PCBA",
+    "description": "Assembled PCB for converting electricity into magic smoke",
+    "keywords": null,
+    "units": "",
+    "link": null,
+    "active": true,
+    "locked": false,
+    "assembly": true,
+    "component": true,
+    "trackable": true,
+    "testable": true,
+    "purchaseable": true,
+    "salable": false,
+    "virtual": false,
+    "consumable": false,
+    "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/PCBA",
+    "variant_of": null,
+    "revision_of": {
+        "name": "Widget Board (assembled)",
+        "revision": "REV-A"
+    },
+    "bom_validated": false,
+    "manufacturer_parts": [],
+    "suppliers": [
+        {
+            "supplier_name": "PCBA+",
+            "SKU": "PCBA+002.01-PCBA",
+            "description": "Externally supplied PCB assembly",
+            "link": "",
+            "note": "",
+            "packaging": "",
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
+        },
+        {
+            "supplier_name": "Fabby Boards",
+            "SKU": "FAB+002.01-PCBA",
+            "description": "Externally supplied PCB assembly",
+            "link": "",
+            "note": "",
+            "packaging": "",
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
+        }
+    ]
+}

@@ -1,22 +1,62 @@
 {
+    "format": 2,
     "name": "R_56K_0603_1%",
     "revision": "",
     "IPN": "",
     "description": "56K resistor in 0603 SMD package",
     "keywords": "resistor smd 0603",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": null,
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Resistors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [
+        {
+            "manufacturer_name": "Yageo",
+            "MPN": "RC0201FR-0756KL",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Panasonic Electronic Components",
+            "MPN": "ERJ-1GNF5602C",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Susumu",
+            "MPN": "RR0816P-563-D",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "TE Connectivity Passive Product",
+            "MPN": "CRGP0603F56K",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "CRCW020156K2FKED",
+            "description": null,
+            "link": null
+        }
+    ],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,32 +65,23 @@
             "link": "https://www.digikey.com/product-detail/en/yageo/RC0201FR-0756KL/YAG2732TR-ND/5280592",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "Yageo",
+            "MPN": "RC0201FR-0756KL",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.263,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2199,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Yageo",
-            "MPN": "RC0201FR-0756KL",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -59,32 +90,23 @@
             "link": "https://www.digikey.com/product-detail/en/panasonic-electronic-components/ERJ-1GNF5602C/P122418TR-ND/2036311",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Panasonic Electronic Components",
+            "MPN": "ERJ-1GNF5602C",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.5277,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1485,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Panasonic_Electronic_Components",
-            "MPN": "ERJ-1GNF5602C",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -93,17 +115,12 @@
             "link": "https://www.digikey.com/product-detail/en/susumu/RR0816P-563-D/RR08P56.0KDTR-ND/432227",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Susumu",
+            "MPN": "RR0816P-563-D",
             "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
                 {
                     "quantity": 100.0,
                     "price": 0.2662,
@@ -111,14 +128,10 @@
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0768,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Susumu",
-            "MPN": "RR0816P-563-D",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -127,32 +140,23 @@
             "link": "https://www.digikey.com/product-detail/en/te-connectivity-passive-product/CRGP0603F56K/A130437TR-ND/8577039",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "TE Connectivity Passive Product",
+            "MPN": "CRGP0603F56K",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4882,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0861,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "TE_Connectivity_Passive_Product",
-            "MPN": "CRGP0603F56K",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -161,32 +165,23 @@
             "link": "https://www.digikey.com/product-detail/en/vishay-dale/CRCW020156K2FKED/541-56.2KAABTR-ND/1967995",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "CRCW020156K2FKED",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2387,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1629,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Vishay_Dale",
-            "MPN": "CRCW020156K2FKED",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "Mouser",
@@ -195,26 +190,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.4899,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1179,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -225,25 +215,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3856,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1845,
                     "price_currency": "USD"
                 }
             ]
@@ -255,26 +240,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3332,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1353,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -285,25 +265,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2656,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.156,
                     "price_currency": "USD"
                 }
             ]
@@ -315,26 +290,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3763,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1113,
+                    "price_currency": "CAD"
                 }
             ]
         }

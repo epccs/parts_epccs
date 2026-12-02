@@ -1,22 +1,31 @@
 {
-    "name": "Silicon_Wire_12AWG_Red",
+    "format": 2,
+    "name": "Silicon Wire 12AWG Red",
     "revision": "",
     "IPN": "",
     "description": "Silicon wire, 12AWG, red",
     "keywords": "",
     "units": "m",
-    "minimum_stock": 0.0,
+    "link": "",
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Wire",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [],
     "suppliers": [
         {
             "supplier_name": "Wire-E-Coyote",
@@ -25,28 +34,12 @@
             "link": "",
             "note": "",
             "packaging": "",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "500 feet",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         },
         {
             "supplier_name": "Wirey",
@@ -55,28 +48,12 @@
             "link": "",
             "note": "",
             "packaging": "",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "10m",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         }
     ]
 }

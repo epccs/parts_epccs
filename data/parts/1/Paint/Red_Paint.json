@@ -1,142 +1,87 @@
 {
-    "name": "Red_Paint",
+    "format": 2,
+    "name": "Red Paint",
     "revision": "",
     "IPN": "",
     "description": "Red paint",
     "keywords": "",
     "units": "litres",
-    "minimum_stock": 0.0,
+    "link": "",
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Paint",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [],
     "suppliers": [
         {
-            "supplier_name": "Paint_by_Numbers",
+            "supplier_name": "Paint by Numbers",
             "SKU": "PNT.RED.1L",
             "description": "",
             "link": "",
             "note": "",
             "packaging": "tin",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         },
         {
-            "supplier_name": "Paint_by_Numbers",
+            "supplier_name": "Paint by Numbers",
             "SKU": "PNT.RED.10L",
             "description": "",
             "link": "",
             "note": "",
             "packaging": "tin",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "10 l",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         },
         {
-            "supplier_name": "Paint_by_Numbers",
+            "supplier_name": "Paint by Numbers",
             "SKU": "PNT.RED.25L",
             "description": "",
             "link": "",
             "note": "",
             "packaging": "tin",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "25 l",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         },
         {
-            "supplier_name": "Paint_by_Numbers",
+            "supplier_name": "Paint by Numbers",
             "SKU": "PNT.RED.SAMPLE",
             "description": "Sample pot of red paint",
             "link": "",
             "note": "",
             "packaging": "",
-            "price_breaks": [
-                {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
-                }
-            ]
+            "pack_quantity": "250 ml",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
+            "price_breaks": []
         }
     ]
 }

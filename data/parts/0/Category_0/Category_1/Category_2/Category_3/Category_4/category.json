@@ -1,12 +1,10 @@
 [
     {
-        "name": "Category_5",
+        "name": "Category 5",
         "description": "Part category, level 6",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 27,
-        "pathstring": "Category_0/Category_1/Category_2/Category_3/Category_4/Category_5",
         "icon": "",
-        "image": ""
+        "structural": true,
+        "pathstring": "Category 0/Category 1/Category 2/Category 3/Category 4/Category 5"
     }
 ]

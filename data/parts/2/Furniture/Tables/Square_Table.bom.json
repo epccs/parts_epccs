@@ -1,35 +1,53 @@
 [
     {
-        "quantity": 4.0,
-        "note": "",
-        "validated": false,
-        "active": true,
         "sub_part": {
             "name": "Leg",
-            "IPN": "",
             "revision": ""
-        }
+        },
+        "quantity": 4.0,
+        "reference": "Legs",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     },
     {
+        "sub_part": {
+            "name": "Square Top",
+            "revision": ""
+        },
         "quantity": 1.0,
+        "reference": "Top",
         "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "Square_Top",
-            "IPN": "",
-            "revision": ""
-        }
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     },
     {
-        "quantity": 12.0,
-        "note": "",
-        "validated": false,
-        "active": true,
         "sub_part": {
-            "name": "Wood_Screw",
-            "IPN": "",
+            "name": "Wood Screw",
             "revision": ""
-        }
+        },
+        "quantity": 12.0,
+        "reference": "Screws",
+        "note": "",
+        "optional": false,
+        "consumable": true,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     }
 ]

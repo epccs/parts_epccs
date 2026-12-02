@@ -1,22 +1,44 @@
 {
+    "format": 2,
     "name": "C_100pF_0805",
     "revision": "",
     "IPN": "",
     "description": "Ceramic capacitor, 100pF in 0805 SMD package",
     "keywords": "cap smd ceramic",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": null,
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Capacitors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [
+        {
+            "manufacturer_name": "Würth Elektronik",
+            "MPN": "885012207080",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Würth Elektronik",
+            "MPN": "885342207001",
+            "description": null,
+            "link": null
+        }
+    ],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,32 +47,23 @@
             "link": "https://www.digikey.com/product-detail/en/w-rth-elektronik/885012207080/732-8062-2-ND/5453917",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "Würth Elektronik",
+            "MPN": "885012207080",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.467,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1125,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Würth_Elektronik",
-            "MPN": "885012207080",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -59,32 +72,23 @@
             "link": "https://www.digikey.com/product-detail/en/w-rth-elektronik/885342207001/732-12161-2-ND/9345973",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Würth Elektronik",
+            "MPN": "885342207001",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4214,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1044,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Würth_Elektronik",
-            "MPN": "885342207001",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "Mouser",
@@ -93,26 +97,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.429,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.2499,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -123,25 +122,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4308,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0735,
                     "price_currency": "USD"
                 }
             ]
@@ -153,26 +147,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3443,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.039,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -183,25 +172,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.5205,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0765,
                     "price_currency": "USD"
                 }
             ]
@@ -213,26 +197,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3403,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.0882,
+                    "price_currency": "CAD"
                 }
             ]
         }

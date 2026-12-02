@@ -1,24 +1,36 @@
 [
     {
-        "quantity": 5.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
-            "name": "Wood_Screw",
-            "IPN": "",
+            "name": "Wood Screw",
             "revision": ""
-        }
+        },
+        "quantity": 5.0,
+        "reference": "screws",
+        "note": "",
+        "optional": false,
+        "consumable": true,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
-        "quantity": 4.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
             "name": "Leg",
-            "IPN": "",
             "revision": ""
-        }
+        },
+        "quantity": 4.0,
+        "reference": "legs",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     }
 ]

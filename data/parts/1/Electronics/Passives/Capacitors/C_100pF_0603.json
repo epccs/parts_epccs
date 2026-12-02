@@ -1,22 +1,38 @@
 {
+    "format": 2,
     "name": "C_100pF_0603",
     "revision": "",
     "IPN": "",
     "description": "Ceramic capacitor, 100pF in 0603 SMD package",
     "keywords": "cap smd ceramic",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": null,
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Capacitors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [
+        {
+            "manufacturer_name": "AVX Corporation",
+            "MPN": "06031C101JAT2A",
+            "description": null,
+            "link": null
+        }
+    ],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,32 +41,23 @@
             "link": "https://www.digikey.com/product-detail/en/avx-corporation/06031C101JAT2A/478-12671-2-ND/1598651",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "AVX Corporation",
+            "MPN": "06031C101JAT2A",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3916,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1575,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "AVX_Corporation",
-            "MPN": "06031C101JAT2A",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "Mouser",
@@ -59,26 +66,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.2016,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.0459,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -89,25 +91,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2056,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2268,
                     "price_currency": "USD"
                 }
             ]
@@ -119,26 +116,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.4812,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1929,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -149,25 +141,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.5362,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1623,
                     "price_currency": "USD"
                 }
             ]
@@ -179,26 +166,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.2068,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.2511,
+                    "price_currency": "CAD"
                 }
             ]
         }

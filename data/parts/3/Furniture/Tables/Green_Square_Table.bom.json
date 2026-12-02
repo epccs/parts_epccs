@@ -1,46 +1,19 @@
 [
     {
-        "quantity": 12.0,
-        "note": "",
-        "validated": false,
-        "active": true,
         "sub_part": {
-            "name": "Wood_Screw",
-            "IPN": "",
+            "name": "Green Paint",
             "revision": ""
-        }
-    },
-    {
-        "quantity": 1.0,
-        "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "Square_Top",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 4.0,
-        "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "Leg",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
+        },
         "quantity": 0.5,
+        "reference": "paint",
         "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Green_Paint",
-            "IPN": "",
-            "revision": ""
-        }
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     }
 ]

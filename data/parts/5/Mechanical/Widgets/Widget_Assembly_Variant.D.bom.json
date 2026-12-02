@@ -1,0 +1,36 @@
+[
+    {
+        "sub_part": {
+            "name": "Blue Widget",
+            "revision": ""
+        },
+        "quantity": 5.0,
+        "reference": "B",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Pink Widget",
+            "revision": ""
+        },
+        "quantity": 3.0,
+        "reference": "G",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    }
+]

@@ -1,22 +1,56 @@
 {
+    "format": 2,
     "name": "R_220K_0402_1%",
     "revision": "",
     "IPN": "",
     "description": "220K resistor in 0402 SMD package",
     "keywords": "resistor smd 0402",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": null,
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Resistors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [
+        {
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW040220K0BEED",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "TE Connectivity Passive Product",
+            "MPN": "CRGCQ0402F220K",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW040220K3BEED",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Bourns Inc.",
+            "MPN": "CR0402-FX-2203GLF",
+            "description": null,
+            "link": null
+        }
+    ],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,32 +59,23 @@
             "link": "https://www.digikey.com/product-detail/en/vishay-dale/TNPW040220K0BEED/TNP20.0KDATR-ND/1606456",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW040220K0BEED",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3167,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2214,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Vishay_Dale",
-            "MPN": "TNPW040220K0BEED",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -59,32 +84,23 @@
             "link": "https://www.digikey.com/product-detail/en/te-connectivity-passive-product/CRGCQ0402F220K/A129655TR-ND/8576257",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "TE Connectivity Passive Product",
+            "MPN": "CRGCQ0402F220K",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.5284,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0699,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "TE_Connectivity_Passive_Product",
-            "MPN": "CRGCQ0402F220K",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -93,32 +109,23 @@
             "link": "https://www.digikey.com/product-detail/en/vishay-dale/TNPW040220K3BEED/541-2098-2-ND/4876018",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW040220K3BEED",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2885,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.105,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Vishay_Dale",
-            "MPN": "TNPW040220K3BEED",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -127,32 +134,23 @@
             "link": "https://www.digikey.com/product-detail/en/bourns-inc/CR0402-FX-2203GLF/CR0402-FX-2203GLFTR-ND/3783231",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Bourns Inc.",
+            "MPN": "CR0402-FX-2203GLF",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2258,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2049,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Bourns_Inc",
-            "MPN": "CR0402-FX-2203GLF",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "Mouser",
@@ -161,26 +159,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.2554,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1668,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -191,25 +184,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2005,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1056,
                     "price_currency": "USD"
                 }
             ]
@@ -221,26 +209,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.2338,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.0843,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -251,25 +234,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3238,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.138,
                     "price_currency": "USD"
                 }
             ]
@@ -281,26 +259,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3338,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.2103,
+                    "price_currency": "CAD"
                 }
             ]
         }

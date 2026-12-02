@@ -1,12 +1,10 @@
 [
     {
-        "name": "Pin_Headers",
+        "name": "Pin Headers",
         "description": "Pin headers and sockets",
-        "default_location": null,
         "default_keywords": "",
-        "parent": 13,
-        "pathstring": "Electronics/Connectors/Pin_Headers",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Connectors/Pin Headers"
     }
 ]

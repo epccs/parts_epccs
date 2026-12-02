@@ -1,22 +1,31 @@
 {
+    "format": 2,
     "name": "R_220R_0603_1%",
     "revision": "",
     "IPN": "",
     "description": "220R resistor in 0603 SMD package",
     "keywords": "resistor smd 0603",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": null,
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Resistors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,25 +34,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4076,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0576,
                     "price_currency": "USD"
                 }
             ]
@@ -55,26 +59,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.2133,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.114,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -85,25 +84,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4918,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1779,
                     "price_currency": "USD"
                 }
             ]
@@ -115,26 +109,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.421,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.165,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -145,25 +134,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2522,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.186,
                     "price_currency": "USD"
                 }
             ]
@@ -175,26 +159,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.4034,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.0612,
+                    "price_currency": "CAD"
                 }
             ]
         }

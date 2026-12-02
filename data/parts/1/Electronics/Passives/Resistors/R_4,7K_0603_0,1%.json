@@ -1,22 +1,62 @@
 {
-    "name": "R_4,7K_0603_0,1%",
+    "format": 2,
+    "name": "R_4.7K_0603_0.1%",
     "revision": "",
     "IPN": "",
     "description": "4.7K resistor in 0603 SMD package",
     "keywords": "resistor smd 0603",
     "units": "",
-    "minimum_stock": 0.0,
+    "link": "",
+    "active": true,
+    "locked": false,
     "assembly": false,
     "component": true,
     "trackable": false,
+    "testable": false,
     "purchaseable": true,
     "salable": false,
     "virtual": false,
+    "consumable": false,
     "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Electronics/Passives/Resistors",
     "variant_of": null,
-    "validated_bom": false,
-    "image": "",
-    "thumbnail": "",
+    "revision_of": null,
+    "bom_validated": false,
+    "manufacturer_parts": [
+        {
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "CRCW02014K70FKED",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Panasonic Electronic Components",
+            "MPN": "ERA-3AEB472V",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Susumu",
+            "MPN": "RG1608P-472-B-T5",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW06034K70BEEA",
+            "description": null,
+            "link": null
+        },
+        {
+            "manufacturer_name": "Stackpole Electronics Inc",
+            "MPN": "RMCF0603FT4K70",
+            "description": null,
+            "link": null
+        }
+    ],
     "suppliers": [
         {
             "supplier_name": "DigiKey",
@@ -25,32 +65,23 @@
             "link": "https://www.digikey.com/product-detail/en/vishay-dale/CRCW02014K70FKED/541-4.70KAABTR-ND/1968069",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": true,
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "CRCW02014K70FKED",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2868,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2469,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Vishay_Dale",
-            "MPN": "CRCW02014K70FKED",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -59,32 +90,23 @@
             "link": "https://www.digikey.com/product-detail/en/panasonic-electronic-components/ERA-3AEB472V/P4.7KDBTR-ND/1465870",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Panasonic Electronic Components",
+            "MPN": "ERA-3AEB472V",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.2215,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.0831,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Panasonic_Electronic_Components",
-            "MPN": "ERA-3AEB472V",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -93,32 +115,23 @@
             "link": "https://www.digikey.com/product-detail/en/susumu/RG1608P-472-B-T5/RG16P4.7KBTR-ND/1240593",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Susumu",
+            "MPN": "RG1608P-472-B-T5",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4333,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.066,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Susumu",
-            "MPN": "RG1608P-472-B-T5",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -127,32 +140,23 @@
             "link": "https://www.digikey.com/product-detail/en/vishay-dale/TNPW06034K70BEEA/TNP4.70KAATR-ND/1606843",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Vishay Dale",
+            "MPN": "TNPW06034K70BEEA",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4311,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.1545,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Vishay_Dale",
-            "MPN": "TNPW06034K70BEEA",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "DigiKey",
@@ -161,32 +165,23 @@
             "link": "https://www.digikey.com/product-detail/en/stackpole-electronics-inc/RMCF0603FT4K70/RMCF0603FT4K70TR-ND/1760998",
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "Stackpole Electronics Inc",
+            "MPN": "RMCF0603FT4K70",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.4414,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2124,
                     "price_currency": "USD"
                 }
-            ],
-            "manufacturer_name": "Stackpole_Electronics_Inc",
-            "MPN": "RMCF0603FT4K70",
-            "mp_description": null,
-            "mp_link": null
+            ]
         },
         {
             "supplier_name": "Mouser",
@@ -195,26 +190,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3842,
+                    "price_currency": "AUD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1521,
+                    "price_currency": "AUD"
                 }
             ]
         },
@@ -225,25 +215,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3262,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2394,
                     "price_currency": "USD"
                 }
             ]
@@ -255,26 +240,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.4082,
+                    "price_currency": "CNY"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.1464,
+                    "price_currency": "CNY"
                 }
             ]
         },
@@ -285,25 +265,20 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
+                    "price": 0.3651,
                     "price_currency": "USD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
+                    "price": 0.2523,
                     "price_currency": "USD"
                 }
             ]
@@ -315,26 +290,21 @@
             "link": null,
             "note": null,
             "packaging": null,
+            "pack_quantity": "1",
+            "active": true,
+            "primary": false,
+            "manufacturer_name": "",
+            "MPN": "",
             "price_breaks": [
                 {
-                    "quantity": 1.0,
-                    "price": 985.0,
-                    "price_currency": "USD"
-                },
-                {
-                    "quantity": 20.0,
-                    "price": 2.35,
-                    "price_currency": "USD"
-                },
-                {
                     "quantity": 100.0,
-                    "price": 0.2662,
-                    "price_currency": "USD"
+                    "price": 0.3284,
+                    "price_currency": "CAD"
                 },
                 {
                     "quantity": 1000.0,
-                    "price": 0.184,
-                    "price_currency": "USD"
+                    "price": 0.0666,
+                    "price_currency": "CAD"
                 }
             ]
         }

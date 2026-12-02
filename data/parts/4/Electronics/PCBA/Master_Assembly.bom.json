@@ -1,112 +1,172 @@
 [
     {
-        "quantity": 2.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
-            "name": "Widget_Assembly",
-            "IPN": "WID-TEMPLATE",
-            "revision": ""
-        }
-    },
-    {
+            "name": "Widget Board (assembled)",
+            "revision": "REV-A"
+        },
         "quantity": 1.0,
-        "note": "Enclosure",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "1551AGY",
-            "IPN": "",
-            "revision": ""
-        }
+        "reference": "PCB1",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
-        "quantity": 3.0,
-        "note": "Doohicket",
-        "validated": false,
-        "active": true,
+        "sub_part": {
+            "name": "Test Board 1",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "TB1",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Test Board 2",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "TB2",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Test Board 3",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "TB3",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Widget Assembly",
+            "revision": ""
+        },
+        "quantity": 2.0,
+        "reference": "W1",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
         "sub_part": {
             "name": "Doohickey",
-            "IPN": "D.123",
             "revision": ""
-        }
+        },
+        "quantity": 3.0,
+        "reference": "D1",
+        "note": "Doohicket",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 15.0,
+        "rounding_multiple": null,
+        "validated": false
     },
     {
+        "sub_part": {
+            "name": "1551AGY",
+            "revision": ""
+        },
         "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Widget_Board_(assembled)",
-            "IPN": "002.01-PCBA",
-            "revision": "REV-A"
-        }
+        "reference": "",
+        "note": "Enclosure",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
-        "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
-            "name": "Test_Board_2",
-            "IPN": "TB2",
+            "name": "Silicon Wire 10AWG Red",
             "revision": ""
-        }
+        },
+        "quantity": 0.6,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.55,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     },
     {
-        "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
-            "name": "Test_Board_3",
-            "IPN": "TB3",
+            "name": "Silicon Wire 10AWG Red",
             "revision": ""
-        }
+        },
+        "quantity": 0.381,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.25,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     },
     {
-        "quantity": 2.0,
-        "note": "",
-        "validated": false,
-        "active": true,
         "sub_part": {
-            "name": "Silicon_Wire_10AWG_Red",
-            "IPN": "",
+            "name": "Silicon Wire 12AWG Black",
             "revision": ""
-        }
-    },
-    {
-        "quantity": 13.0,
+        },
+        "quantity": 0.5,
+        "reference": "",
         "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "Silicon_Wire_10AWG_Red",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 25.0,
-        "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "Silicon_Wire_12AWG_Black",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Test_Board_1",
-            "IPN": "TB1",
-            "revision": ""
-        }
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.25,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     }
 ]

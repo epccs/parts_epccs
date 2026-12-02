@@ -1,0 +1,36 @@
+{
+    "format": 2,
+    "name": "Widget Assembly Variant",
+    "revision": "B",
+    "IPN": "WID-REV-B",
+    "description": "An assembled widget which is a variant of a template",
+    "keywords": null,
+    "units": "",
+    "link": null,
+    "active": true,
+    "locked": false,
+    "assembly": true,
+    "component": true,
+    "trackable": true,
+    "testable": true,
+    "purchaseable": true,
+    "salable": true,
+    "virtual": false,
+    "consumable": false,
+    "is_template": false,
+    "minimum_stock": 3.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Mechanical/Widgets",
+    "variant_of": {
+        "name": "Widget Assembly",
+        "revision": ""
+    },
+    "revision_of": {
+        "name": "Widget Assembly Variant",
+        "revision": "A"
+    },
+    "bom_validated": false,
+    "manufacturer_parts": [],
+    "suppliers": []
+}

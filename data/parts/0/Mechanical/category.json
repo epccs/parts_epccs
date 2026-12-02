@@ -2,31 +2,25 @@
     {
         "name": "Enclosures",
         "description": "Enclosures, boxes, etc",
-        "default_location": null,
         "default_keywords": "",
-        "parent": 2,
-        "pathstring": "Mechanical/Enclosures",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Mechanical/Enclosures"
     },
     {
         "name": "Fasteners",
         "description": "Screws / nuts / bolts / etc",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 2,
-        "pathstring": "Mechanical/Fasteners",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Mechanical/Fasteners"
     },
     {
         "name": "Widgets",
         "description": "Odds and ends, doo-hickeys, etc",
-        "default_location": null,
         "default_keywords": "",
-        "parent": 2,
-        "pathstring": "Mechanical/Widgets",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Mechanical/Widgets"
     }
 ]

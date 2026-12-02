@@ -114,8 +114,8 @@ class InvenTreeAPI:
     def patch(self, path: str, payload: dict) -> dict:
         return self._request("PATCH", path, (200,), json=payload).json()
 
-    def delete(self, path: str):
-        self._request("DELETE", path, (204,))
+    def delete(self, path: str, payload: dict | None = None):
+        self._request("DELETE", path, (204,), **({"json": payload} if payload is not None else {}))
 
 
 def sanitize_filename(name: str) -> str:
@@ -224,3 +224,71 @@ class CompanyIndex:
     def add(self, company: dict):
         self.by_name[company["name"]] = company
         self.by_sanitized.setdefault(sanitize_filename(company["name"]).lower(), []).append(company)
+
+
+# ----------------------------------------------------------------------
+# Parts (data/parts/<level>/<category path>/*.json), JSON format 2
+# ----------------------------------------------------------------------
+PARTS_DIR = DATA_DIR / "parts"
+PART_FORMAT = 2
+PART_API = "part/"
+CATEGORY_API = "part/category/"
+BOM_API = "bom/"
+SUPPLIER_PART_API = "company/part/"
+MANUFACTURER_PART_API = "company/part/manufacturer/"
+PRICE_BREAK_API = "company/price-break/"
+
+# Writable Part fields kept in JSON (instance-specific ones such as default_location,
+# responsible, image are left out; variant_of / revision_of / category are stored by name)
+PART_FIELDS = [
+    "name", "revision", "IPN", "description", "keywords", "units", "link",
+    "active", "locked", "assembly", "component", "trackable", "testable", "purchaseable",
+    "salable", "virtual", "consumable", "is_template",
+    "minimum_stock", "maximum_stock", "default_expiry",
+]
+CATEGORY_FIELDS = ["name", "description", "default_keywords", "icon", "structural"]
+BOM_FIELDS = [
+    "quantity", "reference", "note", "optional", "consumable", "allow_variants", "inherited",
+    "setup_quantity", "attrition", "rounding_multiple", "validated",
+]
+SUPPLIER_PART_FIELDS = ["SKU", "description", "link", "note", "packaging", "pack_quantity", "active", "primary"]
+MANUFACTURER_PART_FIELDS = ["MPN", "description", "link"]
+PRICE_BREAK_FIELDS = ["quantity", "price", "price_currency"]
+
+
+def sanitize_category_segment(name: str) -> str:
+    """Category name -> directory name (spaces -> _, dots removed, invalid chars -> _)."""
+    return sanitize_filename(name)
+
+
+def sanitize_part_stem(name: str, revision: str | None) -> str:
+    """Part name + revision -> file stem 'Name[.REV]' (spaces -> _, dots -> ',' so the only '.'
+    is the revision separator, invalid chars -> _). File names are never parsed back."""
+    def clean(s):
+        s = s.strip().replace(" ", "_").replace(".", ",")
+        return re.sub(r'[<>:"/\|?*]', "_", s)
+    stem = clean(name)
+    if revision:
+        stem += "." + clean(str(revision))
+    return stem
+
+
+def category_dir(pathstring: str) -> Path:
+    """Relative directory for a category pathstring ('Electronics/IC' -> Electronics/IC)."""
+    return Path(*[sanitize_category_segment(p) for p in pathstring.split("/")])
+
+
+def part_key(name: str | None, revision: str | None) -> tuple:
+    """Identity of a part across instances: (name, revision), None == ''."""
+    return (norm(name).strip(), str(norm(revision)).strip())
+
+
+def part_ref(part: dict | None) -> dict | None:
+    """{'name', 'revision'} reference used for variant_of / revision_of / BOM sub_part."""
+    if not part:
+        return None
+    return {"name": part["name"], "revision": part.get("revision") or ""}
+
+
+def part_label(name: str, revision: str | None = "") -> str:
+    return f"'{name}'" + (f" rev {revision}" if revision else "")

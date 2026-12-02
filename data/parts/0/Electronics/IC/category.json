@@ -2,21 +2,17 @@
     {
         "name": "Interface",
         "description": "Drivers, receivers, transceivers",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 8,
-        "pathstring": "Electronics/IC/Interface",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/IC/Interface"
     },
     {
         "name": "MCU",
         "description": "Microcontrollers and processors",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 8,
-        "pathstring": "Electronics/IC/MCU",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/IC/MCU"
     }
 ]

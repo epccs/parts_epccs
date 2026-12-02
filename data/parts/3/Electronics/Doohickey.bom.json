@@ -1,46 +1,70 @@
 [
     {
-        "quantity": 4.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "M3x8_Torx",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "M3x10_Torx",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 1.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
             "name": "1551ABK",
-            "IPN": "",
             "revision": ""
-        }
+        },
+        "quantity": 1.0,
+        "reference": "Enclosure",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
-        "quantity": 1.0,
-        "note": "Assembled board",
-        "validated": true,
-        "active": true,
         "sub_part": {
-            "name": "Widget_Board_(assembled)",
-            "IPN": "002.01-PCBA",
+            "name": "M3x8 Torx",
+            "revision": ""
+        },
+        "quantity": 4.0,
+        "reference": "Screws",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 1.0,
+        "rounding_multiple": 1.0,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "M3x10 Torx",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "Large screw",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 1.0,
+        "rounding_multiple": 1.0,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Widget Board (assembled)",
             "revision": "REV-A"
-        }
+        },
+        "quantity": 1.0,
+        "reference": "PCBA",
+        "note": "Assembled board",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": true,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     }
 ]

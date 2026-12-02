@@ -12,14 +12,16 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - Instances:
   - `dev-inventree.local` — dev install, updated in place to 1.7.5 on 2026-12-01 (setup: `BACKEND_DEVSETUP_1.x.md`).
     Its database is in `~/git/InvenTree/data/` (inside the repo folder, so a nuke deletes it).
-  - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), fresh 1.7.5 install 2026-12-01
-    (empty; to be filled from dev with the scripts). Compose dir `~/git/InvenTree/contrib/container`;
+  - `inventree.local` — "production" install (setup: `BACKEND_SETUP_1.x.md`), fresh 1.7.5 install 2026-12-01,
+    filled from dev with the scripts on 2026-12-01 (43 companies, 438 parts; round trip identical).
+    Compose dir `~/git/InvenTree/contrib/container`;
     untracked `docker-compose.override.yml` there sends backups to the Samba-shared HDD.
 - SSH: `ssh rsutherland@dev-inventree.local` and `ssh rsutherland@inventree.local` work with key auth
   (non-interactive commands only; no interactive `sudo` password prompts or editors from Claude's shell).
   On both machines rsutherland is in the `docker` group, so `docker compose` works without sudo.
-- Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment and must be run from the repo root
-  (they use the relative path `data/parts`).
+- Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment. The company and parts pull/push
+  scripts use `api/inv_common.py` and run from any cwd; the `rm-inv-parts.py` / `rm-inv-categories.py`
+  scripts still need the repo root as cwd.
 - Data in this public repo is from the dev instance's fictitious demo data.
 
 ## Layout
@@ -30,12 +32,18 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - `api/rm-inv-*.py` — delete parts/categories/companies from an instance
 - `Parts_JSON.md` — JSON formats; `api_documentation.md` — script CLI usage
 - Level dirs: `0/` holds `category.json` files; level N parts depend only on parts at levels < N
-  (dependencies = `variant_of` + BOM sub-parts).
+  (dependencies = `variant_of` + `revision_of` + BOM sub-parts). Part JSON is format 2 (`"format": 2`).
 
 ## Conventions
 
 - Prefer the live API schema (`<instance>/api/schema/`, browsable API) over memory for field names,
-  filters and read-only fields — InvenTree 1.x changed things.
+  filters and read-only fields — InvenTree 1.x changed things. An unknown filter is silently ignored
+  (returns everything), so check filter names in the schema.
+- InvenTree 1.7 behaviour the scripts work around: category trees are rebuilt by the background worker
+  (a category created right after its parent can get a wrong `pathstring`); BOM line / whole-BOM validation
+  only via `bom/{id}/validate/` and `part/{id}/bom-validate/`; a locked part, or a locked variant of a
+  template, blocks BOM edits; parts used in a BOM or locked/active cannot be deleted; category DELETE needs
+  `delete_parts` + `delete_child_categories`.
 - Keep changes compatible with existing JSON files in `data/`, or provide a migration step.
 - Keep `BACKEND_SETUP_1.x.md` / `BACKEND_DEVSETUP_1.x.md` in step with what is done on the servers.
 - Scripts run on the servers (Windows Python has no `requests`); each server has its own, often stale,
@@ -43,44 +51,20 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
   scratch dir (e.g. `~/claude-test/`), run from there with `. ~/.profile` for URL/token, then delete it.
   Always `--dry-run` first; never run deletes against dev (it is the source of the data).
 
-## TODO — script fixes (from review 2026-11-30)
+## TODO — scripts
 
-Priority 1 (needed before syncing dev -> prod):
+Done 2026-12-01 (review items 1-10, 15): real names in JSON (companies + parts), parts JSON format 2,
+revision/variant links, all BOM/part/supplier fields, BOM validation, per-supplier price breaks (the old
+pull had stored the same price breaks for every supplier part), level-ordered push, shared `api/inv_common.py`,
+company contacts. Pull -> push -> pull between dev and inventree.local gives identical files.
 
-1. **Names altered on round-trip.** Pull writes the sanitized filename form into JSON (`' '`->`_`, `.`->`,`;
-   categories drop `.`), and push uses it as the real name. Store the real `name` / category `pathstring`
-   in JSON; sanitize only for file/dir paths. Push should take names from JSON, not from filenames/dirs.
-   - Companies: DONE 2026-12-01 (`data/companies` re-exported from dev with real names).
-   - Parts: still sanitized, incl. `supplier_name` / `manufacturer_name` in part JSON. Until fixed, do NOT push
-     parts to an instance with real-named companies: `json_to_inv-parts.py` get-or-creates companies by name and
-     would create duplicates like `Panasonic_Electronic_Components`. Fix pull+push together and re-pull from dev;
-     reuse `CompanyIndex` (exact name, sanitized fallback) from `api/inv_common.py` for the company lookup.
-2. **Revisions with `.` break filename parsing.** `parse_filename` uses `rsplit(".", 1)` but
-   `sanitize_revision` doesn't replace `.`. Fix (e.g. read name/revision from JSON content, or escape `.` in revision).
-3. **Possible duplicate parts on re-push.** Existing-part match compares `p.get("IPN", "")` to `""`;
-   if the server returns `IPN: null` they never match. Use `(p.get("IPN") or "")` (also `revision`), here and in `push_bom`.
-
-Priority 2:
-
-4. **Push order.** Glob is sorted lexically (`10/` before `2/`) — sort by numeric level. Grouping revisions by
-   name can push a high-level revision before its BOM dependencies exist — process per level instead.
-5. **Lost fields.** BOM: add `reference`, `optional`, `consumable`, `allow_variants`, `inherited`, `overage`.
-   Part: save/restore `active` (push currently forces `active: True`).
-6. **Validation fields.** Check whether `BomItem.validated` and `Part.validated_bom` are read-only in 1.x
-   (validation may need the dedicated validate endpoints). If so, the current PATCHes are silent no-ops.
-7. **Price-break filter.** Pull filters with `supplier_part=`, push with `part=` — confirm against schema which
-   one the API honours; an ignored filter returns all price breaks.
-
-Priority 3 (cleanup):
-
-8. Pull: reuse `all_parts` for BOM sub-parts instead of one GET per BOM line.
-9. Push: create categories from `category.json` (description, icon, default keywords), not just dir names.
-10. Allow running from any cwd (resolve `data/` relative to the script / repo root).
-    Done for the company scripts via `api/inv_common.py` (also URL normalising, timeouts, pagination,
-    `--dry-run`, `-v`); move the parts/category scripts onto it.
+16. **rm-inv-parts.py / rm-inv-categories.py.** Rewrite on `inv_common.py` for JSON format 2 (match parts by
+    JSON name + revision, categories by `pathstring`), with `--dry-run`, one confirmation, dependency report
+    like `rm-inv-companies.py`. Deleting parts needs: not used in a BOM (delete highest level first), inactive,
+    unlocked; categories need the `delete_*` flags. Until then they do not find real-named parts.
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
-15. ~~Company contacts~~ DONE 2026-12-01: exported/imported with the companies (70 on dev, pushed to inventree.local).
+17. Optional: part parameters, test templates, attachments are not pulled/pushed (check whether dev uses them).
 
 ## TODO — server (inventree.local)
 

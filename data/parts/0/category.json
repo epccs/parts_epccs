@@ -1,52 +1,50 @@
 [
     {
-        "name": "Category_0",
+        "name": "Category 0",
         "description": "Part category, level 1",
-        "default_location": null,
         "default_keywords": null,
-        "parent": null,
-        "pathstring": "Category_0",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Category 0"
+    },
+    {
+        "name": "Consumables",
+        "description": "Consumable parts",
+        "default_keywords": null,
+        "icon": "",
+        "structural": false,
+        "pathstring": "Consumables"
     },
     {
         "name": "Electronics",
         "description": "Electronic components and systems",
-        "default_location": null,
         "default_keywords": null,
-        "parent": null,
-        "pathstring": "Electronics",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics"
     },
     {
         "name": "Furniture",
         "description": "Furniture and associated things",
-        "default_location": null,
         "default_keywords": "",
-        "parent": null,
-        "pathstring": "Furniture",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Furniture"
     },
     {
         "name": "Mechanical",
         "description": "Mechanical components",
-        "default_location": null,
         "default_keywords": null,
-        "parent": null,
-        "pathstring": "Mechanical",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Mechanical"
     },
     {
         "name": "Paint",
         "description": "Paints, inks, etc",
-        "default_location": null,
         "default_keywords": "",
-        "parent": null,
-        "pathstring": "Paint",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Paint"
     }
 ]

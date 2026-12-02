@@ -1,0 +1,36 @@
+[
+    {
+        "sub_part": {
+            "name": "XT90-M",
+            "revision": ""
+        },
+        "quantity": 5.0,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "XT90-F",
+            "revision": ""
+        },
+        "quantity": 5.0,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    }
+]

@@ -1,385 +1,247 @@
 #!/usr/bin/env python3
 # file name: inv-parts_to_json.py
-# version: 2025-12-03-v5
+# version: 2026-12-01-v6 (JSON format 2)
 # --------------------------------------------------------------
-# Pull from InvenTree **all parts** (templates, assemblies, real parts)
-# -> data/parts/<level>/<category_path>/
+# Pull parts, BOMs, suppliers/manufacturers/price breaks and categories from InvenTree
+# -> data/parts/<level>/<category path>/<Name[.REV]>.json (+ .bom.json)
+#    data/parts/0/[<category path>/]category.json  (the categories below that path)
 #
-# Organizes parts into dependency levels:
-# - Level 1: Parts with no dependencies (no variant_of, no BOM sub-parts)
-# - Higher levels: Based on max dependency level + 1
-# Dependencies include variant_of and BOM sub-parts (if applicable)
-#
-# Features:
-# * CLI glob patterns (e.g. "C_*_0402", "*_Table")
-# * Saves: Part_Name[.revision].json
-# * + Part_Name[.revision].bom.json for assemblies/templates with BOM
-# * Skips parts with no category
-# * Sanitized names/paths
-# * Pulls suppliers/manufacturers/price breaks (aggregates duplicates)
-# * category.json files saved in data/parts/0/<category_path>/ -> **only push-safe fields**
-#   (excludes pk, part_count, subcategories, level, starred, etc.)
-# * variant_of stored as "variant_of": "BaseName[.revision]"
+# * Real names are stored in the JSON (part name, revision, category path, company names);
+#   file and directory names are only sanitized copies and are never parsed back.
+# * Levels: a part's level is 1 + the highest level of what it depends on
+#   (variant_of, revision_of, BOM sub-parts), so pushing level 1, 2, 3 ... in order works.
+#   Dependency cycles are reported and broken.
+# * BOM files hold only the part's own BOM lines (lines inherited from a template stay with
+#   the template), with all BOM fields; "bom_validated" records the part's BOM validation.
+# * Price breaks are per supplier part.
+# * Only files whose content changed are written; --dry-run writes nothing.
+# * A full pull (no patterns) reports files that no longer match a part/category as stale;
+#   --prune deletes them (needed after moving to format 2, or when parts change level).
 #
 # example usage:
-# python3 ./api/inv-parts_to_json.py
-# python3 ./api/inv-parts_to_json.py "**/*" # <- pulls everything
-# python3 ./api/inv-parts_to_json.py "Round_Table"
-# python3 ./api/inv-parts_to_json.py "*_Table"
+# python3 ./api/inv-parts_to_json.py --dry-run
+# python3 ./api/inv-parts_to_json.py                 # pull everything
+# python3 ./api/inv-parts_to_json.py --prune         # pull everything, delete stale files
+# python3 ./api/inv-parts_to_json.py "*Table"        # parts whose name or file name matches
 # --------------------------------------------------------------
-# Changelog: 2025-12-05-v5
-# * sub_part.revision and IPN saved as "" instead of null
-# * revision field never null in output
-# * description removed from BOM sub_part
-# --------------------------------------------------------------
-
-import requests
-import json
-import os
-import re
 import argparse
+import json
 from collections import defaultdict
 
-# ----------------------------------------------------------------------
-# API & Auth
-# ----------------------------------------------------------------------
-BASE_URL = os.getenv("INVENTREE_URL")
-if BASE_URL:
-    BASE_URL = BASE_URL.rstrip("/")
-    BASE_URL_PARTS = f"{BASE_URL}/api/part/"
-    BASE_URL_CATEGORIES = f"{BASE_URL}/api/part/category/"
-    BASE_URL_BOM = f"{BASE_URL}/api/bom/"
-    BASE_URL_SUPPLIER_PARTS = f"{BASE_URL}/api/company/part/"
-    BASE_URL_MANUFACTURER_PART = f"{BASE_URL}/api/company/part/manufacturer/"
-    BASE_URL_PRICE_BREAK = f"{BASE_URL}/api/company/price-break/"
-else:
-    raise Exception("INVENTREE_URL must be set")
+from inv_common import (
+    BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, COMPANY_API, MANUFACTURER_PART_API,
+    MANUFACTURER_PART_FIELDS, PART_API, PART_FIELDS, PART_FORMAT, PARTS_DIR, PRICE_BREAK_API,
+    PRICE_BREAK_FIELDS, SUPPLIER_PART_API, SUPPLIER_PART_FIELDS,
+    ApiError, InvenTreeAPI, category_dir, debug, glob_match, norm, part_label, part_ref,
+    sanitize_part_stem, set_verbose,
+)
 
-TOKEN = os.getenv("INVENTREE_TOKEN")
-if not TOKEN:
-    raise Exception("INVENTREE_TOKEN must be set")
 
-HEADERS = {
-    "Authorization": f"Token {TOKEN}",
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-}
+def group(items, key):
+    out = defaultdict(list)
+    for it in items:
+        out[it[key]].append(it)
+    return out
 
-# ----------------------------------------------------------------------
-# Sanitizers - ensure "" not null
-# ----------------------------------------------------------------------
-def sanitize_category_name(name):
-    sanitized = name.replace(' ', '_').replace('.', '')
-    sanitized = re.sub(r'[<>:"/\\|?*]', '_', sanitized.strip())
-    return sanitized
 
-def sanitize_part_name(name):
-    sanitized = name.replace(' ', '_').replace('.', ',')
-    sanitized = re.sub(r'[<>:"/\\|?*]', '_', sanitized.strip())
-    return sanitized
+def compute_levels(parts: dict, deps: dict) -> dict:
+    """Level 1 = no dependencies; otherwise 1 + max(level of dependencies). Cycle-safe."""
+    level, state = {}, {}  # state: 1 = visiting, 2 = done
 
-def sanitize_revision(rev):
-    if not rev:
-        return ""
-    rev = str(rev).strip()
-    rev = re.sub(r'[<>:"/\\|?*]', '_', rev)
-    return rev or ""
+    def visit(pk, chain):
+        if state.get(pk) == 2:
+            return level[pk]
+        if state.get(pk) == 1:
+            cyc = chain[chain.index(pk):] + [pk]
+            print("WARNING: dependency cycle: " + " -> ".join(parts[p]["name"] for p in cyc))
+            return 0
+        state[pk] = 1
+        lv = 1
+        for d in deps.get(pk, ()):
+            if d in parts and d != pk:
+                lv = max(lv, 1 + visit(d, chain + [pk]))
+        state[pk] = 2
+        level[pk] = lv
+        return lv
 
-def sanitize_company_name(name):
-    sanitized = name.replace(' ', '_').replace('.', '')
-    sanitized = re.sub(r'[<>:"/\\|?*]', '_', sanitized.strip())
-    return sanitized
+    for pk in parts:
+        visit(pk, [])
+    return level
 
-# ----------------------------------------------------------------------
-# Fetch with pagination
-# ----------------------------------------------------------------------
-def fetch_data(url, params=None):
-    items = []
-    while url:
-        r = requests.get(url, headers=HEADERS, params=params or {})
-        if r.status_code != 200:
-            raise Exception(f"API error {r.status_code}: {r.text}")
-        data = r.json()
-        if isinstance(data, dict) and "results" in data:
-            items.extend(data["results"])
-            url = data.get("next")
-        elif isinstance(data, dict):
-            items.append(data)
-            url = None
-        elif isinstance(data, list):
-            items.extend(data)
-            url = None
-        else:
-            raise Exception("Unexpected data type from API")
-    return items
 
-# ----------------------------------------------------------------------
-# Save helper
-# ----------------------------------------------------------------------
-def save_to_file(data, filepath):
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4, ensure_ascii=False)
-        f.write("\n")
+class Writer:
+    """Writes JSON files only when changed; tracks every file that belongs to the pull."""
 
-# ----------------------------------------------------------------------
-# Category maps - push-safe only
-# ----------------------------------------------------------------------
-def build_category_maps(categories):
-    pk_to_path = {}
-    parent_to_subs = {"None": []}
-    safe_fields = {"name", "description", "parent", "pathstring", "default_location", "default_keywords", "icon", "image"}
+    def __init__(self, dry_run: bool):
+        self.dry_run = dry_run
+        self.kept = set()
+        self.counts = {"new": 0, "changed": 0, "unchanged": 0}
 
-    for cat in categories:
-        pk = cat.get("pk")
-        name = cat.get("name")
-        raw_path = cat.get("pathstring")
-        parent = str(cat.get("parent")) if cat.get("parent") is not None else "None"
+    def write(self, path, data, label):
+        self.kept.add(path.resolve())
+        text = json.dumps(data, indent=4, ensure_ascii=False) + "\n"
+        old = path.read_text(encoding="utf-8") if path.exists() else None
+        if old == text:
+            self.counts["unchanged"] += 1
+            return
+        state = "new" if old is None else "changed"
+        self.counts[state] += 1
+        print(f"{'would write' if self.dry_run else 'wrote'} {state:7} {path.relative_to(PARTS_DIR).as_posix()}  {label}")
+        if not self.dry_run:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
 
-        if not (pk and name and raw_path):
-            continue
 
-        path_parts = raw_path.split("/")
-        san_parts = [sanitize_category_name(p) for p in path_parts]
-        san_path = "/".join(san_parts)
-        san_name = sanitize_category_name(name)
-
-        cat_mod = {k: v for k, v in cat.items() if k in safe_fields}
-        cat_mod["name"] = san_name
-        cat_mod["pathstring"] = san_path
-        cat_mod["image"] = ""
-        cat_mod.setdefault("description", "")
-        cat_mod.setdefault("icon", "")
-
-        pk_to_path[pk] = san_path
-        parent_to_subs.setdefault(parent, []).append(cat_mod)
-
-    return pk_to_path, parent_to_subs
-
-def write_category_files(root_dir, pk_to_path, parent_to_subs):
-    cat_root = os.path.join(root_dir, "0")
-    top = parent_to_subs.get("None", [])
-    if top:
-        save_to_file(top, os.path.join(cat_root, "category.json"))
-
-    for parent_pk, subs in parent_to_subs.items():
-        if parent_pk == "None" or not subs:
-            continue
-        parent_path = pk_to_path.get(int(parent_pk))
-        if not parent_path:
-            continue
-        dir_parts = [sanitize_category_name(p) for p in parent_path.split("/")]
-        dir_path = os.path.join(cat_root, *dir_parts)
-        save_to_file(subs, os.path.join(dir_path, "category.json"))
-
-# ----------------------------------------------------------------------
-# BOM fetcher - now perfect: revision + no nulls
-# ----------------------------------------------------------------------
-def fetch_bom(part_pk):
-    bom_items = fetch_data(f"{BASE_URL_BOM}?part={part_pk}")
-    tree = []
-    sub_pks = []
-    for item in bom_items:
-        sub_pk = item.get("sub_part")
-        if not sub_pk:
-            continue
-        sub_pks.append(sub_pk)
-
-        sub_part = requests.get(f"{BASE_URL_PARTS}{sub_pk}/", headers=HEADERS).json()
-        sub_name = sanitize_part_name(sub_part.get("name", ""))
-        sub_ipn = sub_part.get("IPN") or ""           # <- never null
-        sub_revision = sanitize_revision(sub_part.get("revision"))  # <- "" if blank
-
-        node = {
-            "quantity": item.get("quantity"),
-            "note": item.get("note", ""),
-            "validated": item.get("validated", False),
-            "active": item.get("active", True),
-            "sub_part": {
-                "name": sub_name,
-                "IPN": sub_ipn,
-                "revision": sub_revision   # <- always string, never null
-            }
-        }
-        tree.append(node)
-    return tree, sub_pks
-
-# ----------------------------------------------------------------------
-# Supplier fetcher
-# ----------------------------------------------------------------------
-def fetch_suppliers(part_pk, part_name):
-    supplier_parts = fetch_data(BASE_URL_SUPPLIER_PARTS, params={"part": part_pk})
-    suppliers_list = []
-    for sp in supplier_parts:
-        sp_details = {
-            "supplier_name": sanitize_company_name(sp.get('supplier_detail', {}).get('name', '')),
-            "SKU": sp.get('SKU', ''),
-            "description": sp.get('description', ''),
-            "link": sp.get('link', ''),
-            "note": sp.get('note', ''),
-            "packaging": sp.get('packaging', ''),
-            "price_breaks": []
-        }
-        price_breaks = fetch_data(BASE_URL_PRICE_BREAK, params={"supplier_part": sp['pk']})
-        pb_by_quantity = defaultdict(list)
-        for pb in price_breaks:
-            q = pb.get('quantity', 0)
-            pb_by_quantity[q].append(pb)
-        for q, pbs in pb_by_quantity.items():
-            selected = max(pbs, key=lambda x: x.get('updated', ''))
-            sp_details['price_breaks'].append({
-                "quantity": q,
-                "price": selected.get('price', 0.0),
-                "price_currency": selected.get('price_currency', '')
-            })
-        sp_details['price_breaks'].sort(key=lambda x: x['quantity'])
-
-        if sp.get('manufacturer_part'):
-            mp_resp = fetch_data(f"{BASE_URL_MANUFACTURER_PART}{sp['manufacturer_part']}/")
-            if mp_resp:
-                mp = mp_resp[0] if isinstance(mp_resp, list) else mp_resp
-                sp_details['manufacturer_name'] = sanitize_company_name(mp.get('manufacturer_detail', {}).get('name', ''))
-                sp_details['MPN'] = mp.get('MPN', '')
-                sp_details['mp_description'] = mp.get('description', '')
-                sp_details['mp_link'] = mp.get('link', '')
-
-        suppliers_list.append(sp_details)
-    return suppliers_list
-
-# ----------------------------------------------------------------------
-# Level computation & main (unchanged logic, just clean nulls)
-# ----------------------------------------------------------------------
-def get_level(pk, memo, deps):
-    if pk in memo:
-        return memo[pk]
-    if not deps.get(pk):
-        memo[pk] = 1
-        return 1
-    max_dep_level = max((get_level(dep_pk, memo, deps) for dep_pk in deps[pk]), default=0)
-    memo[pk] = 1 + max_dep_level
-    return memo[pk]
-
-# ----------------------------------------------------------------------
-# Main
-# ----------------------------------------------------------------------
 def main():
-    parser = argparse.ArgumentParser(description="Pull all parts to data/parts/<level>/")
-    parser.add_argument("patterns", nargs="*", help='Glob patterns (e.g. "*_Table"). Use "**/*" to pull all.')
+    parser = argparse.ArgumentParser(description="Pull InvenTree parts/BOMs/categories to data/parts/ (format 2)")
+    parser.add_argument("patterns", nargs="*",
+                        help="Glob patterns for part names or file names (e.g. '*Table', 'C_*_0402'). Default: all")
+    parser.add_argument("--dry-run", action="store_true", help="Show what would be written; change nothing")
+    parser.add_argument("--prune", action="store_true",
+                        help="With a full pull, delete files under data/parts that no longer match anything")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Print every API request")
     args = parser.parse_args()
+    set_verbose(args.verbose)
+    patterns = [p for p in args.patterns if p not in ("*", "**/*")]
+    if args.prune and patterns:
+        parser.error("--prune only works with a full pull (no patterns)")
 
-    root_dir = "data/parts"
-    os.makedirs(root_dir, exist_ok=True)
+    api = InvenTreeAPI()
+    print(f"Server: {api.base}" + ("   (dry run)" if args.dry_run else ""))
 
-    print("DEBUG: Fetching categories...")
-    categories = fetch_data(BASE_URL_CATEGORIES)
-    pk_to_path, parent_to_subs = build_category_maps(categories)
-    print("DEBUG: Writing category.json files (push-safe only)...")
-    write_category_files(root_dir, pk_to_path, parent_to_subs)
+    # ------------------------------------------------------------------
+    # 1. Fetch everything in a few list calls
+    # ------------------------------------------------------------------
+    categories = {c["pk"]: c for c in api.get_all(CATEGORY_API)}
+    parts = {p["pk"]: p for p in api.get_all(PART_API)}
+    bom_by_part = group(api.get_all(BOM_API), "part")  # own lines only (keyed by owning part)
+    companies = {c["pk"]: c["name"] for c in api.get_all(COMPANY_API)}
+    sp_by_part = group(api.get_all(SUPPLIER_PART_API), "part")
+    mps = {m["pk"]: m for m in api.get_all(MANUFACTURER_PART_API)}
+    mp_by_part = group(mps.values(), "part")
+    pb_by_sp = group(api.get_all(PRICE_BREAK_API), "part")
+    print(f"Fetched {len(parts)} parts, {len(categories)} categories, "
+          f"{sum(map(len, bom_by_part.values()))} BOM lines, {sum(map(len, sp_by_part.values()))} supplier parts, "
+          f"{len(mps)} manufacturer parts, {sum(map(len, pb_by_sp.values()))} price breaks")
 
-    patterns = []
-    if args.patterns and not any(p in ["**/*", "*"] for p in args.patterns):
-        for raw in args.patterns:
-            pat = raw.removesuffix(".json").strip()
-            if not pat:
-                continue
-            regex = "^" + re.escape(pat).replace("\\*", ".*").replace("\\?", ".") + "$"
-            patterns.append(re.compile(regex, re.IGNORECASE))
-        print(f"DEBUG: Filtering with {len(patterns)} patterns")
-    else:
-        print("DEBUG: No filter -> pulling ALL parts")
+    writer = Writer(args.dry_run)
 
-    print("DEBUG: Fetching all parts...")
-    parts = fetch_data(BASE_URL_PARTS)
-    all_parts = {part['pk']: part for part in parts if part.get('pk')}
+    # ------------------------------------------------------------------
+    # 2. Categories: data/parts/0/category.json = top level,
+    #    data/parts/0/<path>/category.json = children of <path>
+    # ------------------------------------------------------------------
+    children = defaultdict(list)
+    for c in sorted(categories.values(), key=lambda c: c["pathstring"].lower()):
+        entry = {k: c.get(k) for k in CATEGORY_FIELDS}
+        entry["pathstring"] = c["pathstring"]
+        children[c.get("parent")].append(entry)
+    for parent_pk, subs in children.items():
+        rel = category_dir(categories[parent_pk]["pathstring"]) if parent_pk else None
+        path = PARTS_DIR / "0" / rel / "category.json" if rel else PARTS_DIR / "0" / "category.json"
+        writer.write(path, subs, f"({len(subs)} categories)")
 
-    deps = defaultdict(list)
-    for pk, part in all_parts.items():
-        if part.get('variant_of'):
-            deps[pk].append(part['variant_of'])
-        if part.get('assembly') or part.get('is_template'):
-            print(f"DEBUG: Fetching BOM for pk {pk} ({part.get('name')})")
-            bom_tree, bom_pks = fetch_bom(pk)
-            all_parts[pk]['bom_tree'] = bom_tree
-            deps[pk].extend(bom_pks)
+    # ------------------------------------------------------------------
+    # 3. Dependencies and levels
+    # ------------------------------------------------------------------
+    deps = defaultdict(set)
+    for pk, p in parts.items():
+        for field in ("variant_of", "revision_of"):
+            if p.get(field):
+                deps[pk].add(p[field])
+        for line in bom_by_part.get(pk, []):
+            deps[pk].add(line["sub_part"])
+    levels = compute_levels(parts, deps)
 
-    level_memo = {}
-    for pk in all_parts:
-        get_level(pk, level_memo, deps)
-
-    exported = 0
-    for pk, part in all_parts.items():
-        name = part.get("name")
-        raw_rev = part.get("revision")
-        cat_pk = part.get("category")
-        if not (name and cat_pk):
+    # ------------------------------------------------------------------
+    # 4. Parts
+    # ------------------------------------------------------------------
+    used_stems = {}
+    selected = 0
+    for pk, p in sorted(parts.items(), key=lambda kv: (kv[1]["name"].lower(), norm(kv[1].get("revision")))):
+        stem = sanitize_part_stem(p["name"], p.get("revision"))
+        if patterns and not (glob_match(p["name"], patterns) or glob_match(stem, patterns)):
             continue
-
-        san_name = sanitize_part_name(name)
-        if patterns and not any(p.search(san_name) for p in patterns):
+        if not p.get("category"):
+            print(f"WARNING: {part_label(p['name'], p.get('revision'))} has no category, skipped")
             continue
+        selected += 1
+        cat = categories[p["category"]]
+        folder = PARTS_DIR / str(levels[pk]) / category_dir(cat["pathstring"])
+        key = (folder / stem).as_posix().lower()
+        if key in used_stems:
+            print(f"WARNING: {part_label(p['name'], p.get('revision'))} and {used_stems[key]} share a file name; "
+                  f"adding -{pk}")
+            stem = f"{stem}-{pk}"
+        used_stems[key] = part_label(p["name"], p.get("revision"))
 
-        pathstring = pk_to_path.get(cat_pk)
-        if not pathstring:
-            print(f"WARNING: Part '{name}' (pk {pk}) has no category, skipping.")
-            continue
+        data = {"format": PART_FORMAT}
+        data.update({k: p.get(k) for k in PART_FIELDS})
+        data["IPN"] = p.get("IPN") or ""
+        data["revision"] = p.get("revision") or ""
+        data["category"] = cat["pathstring"]
+        data["variant_of"] = part_ref(parts.get(p.get("variant_of")))
+        data["revision_of"] = part_ref(parts.get(p.get("revision_of")))
 
-        dir_parts = [sanitize_category_name(p) for p in pathstring.split("/")]
-        level = level_memo.get(pk, 1)
-        level_dir = os.path.join(root_dir, str(level), *dir_parts)
-        revision = sanitize_revision(raw_rev)
-        rev_suffix = f".{revision}" if revision else ""
-        base_name = f"{san_name}{rev_suffix}"
+        bom_lines = sorted(bom_by_part.get(pk, []), key=lambda b: b["pk"])
+        data["bom_validated"] = False
+        if bom_lines:
+            data["bom_validated"] = bool(api.get(f"{PART_API}{pk}/bom-validate/").get("bom_validated"))
 
-        suppliers = fetch_suppliers(pk, name) if part.get("purchaseable", False) else []
+        data["manufacturer_parts"] = [
+            {"manufacturer_name": companies.get(m["manufacturer"], ""), **{k: m.get(k) for k in MANUFACTURER_PART_FIELDS}}
+            for m in sorted(mp_by_part.get(pk, []), key=lambda m: m["pk"])
+        ]
+        suppliers = []
+        for sp in sorted(sp_by_part.get(pk, []), key=lambda s: s["pk"]):
+            entry = {"supplier_name": companies.get(sp["supplier"], "")}
+            entry.update({k: sp.get(k) for k in SUPPLIER_PART_FIELDS})
+            entry["pack_quantity"] = sp.get("pack_quantity") or "1"  # blank means single items; servers store "1"
+            mp = mps.get(sp.get("manufacturer_part"))
+            entry["manufacturer_name"] = companies.get(mp["manufacturer"], "") if mp else ""
+            entry["MPN"] = mp["MPN"] if mp else ""
+            entry["price_breaks"] = [
+                {k: pb.get(k) for k in PRICE_BREAK_FIELDS}
+                for pb in sorted(pb_by_sp.get(sp["pk"], []), key=lambda b: float(b["quantity"]))
+            ]
+            suppliers.append(entry)
+        data["suppliers"] = suppliers
+        writer.write(folder / f"{stem}.json", data,
+                     f"({part_label(p['name'], p.get('revision'))}, level {levels[pk]})")
 
-        variant_of_full = None
-        if part.get("variant_of"):
-            variant_pk = part["variant_of"]
-            variant_part = all_parts.get(variant_pk)
-            if not variant_part:
-                variant_r = requests.get(f"{BASE_URL_PARTS}{variant_pk}/", headers=HEADERS)
-                if variant_r.status_code == 200:
-                    variant_part = variant_r.json()
-            if variant_part:
-                v_name = sanitize_part_name(variant_part.get("name", ""))
-                v_rev = sanitize_revision(variant_part.get("revision"))
-                v_rev_suffix = f".{v_rev}" if v_rev else ""
-                variant_of_full = f"{v_name}{v_rev_suffix}"
+        if bom_lines:
+            bom = []
+            for line in bom_lines:
+                sub = parts.get(line["sub_part"])
+                bom.append({"sub_part": part_ref(sub), **{k: line.get(k) for k in BOM_FIELDS}})
+            writer.write(folder / f"{stem}.bom.json", bom, f"({len(bom)} BOM lines)")
 
-        part_clean = {
-            "name": san_name,
-            "revision": revision,
-            "IPN": part.get("IPN") or "",
-            "description": part.get("description", ""),
-            "keywords": part.get("keywords", ""),
-            "units": part.get("units", ""),
-            "minimum_stock": part.get("minimum_stock", 0),
-            "assembly": part.get("assembly", False),
-            "component": part.get("component", False),
-            "trackable": part.get("trackable", False),
-            "purchaseable": part.get("purchaseable", False),
-            "salable": part.get("salable", False),
-            "virtual": part.get("virtual", False),
-            "is_template": part.get("is_template", False),
-            "variant_of": variant_of_full,
-            "validated_bom": part.get("validated_bom", False),
-            "image": "",
-            "thumbnail": "",
-            "suppliers": suppliers
-        }
+    # ------------------------------------------------------------------
+    # 5. Stale files (full pull only)
+    # ------------------------------------------------------------------
+    stale = []
+    if not patterns and PARTS_DIR.is_dir():
+        stale = [f for f in sorted(PARTS_DIR.rglob("*.json")) if f.resolve() not in writer.kept]
+        for f in stale:
+            rel = f.relative_to(PARTS_DIR).as_posix()
+            if args.prune and not args.dry_run:
+                f.unlink()
+                print(f"deleted stale {rel}")
+            else:
+                print(f"{'would delete' if args.prune else 'stale'}: {rel}")
+        if args.prune and not args.dry_run:
+            for d in sorted((d for d in PARTS_DIR.rglob("*") if d.is_dir()), key=lambda d: len(d.parts), reverse=True):
+                if not any(d.iterdir()):
+                    d.rmdir()
 
-        save_to_file(part_clean, os.path.join(level_dir, f"{base_name}.json"))
+    c = writer.counts
+    print(f"SUMMARY: {selected} parts selected; files: {c['new']} new, {c['changed']} changed, {c['unchanged']} unchanged"
+          + (f"; {len(stale)} stale" + (" (deleted)" if args.prune and not args.dry_run else "") if stale else "")
+          + ("   (dry run, nothing written)" if args.dry_run else ""))
+    debug(f"levels: {dict(sorted(defaultdict(int, {lv: list(levels.values()).count(lv) for lv in set(levels.values())}).items()))}")
 
-        bom_tree = part.get('bom_tree', [])
-        if bom_tree:
-            bom_path = os.path.join(level_dir, f"{base_name}.bom.json")
-            save_to_file(bom_tree, bom_path)
-            print(f"DEBUG: Saved BOM to {bom_path}")
-
-        exported += 1
-
-    print(f"SUMMARY: Pulled {exported} parts + BOMs")
-    print("BOMs now include revision and never use null - perfect round-trip!")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ApiError as e:
+        raise SystemExit(f"ERROR: {e}")

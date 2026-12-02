@@ -1,0 +1,189 @@
+[
+    {
+        "sub_part": {
+            "name": "Widget Board",
+            "revision": "A"
+        },
+        "quantity": 1.0,
+        "reference": "PCB1",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "530470210",
+            "revision": ""
+        },
+        "quantity": 2.0,
+        "reference": "J1, J2",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "C_100nF_0603",
+            "revision": ""
+        },
+        "quantity": 5.0,
+        "reference": "C1, C2, C5, C9, C12",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "R_10R_0402_1%",
+            "revision": ""
+        },
+        "quantity": 2.0,
+        "reference": "R1, R4",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "R_100K_0402_1%",
+            "revision": ""
+        },
+        "quantity": 2.0,
+        "reference": "R2. R3",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Widget Template",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": true,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "R_100K_0805_1%",
+            "revision": ""
+        },
+        "quantity": 10.0,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "MAX232IDR",
+            "revision": ""
+        },
+        "quantity": 1.0,
+        "reference": "U1",
+        "note": "RS232 transceiver",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "C_1uF_0402",
+            "revision": ""
+        },
+        "quantity": 19.0,
+        "reference": "",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Widget Board",
+            "revision": "A"
+        },
+        "quantity": 1.0,
+        "reference": "PCB2",
+        "note": "A second instance of this PCB",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Widget Board",
+            "revision": "A"
+        },
+        "quantity": 3.0,
+        "reference": "PCB3, PCB4, PCB5",
+        "note": "A third line item, with higher quanity",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    }
+]

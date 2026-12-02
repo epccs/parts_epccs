@@ -1,79 +1,121 @@
 [
     {
-        "quantity": 15.0,
+        "sub_part": {
+            "name": "Red Widget",
+            "revision": ""
+        },
+        "quantity": 3.0,
+        "reference": "R",
         "note": "",
-        "validated": true,
-        "active": true,
+        "optional": false,
+        "consumable": false,
+        "allow_variants": true,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Pink Widget",
+            "revision": ""
+        },
+        "quantity": 4.0,
+        "reference": "P",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Blue Widget",
+            "revision": ""
+        },
+        "quantity": 5.0,
+        "reference": "B",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
+        "sub_part": {
+            "name": "Green Widget",
+            "revision": ""
+        },
+        "quantity": 6.0,
+        "reference": "G",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
+    },
+    {
         "sub_part": {
             "name": "R_10K_0805_1%",
-            "IPN": "",
             "revision": ""
-        }
+        },
+        "quantity": 15.0,
+        "reference": "Resistors",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
-        "quantity": 10.0,
-        "note": "",
-        "validated": true,
-        "active": true,
         "sub_part": {
             "name": "C_1uF_0805",
-            "IPN": "",
             "revision": ""
-        }
+        },
+        "quantity": 10.0,
+        "reference": "Capacitors",
+        "note": "",
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": false,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": true
     },
     {
+        "sub_part": {
+            "name": "M3x8 Torx",
+            "revision": ""
+        },
         "quantity": 5.0,
+        "reference": "Screws",
         "note": "",
-        "validated": false,
-        "active": true,
-        "sub_part": {
-            "name": "M3x8_Torx",
-            "IPN": "",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 3.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Red_Widget",
-            "IPN": "widget.red",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 6.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Green_Widget",
-            "IPN": "widget.green",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 5.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Blue_Widget",
-            "IPN": "widget.blue",
-            "revision": ""
-        }
-    },
-    {
-        "quantity": 4.0,
-        "note": "",
-        "validated": true,
-        "active": true,
-        "sub_part": {
-            "name": "Pink_Widget",
-            "IPN": "widget.pink",
-            "revision": ""
-        }
+        "optional": false,
+        "consumable": false,
+        "allow_variants": false,
+        "inherited": true,
+        "setup_quantity": 0.0,
+        "attrition": 0.0,
+        "rounding_multiple": null,
+        "validated": false
     }
 ]

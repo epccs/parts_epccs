@@ -2,31 +2,25 @@
     {
         "name": "Capacitors",
         "description": "Capacitors",
-        "default_location": null,
         "default_keywords": "passive capacitor",
-        "parent": 4,
-        "pathstring": "Electronics/Passives/Capacitors",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Passives/Capacitors"
     },
     {
         "name": "Inductors",
         "description": "Inductors",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 4,
-        "pathstring": "Electronics/Passives/Inductors",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Passives/Inductors"
     },
     {
         "name": "Resistors",
         "description": "Resistors",
-        "default_location": null,
         "default_keywords": "passive resistor",
-        "parent": 4,
-        "pathstring": "Electronics/Passives/Resistors",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Passives/Resistors"
     }
 ]

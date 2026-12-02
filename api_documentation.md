@@ -107,49 +107,70 @@ python3 ./api/rm-inv-companies.py glob_pattern... [--dry-run] [--clean-dependenc
   python3 ./api/rm-inv-companies.py "Bourns_Inc.json" --clean-dependencies
   ```
 
-### 4. inv-parts2json.py
+### Parts scripts (common)
 
-Exports parts and categories from InvenTree to a hierarchical structure in `data/parts`.
+- Use `api/inv_common.py` like the company scripts: any working directory, `INVENTREE_URL` with or
+  without trailing `/`, `--dry-run`, `-v` / `--verbose`.
+- JSON format 2 (see `Parts_JSON.md`): real names in the JSON, sanitized names only in file/dir names.
+- Push companies first (`json2inv-companies.py`); the parts push does not create companies.
 
-Usage:
+### 4. inv-parts_to_json.py
 
-```bash
-python3 ./api/inv-parts2json.py
-```
-
-- Output: Creates `data/parts` with category folders (e.g., `Electronics/Passives/Capacitors`),
-  `category.json` files, and part JSON files (e.g., `C_100nF_0402.json`). Sanitizes names
-  (spaces to `_`, dots to `,`, `image` and `thumbnail` set to `""`).
-- Example:
-
-  ```bash
-  python3 ./api/inv-parts2json.py
-  # Creates data/parts/Electronics/Passives/Capacitors/C_100nF_0402.json
-  ```
-
-### 5. json2inv-parts.py
-
-Imports parts from JSON files in `data/parts` to InvenTree, creating categories as needed.
-
-Usage:
+Pulls categories, parts, BOMs, manufacturer/supplier parts and price breaks into `data/parts`.
 
 ```bash
-python3 ./api/json2inv-parts.py [glob_pattern...] [--force-ipn]
+python3 ./api/inv-parts_to_json.py [glob_pattern...] [--dry-run] [--prune] [-v]
 ```
 
-- Arguments:
-  - `glob_pattern`: Optional glob patterns (e.g., `Electronics/Passives/Capacitors/C_*.json`).
-    Defaults to `**/*.json` (recursive).
-  - `--force-ipn`: Generates default IPN from part name if null or missing.
+- Uses a handful of list calls (all parts, BOM lines, supplier parts ... at once), ~10 s for the dev data.
+- `data/parts/<level>/<category path>/<Name[.REV]>.json` (+ `.bom.json`); categories in `data/parts/0/`.
+- Level = 1 + highest level of the part's dependencies (`variant_of`, `revision_of`, BOM sub-parts);
+  dependency cycles are reported and broken.
+- BOM files hold only the part's own lines (inherited template lines stay with the template).
+- Only changed files are written. A full pull (no patterns) lists files that no longer belong to any
+  part/category as `stale`; `--prune` deletes them (parts can move level, e.g. when a revision is added).
+- Patterns match the real part name or the file name, e.g. `"*Table"`, `"C_*_0402"`.
 - Examples:
 
   ```bash
-  python3 ./api/json2inv-parts.py "Electronics/Passives/Capacitors/C_*.json" --force-ipn  # Imports capacitors
-  python3 ./api/json2inv-parts.py "Paint/Yellow_Paint.json" --force-ipn                   # Imports single part
-  python3 ./api/json2inv-parts.py                                                         # Imports all parts
+  python3 ./api/inv-parts_to_json.py --dry-run   # what would change
+  python3 ./api/inv-parts_to_json.py --prune     # full pull, remove stale files
+  python3 ./api/inv-parts_to_json.py "*Table"    # only matching parts
+  ```
+
+### 5. json_to_inv-parts.py
+
+Pushes `data/parts` (format 2) to InvenTree.
+
+```bash
+python3 ./api/json_to_inv-parts.py [glob_pattern...] [--update] [--dry-run] [-v]
+```
+
+- Order: categories top-down (from `category.json`; on a full push also empty ones), then parts level by
+  level, then BOMs level by level (with BOM validation), then locking.
+- Parts are matched on name + revision. Default: create missing parts (with manufacturer parts, supplier
+  parts, price breaks and BOM); existing parts are skipped.
+- `--update`: also make existing categories, parts, manufacturer/supplier parts, price breaks and BOM lines
+  match the JSON (locked parts are unlocked for the change and locked again). Server items that are not in
+  the JSON are reported, never deleted.
+- Missing companies or dependencies are reported as errors (that part/supplier is skipped); the run goes on.
+- After creating a category it waits until the server reports the right path (InvenTree 1.7 rebuilds
+  category trees in its background worker; creating children too early gives them a wrong path).
+- Patterns are paths under `data/parts` (`.json` optional).
+- Examples:
+
+  ```bash
+  python3 ./api/json_to_inv-parts.py --dry-run                 # everything, show only
+  python3 ./api/json_to_inv-parts.py                           # create all missing (~5 min for 438 parts)
+  python3 ./api/json_to_inv-parts.py --update --dry-run        # what differs on existing parts
+  python3 ./api/json_to_inv-parts.py "*/Furniture/**/*"        # one category tree, all levels
+  python3 ./api/json_to_inv-parts.py "1/Furniture/*_Top"
   ```
 
 ### 6. rm-inv-parts.py
+
+NOTE: not yet updated for JSON format 2 (it still matches the sanitized name, so parts whose real name
+has spaces or dots are not found). See TODO in `CLAUDE.md`.
 
 Deletes parts from InvenTree based on JSON files in `data/parts`.
 
@@ -170,6 +191,9 @@ python3 ./api/rm-inv-parts.py [glob_pattern...] [--remove-json]
   ```
 
 ### 7. rm-inv-categories.py
+
+NOTE: not yet updated for JSON format 2 / InvenTree 1.7 (category DELETE now needs `delete_parts` and
+`delete_child_categories` in the request). See TODO in `CLAUDE.md`.
 
 Deletes empty categories from InvenTree based on folders in `data/parts`.
 
@@ -192,9 +216,8 @@ python3 ./api/rm-inv-categories.py [glob_pattern...] [--remove-json]
 
 ## Notes
 
-- Sanitization: Company and part names have spaces replaced with `_`, dots removed (companies) or replaced with `,` (parts). Categories use `_` for spaces.
-  Company JSON now keeps the real name (sanitized only in the file name); parts/categories still store the
-  sanitized form (TODO #1), including the `supplier_name` / `manufacturer_name` references to companies.
+- Sanitization: only file and directory names are sanitized (spaces -> `_`; dots removed for companies and
+  categories, `.` -> `,` in part names). The JSON always holds the real names.
 - Safety: Test on a non-production instance, as deletions are irreversible. Use `--remove-json` cautiously.
 - Verification: After running scripts, verify results in the InvenTree web interface or via API:
 

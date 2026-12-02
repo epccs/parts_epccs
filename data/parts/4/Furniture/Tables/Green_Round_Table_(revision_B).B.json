@@ -1,0 +1,36 @@
+{
+    "format": 2,
+    "name": "Green Round Table (revision B)",
+    "revision": "B",
+    "IPN": "",
+    "description": "A round table - with green paint",
+    "keywords": null,
+    "units": "",
+    "link": null,
+    "active": true,
+    "locked": false,
+    "assembly": true,
+    "component": true,
+    "trackable": false,
+    "testable": false,
+    "purchaseable": true,
+    "salable": true,
+    "virtual": false,
+    "consumable": false,
+    "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Furniture/Tables",
+    "variant_of": {
+        "name": "Round Table",
+        "revision": ""
+    },
+    "revision_of": {
+        "name": "Green Round Table",
+        "revision": ""
+    },
+    "bom_validated": false,
+    "manufacturer_parts": [],
+    "suppliers": []
+}

@@ -2,61 +2,49 @@
     {
         "name": "Connectors",
         "description": "Connectors, pin headers, etc",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 1,
-        "pathstring": "Electronics/Connectors",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Connectors"
     },
     {
         "name": "IC",
         "description": "Integrated Circuits",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 1,
-        "pathstring": "Electronics/IC",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/IC"
     },
     {
         "name": "Passives",
         "description": "Passive components",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 1,
-        "pathstring": "Electronics/Passives",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Passives"
     },
     {
         "name": "PCB",
         "description": "Printed circuit boards",
-        "default_location": null,
         "default_keywords": null,
-        "parent": 1,
-        "pathstring": "Electronics/PCB",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/PCB"
     },
     {
         "name": "PCBA",
         "description": "PCB assemblies",
-        "default_location": null,
         "default_keywords": "",
-        "parent": 1,
-        "pathstring": "Electronics/PCBA",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/PCBA"
     },
     {
         "name": "Wire",
         "description": "Electronic wire and cables",
-        "default_location": null,
         "default_keywords": "",
-        "parent": 1,
-        "pathstring": "Electronics/Wire",
         "icon": "",
-        "image": ""
+        "structural": false,
+        "pathstring": "Electronics/Wire"
     }
 ]

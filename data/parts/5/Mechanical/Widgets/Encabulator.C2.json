@@ -1,0 +1,33 @@
+{
+    "format": 2,
+    "name": "Encabulator",
+    "revision": "C2",
+    "IPN": "ENCAB",
+    "description": "Synchronous receptance modulator",
+    "keywords": null,
+    "units": "",
+    "link": null,
+    "active": true,
+    "locked": false,
+    "assembly": true,
+    "component": false,
+    "trackable": false,
+    "testable": false,
+    "purchaseable": false,
+    "salable": true,
+    "virtual": false,
+    "consumable": false,
+    "is_template": false,
+    "minimum_stock": 0.0,
+    "maximum_stock": 0.0,
+    "default_expiry": 0,
+    "category": "Mechanical/Widgets",
+    "variant_of": null,
+    "revision_of": {
+        "name": "Encabulator",
+        "revision": "C"
+    },
+    "bom_validated": false,
+    "manufacturer_parts": [],
+    "suppliers": []
+}
