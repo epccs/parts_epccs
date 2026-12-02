@@ -413,3 +413,104 @@ cd ~/git/InvenTree
 git stash && git fetch && git reset --hard origin/stable && git stash pop
 # then back to e. (init database) and f. (start); the override in c. and the HDD backups survive
 ```
+
+### j. Nightly Backups (cron)
+
+Policy: a backup every night at 03:00, keep the **last 7 daily backups**, and keep **Sunday backups for 26 weeks**
+(about 6 months). At steady state that is about 7 + 26 = 33 backups (about 1 MB each with the data of
+2026-12-02, so about 33 MB). Installed on inventree.local 2026-12-02.
+
+InvenTree's own automatic backup (global setting `INVENTREE_BACKUP_ENABLE`) is left **off**. It runs about once a
+day at no settable time, and its retention is only "keep the last N" (`INVENTREE_BACKUP_KEEP_COUNT`). Instead, a cron
+job for rsutherland (in the `docker` group, so no sudo) runs `invoke backup` and then prunes. `invoke backup` without
+`--clean` deletes nothing, so the script does all the pruning.
+
+Each backup writes three files into the HDD backup dir, named with the UTC time:
+`InvenTree-db-<date>-<time>.psql.bin.gz`, the same name plus `.metadata`, and `InvenTree-media-<date>-<time>.tar.gz`.
+The script groups the files by their local date (file mtime, America/Phoenix), so the db and media files of one run
+are always kept or deleted together. More than one backup on a day (e.g. from an update) counts as that one day.
+
+Pruning is by count, not by age: if backups stop for a while, the old ones are not pruned away. The script also
+prunes nothing if that night's backup failed or the HDD is not mounted.
+
+```bash
+cat > ~/bin/inventree-backup.sh <<'EOF'
+#!/bin/bash
+# inventree-backup.sh: nightly InvenTree backup + prune (see BACKEND_SETUP_1.x.md, j.)
+# Keeps the backups of the last 7 days that have one, plus the last 26 Sundays.
+#   inventree-backup.sh            back up, then prune
+#   inventree-backup.sh --dry-run  no backup; list what the prune would delete
+set -u
+COMPOSE_DIR="$HOME/git/InvenTree/contrib/container"
+MOUNT=/srv/samba-share
+BACKUP_DIR="$MOUNT/inventree-backup"
+KEEP_DAILY=7
+KEEP_SUNDAYS=26
+DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+
+log() { echo "$(date '+%F %T') $*"; }
+
+# fstab mounts the HDD with nofail; if it is missing, the backup would land on the NVM
+mountpoint -q "$MOUNT" || { log "ERROR: $MOUNT is not mounted; no backup, nothing pruned"; exit 1; }
+cd "$BACKUP_DIR" || exit 1
+
+if [ $DRY = 0 ]; then
+    log "backup start"
+    if ! (cd "$COMPOSE_DIR" && docker compose exec -T inventree-server invoke backup); then
+        log "ERROR: invoke backup failed; nothing pruned"; exit 1
+    fi
+    # both files of this run must be there (written in the last hour)
+    if [ -z "$(find . -maxdepth 1 -name 'InvenTree-db-*.psql.bin.gz' -mmin -60)" ] ||
+       [ -z "$(find . -maxdepth 1 -name 'InvenTree-media-*.tar.gz' -mmin -60)" ]; then
+        log "ERROR: no new backup files in $BACKUP_DIR; nothing pruned"; exit 1
+    fi
+    log "backup done"
+fi
+
+# local dates that have a backup, newest first
+mapfile -t days < <(for f in InvenTree-*; do [ -e "$f" ] && date -r "$f" +%F; done | sort -ru)
+keep=" "
+for d in "${days[@]:0:KEEP_DAILY}"; do keep+="$d "; done
+n=0
+for d in "${days[@]}"; do
+    if [ "$(date -d "$d" +%u)" = 7 ] && [ $n -lt $KEEP_SUNDAYS ]; then keep+="$d "; n=$((n + 1)); fi
+done
+
+deleted=0
+for f in InvenTree-*; do
+    [ -e "$f" ] || continue
+    case "$keep" in *" $(date -r "$f" +%F) "*) continue ;; esac
+    if [ $DRY = 1 ]; then
+        log "would delete $f"
+    else
+        rm -f -- "$f" && log "deleted $f"
+    fi
+    deleted=$((deleted + 1))
+done
+log "prune: ${#days[@]} days with backups, kept:${keep}, $deleted files $([ $DRY = 1 ] && echo 'would be ')deleted"
+EOF
+chmod +x ~/bin/inventree-backup.sh
+
+# try it: the dry run lists what would be pruned (nothing yet), then one real run
+~/bin/inventree-backup.sh --dry-run
+~/bin/inventree-backup.sh
+ls -la /srv/samba-share/inventree-backup
+
+# install the cron entry (03:00 every day; appends to any existing crontab, no editor needed)
+(crontab -l 2>/dev/null; echo '0 3 * * * $HOME/bin/inventree-backup.sh >> $HOME/inventree-backup.log 2>&1') | crontab -
+crontab -l
+
+# check after a night or two
+tail -n 20 ~/inventree-backup.log
+```
+
+Notes:
+
+- The backup files are root-owned, but the backup dir is owned by rsutherland, so the script can delete them
+  without sudo (and so can Samba).
+- Without an MTA cron does not mail, so the log is the only record. A failed night only shows up there until
+  email is set up (TODO 13). Check it now and then, and check the share holds a backup from last night.
+- `docker compose exec` needs the stack running. If InvenTree is down at 03:00 (e.g. mid-update), that night is
+  logged as a failed backup and nothing is pruned.
+- Remove the schedule with `crontab -l | grep -v inventree-backup.sh | crontab -`.
+- To be added: a copy of the backup dir to another computer, since the HDD is in the same box.

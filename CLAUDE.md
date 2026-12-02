@@ -74,6 +74,6 @@ items) are instance data, not carried. Company address order in JSON is now by c
 
 13. **Email.** Never got SMTP working (gmail app password in `.env`). Work out a setup that works
     (test with InvenTree's test-email action / `invoke` shell) and document it in `BACKEND_SETUP_1.x.md`.
-14. **Automatic backups.** Backups now go to the HDD (`/srv/samba-share/inventree-backup`, via
-    `docker-compose.override.yml`), but only when `invoke backup`/`invoke update` is run. Enable/schedule
-    InvenTree's automatic backup and decide on retention.
+14. **Off-machine backup copy.** Nightly backups are done (2026-12-02: cron 03:00 runs
+    `~/bin/inventree-backup.sh`, keeps 7 dailies + 26 Sundays, log `~/inventree-backup.log`; see
+    `BACKEND_SETUP_1.x.md` j.). Still to do: copy the backups to another computer (the owner will sort out how).
