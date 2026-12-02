@@ -43,5 +43,12 @@
             "email": "manuel.marlow@mcmaster-carr.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-008",
+            "note": ""
+        }
     ]
 }

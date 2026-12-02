@@ -30,31 +30,42 @@
             "manufacturer_name": "Susumu",
             "MPN": "RR0510P-104-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RT0402BRD07100KL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": [
+                {
+                    "template": "Package",
+                    "data": "0402",
+                    "note": ""
+                }
+            ]
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-2AEB104X",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CPF0402B100KE1",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RG1005P-104-B-T5",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +319,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/10",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "100k",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

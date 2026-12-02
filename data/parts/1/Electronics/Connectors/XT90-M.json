@@ -30,8 +30,11 @@
             "manufacturer_name": "AMASS",
             "MPN": "XT90-M",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": []
 }

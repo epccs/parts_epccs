@@ -32,5 +32,7 @@
     },
     "bom_validated": true,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": []
 }

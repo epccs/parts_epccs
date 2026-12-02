@@ -30,21 +30,6 @@
             "link": ""
         },
         {
-            "title": "HQ",
-            "primary": false,
-            "line1": "Hastings Street 26",
-            "line2": "",
-            "postal_code": "17642",
-            "postal_city": "Kent",
-            "province": "Palau",
-            "country": "Belize",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "East Branch",
             "primary": false,
             "line1": "Monitor Street 33",
@@ -68,6 +53,21 @@
             "postal_city": "Grandview",
             "province": "",
             "country": "Sierra Leone",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "HQ",
+            "primary": false,
+            "line1": "Hastings Street 26",
+            "line2": "",
+            "postal_code": "17642",
+            "postal_city": "Kent",
+            "province": "Palau",
+            "country": "Belize",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -103,5 +103,6 @@
             "email": "melody.saunders@customer.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

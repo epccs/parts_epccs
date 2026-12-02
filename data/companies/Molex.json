@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "642 Cooper Point",
-            "line2": "",
-            "postal_code": "58570",
-            "postal_city": "Katherinebury",
-            "province": "North Carolina",
-            "country": "Taiwan",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "919 Donovan Hill Apt. 811",
@@ -38,6 +23,21 @@
             "postal_city": "North Christopher",
             "province": "Maine",
             "country": "Saint Martin",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "642 Cooper Point",
+            "line2": "",
+            "postal_code": "58570",
+            "postal_city": "Katherinebury",
+            "province": "North Carolina",
+            "country": "Taiwan",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "paulette.walker@molex.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

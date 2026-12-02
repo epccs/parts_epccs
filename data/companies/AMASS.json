@@ -14,5 +14,12 @@
     "is_internal": false,
     "tax_id": "",
     "addresses": [],
-    "contacts": []
+    "contacts": [],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-001",
+            "note": ""
+        }
+    ]
 }

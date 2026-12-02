@@ -30,31 +30,36 @@
             "manufacturer_name": "Susumu",
             "MPN": "RR0510P-563-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-2AEB563X",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Vishay Dale",
             "MPN": "TNPW04025K56BEED",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RC0402FR-0756K2L",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "KOA Speer Electronics, Inc.",
             "MPN": "RK73B1ETTP563J",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/10",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "56kohm",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

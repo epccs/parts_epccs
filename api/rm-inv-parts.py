@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: rm-inv-parts.py
-# version: 2026-12-02-v1 (JSON format 2)
+# version: 2026-12-02-v2 (JSON format 2)
 # --------------------------------------------------------------
 # Delete InvenTree parts named by JSON files in data/parts/<level>/... (format 2)
 # * Glob patterns are required, relative to data/parts like json_to_inv-parts.py
@@ -9,8 +9,8 @@
 # * Every selected part is checked first. Deleting a part in InvenTree 1.7:
 #     - needs the part unlocked and inactive (this script does that just before deleting)
 #     - is refused while the part is a sub-part in a BOM
-#     - CASCADE deletes its BOM lines, supplier/manufacturer parts (+ price breaks), stock items
-#       (+ their return order lines) and build orders
+#     - CASCADE deletes its BOM lines, parameters, test templates, supplier/manufacturer parts
+#       (+ price breaks), stock items (+ their test results and return order lines) and build orders
 #     - leaves sales order and purchase order lines in place but unlinked
 #     - unlinks its variants (variant_of) and revisions (revision_of)
 # * Always BLOCKED: a part used in the BOM of a part that is not selected, or with variants or
@@ -34,7 +34,8 @@ import argparse
 from collections import defaultdict
 
 from inv_common import (
-    BOM_API, MANUFACTURER_PART_API, PART_API, PARTS_DIR, SUPPLIER_PART_API,
+    BOM_API, MANUFACTURER_PART_API, MODEL_PART, PARAMETER_API, PART_API, PARTS_DIR, SUPPLIER_PART_API,
+    TEST_TEMPLATE_API,
     ApiError, InvenTreeAPI, load_part_files, part_key, part_label, set_verbose,
 )
 
@@ -47,6 +48,8 @@ RO_LINE_API = "order/ro-line/"
 # (label, blocks deletion without --clean-dependencies, what happens)
 DEPENDENCIES = [
     ("BOM lines", False, "deleted"),
+    ("parameters", False, "deleted"),
+    ("test templates", False, "deleted"),
     ("supplier parts", False, "deleted"),
     ("manufacturer parts", False, "deleted"),
     ("stock items", True, "deleted"),
@@ -94,6 +97,9 @@ class Server:
         ro_lines = [{"part": stock_part.get(r["item"])} for r in api.get_all(RO_LINE_API)]
         self.counts = {
             "BOM lines": count_by(bom, "part"),
+            "parameters": count_by([p for p in api.get_all(PARAMETER_API) if p.get("model_type") == MODEL_PART],
+                                   "model_id"),
+            "test templates": count_by(api.get_all(TEST_TEMPLATE_API), "part"),
             "supplier parts": count_by(api.get_all(SUPPLIER_PART_API), "part"),
             "manufacturer parts": count_by(api.get_all(MANUFACTURER_PART_API), "part"),
             "stock items": count_by(stock, "part"),

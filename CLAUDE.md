@@ -29,6 +29,7 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - `api/json_to_inv-parts.py` — push the JSON back into an instance
 - `api/inv-companies2json.py`, `api/json2inv-companies.py` — companies pull/push
 - `api/rm-inv-*.py` — delete parts/categories/companies from an instance
+- `data/parameters/` — parameter templates + selection lists (pulled by both pull scripts, pushed on demand)
 - `Parts_JSON.md` — JSON formats; `api_documentation.md` — script CLI usage
 - Level dirs: `0/` holds `category.json` files; level N parts depend only on parts at levels < N
   (dependencies = `variant_of` + `revision_of` + BOM sub-parts). Part JSON is format 2 (`"format": 2`).
@@ -61,10 +62,13 @@ company contacts. Pull -> push -> pull between dev and inventree.local gives ide
 Done 2026-12-02 (16): rm-inv-parts.py / rm-inv-categories.py rewritten for format 2 (dependency-ordered,
 blocking report, `--dry-run`); tested on inventree.local by deleting Furniture + Category 0 and re-pushing
 (round trip identical). Fixed the push race with background BOM validation found by that test.
+Done 2026-12-02 (17): parameters (parts, manufacturer parts, companies), parameter templates + selection lists
+(`data/parameters/`), part test templates, category default parameters; still format 2 (new keys). Pushed to
+inventree.local; dev and prod pulls identical. Attachments: none on dev, not carried. Test results (on stock
+items) are instance data, not carried. Company address order in JSON is now by content (was pk order).
 
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
-17. Optional: part parameters, test templates, attachments are not pulled/pushed (check whether dev uses them).
 
 ## TODO — server (inventree.local)
 

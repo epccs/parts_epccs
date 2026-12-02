@@ -177,5 +177,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/2",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "470",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

@@ -26,5 +26,26 @@
     "revision_of": null,
     "bom_validated": false,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": [
+        {
+            "test_name": "Bolt Check",
+            "description": "Bolts are torqued to the required value",
+            "enabled": true,
+            "required": true,
+            "requires_value": true,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Grease Applied",
+            "description": "Grease applied to terminals",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        }
+    ]
 }

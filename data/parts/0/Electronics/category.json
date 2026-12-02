@@ -5,7 +5,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Connectors"
+        "pathstring": "Electronics/Connectors",
+        "parameter_templates": []
     },
     {
         "name": "IC",
@@ -13,7 +14,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/IC"
+        "pathstring": "Electronics/IC",
+        "parameter_templates": []
     },
     {
         "name": "Passives",
@@ -21,7 +23,13 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Passives"
+        "pathstring": "Electronics/Passives",
+        "parameter_templates": [
+            {
+                "template": "Tolerance",
+                "default_value": ""
+            }
+        ]
     },
     {
         "name": "PCB",
@@ -29,7 +37,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/PCB"
+        "pathstring": "Electronics/PCB",
+        "parameter_templates": []
     },
     {
         "name": "PCBA",
@@ -37,7 +46,8 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/PCBA"
+        "pathstring": "Electronics/PCBA",
+        "parameter_templates": []
     },
     {
         "name": "Wire",
@@ -45,6 +55,7 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Wire"
+        "pathstring": "Electronics/Wire",
+        "parameter_templates": []
     }
 ]

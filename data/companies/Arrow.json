@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "9253 Brown Fort",
-            "line2": "",
-            "postal_code": "55907",
-            "postal_city": "South Joshua",
-            "province": "Wisconsin",
-            "country": "Lesotho",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "70680 Shannon Rapid Apt. 570",
@@ -38,6 +23,21 @@
             "postal_city": "Jenniferport",
             "province": "Arkansas",
             "country": "Holy See (Vatican City State)",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "9253 Brown Fort",
+            "line2": "",
+            "postal_code": "55907",
+            "postal_city": "South Joshua",
+            "province": "Wisconsin",
+            "country": "Lesotho",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -57,6 +57,18 @@
             "phone": "",
             "email": "paul.shaw@arrow.com",
             "role": ""
+        }
+    ],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "NET-30",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-003",
+            "note": ""
         }
     ]
 }

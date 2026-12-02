@@ -5,6 +5,7 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Connectors/Pin Headers"
+        "pathstring": "Electronics/Connectors/Pin Headers",
+        "parameter_templates": []
     }
 ]

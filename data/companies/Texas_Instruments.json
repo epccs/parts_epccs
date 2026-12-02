@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "7494 Stewart Meadows",
-            "line2": "",
-            "postal_code": "92231",
-            "postal_city": "South Cesarborough",
-            "province": "Texas",
-            "country": "Haiti",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "264 David Villages",
@@ -38,6 +23,21 @@
             "postal_city": "Lake Michael",
             "province": "New Mexico",
             "country": "Kenya",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "7494 Stewart Meadows",
+            "line2": "",
+            "postal_code": "92231",
+            "postal_city": "South Cesarborough",
+            "province": "Texas",
+            "country": "Haiti",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -57,6 +57,13 @@
             "phone": "",
             "email": "joseph.mason@texas.com",
             "role": ""
+        }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-015",
+            "note": ""
         }
     ]
 }

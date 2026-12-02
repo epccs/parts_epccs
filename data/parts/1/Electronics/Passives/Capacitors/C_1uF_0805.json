@@ -30,7 +30,8 @@
             "manufacturer_name": "Samsung Electro-Mechanics",
             "MPN": "CL21B105KPFNNNE",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -184,5 +185,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "1uF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "5",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

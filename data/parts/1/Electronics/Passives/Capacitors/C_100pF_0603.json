@@ -30,7 +30,8 @@
             "manufacturer_name": "AVX Corporation",
             "MPN": "06031C101JAT2A",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -184,5 +185,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "100pF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0603",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "20",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

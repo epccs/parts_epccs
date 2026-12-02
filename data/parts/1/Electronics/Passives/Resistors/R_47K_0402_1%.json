@@ -30,31 +30,36 @@
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-2AEB473X",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RG1005P-473-B-T5",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RC0402FR-0747KL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CRGCQ0402F47K",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RT0402BRE0747KL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/10",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "47kohm",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

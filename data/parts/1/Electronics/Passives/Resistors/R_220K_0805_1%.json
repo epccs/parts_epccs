@@ -30,31 +30,36 @@
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CRG0805F220K",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CRGCQ0805F220K",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RR1220P-224-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Rohm Semiconductor",
             "MPN": "KTR10EZPF2203",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RG2012P-224-B-T5",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/5",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "220kR",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

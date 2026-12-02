@@ -87,5 +87,23 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "Red",
+            "note": ""
+        },
+        {
+            "template": "Material",
+            "data": "Silicon",
+            "note": ""
+        },
+        {
+            "template": "Wire Gauge",
+            "data": "10",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

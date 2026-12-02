@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "31892 Hess Extensions",
-            "line2": "",
-            "postal_code": "52552",
-            "postal_city": "Jamesberg",
-            "province": "Illinois",
-            "country": "Faroe Islands",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "477 Michael Heights Suite 185",
@@ -38,6 +23,21 @@
             "postal_city": "South Catherine",
             "province": "Wisconsin",
             "country": "Netherlands",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "31892 Hess Extensions",
+            "line2": "",
+            "postal_code": "52552",
+            "postal_city": "Jamesberg",
+            "province": "Illinois",
+            "country": "Faroe Islands",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "lola.campos@murata.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

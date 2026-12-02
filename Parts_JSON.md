@@ -8,7 +8,8 @@ General rules (InvenTree 1.7, written by the `api/` pull scripts):
   sanitized copies only (spaces -> `_`; dots removed for companies/categories, `.` -> `,` in part names;
   `<>:"/\|?*` -> `_`) and are never parsed back.
 - Other records point to parts by `{"name", "revision"}` and to companies by name.
-- Instance-specific values (database ids, images, stock, users, locations) are not stored.
+- Instance-specific values (database ids, images, stock, test results, users, locations) are not stored.
+- Parameters point to their template by name; the templates are in `data/parameters/`.
 
 ## Companies JSON Structure
 
@@ -54,13 +55,20 @@ General rules (InvenTree 1.7, written by the `api/` pull scripts):
             "email": "michelle.leblanc@digikey.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        { "template": "Payment Terms", "data": "COD", "note": "" },
+        { "template": "Supplier ID", "data": "SUP-004", "note": "" }
     ]
 }
 ```
 
+Addresses are written primary first, then by title and street (not in server order, which differs between
+instances).
+
 ## Parts JSON Structure (format 2)
 
-`data/parts/<level>/<category path>/<Name[.REV]>.json` (shortened: one supplier, two price breaks).
+`data/parts/<level>/<category path>/<Name[.REV]>.json` (shortened: one supplier, two price breaks, two of its four parameters).
 The companies (Samsung Electro-Mechanics, DigiKey) must be on the server before this part is pushed.
 
 ```JSON
@@ -96,7 +104,8 @@ The companies (Samsung Electro-Mechanics, DigiKey) must be on the server before 
             "manufacturer_name": "Samsung Electro-Mechanics",
             "MPN": "CL10B104KB8NNNL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -117,7 +126,12 @@ The companies (Samsung Electro-Mechanics, DigiKey) must be on the server before 
                 { "quantity": 1000.0, "price": 0.2037, "price_currency": "USD" }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        { "template": "Capacitance", "data": "100nF", "note": "" },
+        { "template": "Package", "data": "0603", "note": "" }
+    ],
+    "test_templates": []
 }
 ```
 
@@ -135,6 +149,25 @@ The companies (Samsung Electro-Mechanics, DigiKey) must be on the server before 
 - `manufacturer_parts`: every manufacturer part of this part; a supplier entry links to one by
   `manufacturer_name` + `MPN`.
 - `price_breaks`: belong to that supplier part only.
+- `parameters` (part and manufacturer part): `{"template", "data", "note"}`, one per template, sorted by
+  template name. `data` is the value as entered (units included, e.g. `"220kohm"`, `"3 m"`).
+- `test_templates`: the part's own test templates (variants inherit their template's), e.g.
+
+  ```JSON
+  "test_templates": [
+      {
+          "test_name": "Continuity Checks",
+          "description": "Passes all electrical continuity checks",
+          "enabled": true,
+          "required": true,
+          "requires_value": false,
+          "requires_attachment": false,
+          "choices": ""
+      }
+  ]
+  ```
+
+- A file without `parameters` / `test_templates` (older pull) is still pushed; those are then left alone.
 
 ## Assembly JSON Structures
 
@@ -182,7 +215,33 @@ lists the categories directly below that path.
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Connectors"
+        "pathstring": "Electronics/Connectors",
+        "parameter_templates": []
+    }
+]
+```
+
+`parameter_templates`: the category's default parameters, e.g.
+`[{ "template": "Package", "default_value": "0805" }, { "template": "Resistance", "default_value": "" }]`.
+
+## Parameter templates
+
+`data/parameters/templates.json` (every template) and `data/parameters/selection_lists.json` (the selection
+lists templates use, with their entries). `model_type` limits a template to one kind of object
+(`"company.company"`, ...; `null` = any); `selectionlist` is the list's name.
+
+```JSON
+[
+    {
+        "name": "Resistance",
+        "units": "ohms",
+        "description": "Resistance value",
+        "model_type": null,
+        "checkbox": false,
+        "choices": "",
+        "enabled": true,
+        "unique": 0,
+        "selectionlist": null
     }
 ]
 ```
@@ -197,6 +256,10 @@ dependency already on the server. The push script does this ordering itself.
 data/
 ├── companies/                 # Companies (suppliers, manufacturers, customers) from inv-companies2json.py
 │   └── DigiKey.json
+│
+├── parameters/                # parameter templates + selection lists (written by both pull scripts)
+│   ├── templates.json
+│   └── selection_lists.json
 │
 ├── parts/                     # all parts (templates, assemblies, real parts) from inv-parts_to_json.py
 │   ├── 0/category.json                                  # top-level categories

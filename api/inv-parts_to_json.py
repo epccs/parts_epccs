@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: inv-parts_to_json.py
-# version: 2026-12-01-v6 (JSON format 2)
+# version: 2026-12-02-v1 (JSON format 2)
 # --------------------------------------------------------------
 # Pull parts, BOMs, suppliers/manufacturers/price breaks and categories from InvenTree
 # -> data/parts/<level>/<category path>/<Name[.REV]>.json (+ .bom.json)
@@ -14,6 +14,9 @@
 # * BOM files hold only the part's own BOM lines (lines inherited from a template stay with
 #   the template), with all BOM fields; "bom_validated" records the part's BOM validation.
 # * Price breaks are per supplier part.
+# * Parameters (by template name) of parts and manufacturer parts, the part's own test templates
+#   (variants inherit their template's) and category default parameter templates are stored too;
+#   data/parameters/templates.json + selection_lists.json hold the parameter templates (always all).
 # * Only files whose content changed are written; --dry-run writes nothing.
 # * A full pull (no patterns) reports files that no longer match a part/category as stale;
 #   --prune deletes them (needed after moving to format 2, or when parts change level).
@@ -29,11 +32,12 @@ import json
 from collections import defaultdict
 
 from inv_common import (
-    BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, COMPANY_API, MANUFACTURER_PART_API,
-    MANUFACTURER_PART_FIELDS, PART_API, PART_FIELDS, PART_FORMAT, PARTS_DIR, PRICE_BREAK_API,
-    PRICE_BREAK_FIELDS, SUPPLIER_PART_API, SUPPLIER_PART_FIELDS,
-    ApiError, InvenTreeAPI, category_dir, debug, glob_match, norm, part_label, part_ref,
-    sanitize_part_stem, set_verbose,
+    BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, CATEGORY_PARAMETER_API, COMPANY_API,
+    MANUFACTURER_PART_API, MANUFACTURER_PART_FIELDS, MODEL_MANUFACTURER_PART, MODEL_PART, PART_API,
+    PART_FIELDS, PART_FORMAT, PARTS_DIR, PRICE_BREAK_API, PRICE_BREAK_FIELDS, SUPPLIER_PART_API,
+    SUPPLIER_PART_FIELDS, TEST_TEMPLATE_API, TEST_TEMPLATE_FIELDS,
+    ApiError, InvenTreeAPI, category_dir, debug, glob_match, norm, parameters_by_model, parameters_to_json,
+    part_label, part_ref, pull_parameter_files, sanitize_part_stem, set_verbose,
 )
 
 
@@ -120,10 +124,16 @@ def main():
     mps = {m["pk"]: m for m in api.get_all(MANUFACTURER_PART_API)}
     mp_by_part = group(mps.values(), "part")
     pb_by_sp = group(api.get_all(PRICE_BREAK_API), "part")
+    params = parameters_by_model(api)
+    tests_by_part = group(api.get_all(TEST_TEMPLATE_API), "part")
+    cat_params = group(api.get_all(CATEGORY_PARAMETER_API), "category")
     print(f"Fetched {len(parts)} parts, {len(categories)} categories, "
           f"{sum(map(len, bom_by_part.values()))} BOM lines, {sum(map(len, sp_by_part.values()))} supplier parts, "
-          f"{len(mps)} manufacturer parts, {sum(map(len, pb_by_sp.values()))} price breaks")
+          f"{len(mps)} manufacturer parts, {sum(map(len, pb_by_sp.values()))} price breaks, "
+          f"{sum(map(len, params.values()))} parameters, {sum(map(len, tests_by_part.values()))} test templates")
 
+    # parameter templates + their selection lists (always all of them)
+    templates = pull_parameter_files(api, args.dry_run)
     writer = Writer(args.dry_run)
 
     # ------------------------------------------------------------------
@@ -134,6 +144,10 @@ def main():
     for c in sorted(categories.values(), key=lambda c: c["pathstring"].lower()):
         entry = {k: c.get(k) for k in CATEGORY_FIELDS}
         entry["pathstring"] = c["pathstring"]
+        entry["parameter_templates"] = sorted(
+            ({"template": templates[cp["template"]]["name"] if cp["template"] in templates else f"#{cp['template']}",
+              "default_value": cp.get("default_value")} for cp in cat_params.get(c["pk"], [])),
+            key=lambda t: t["template"].lower())
         children[c.get("parent")].append(entry)
     for parent_pk, subs in children.items():
         rel = category_dir(categories[parent_pk]["pathstring"]) if parent_pk else None
@@ -188,7 +202,8 @@ def main():
             data["bom_validated"] = bool(api.get(f"{PART_API}{pk}/bom-validate/").get("bom_validated"))
 
         data["manufacturer_parts"] = [
-            {"manufacturer_name": companies.get(m["manufacturer"], ""), **{k: m.get(k) for k in MANUFACTURER_PART_FIELDS}}
+            {"manufacturer_name": companies.get(m["manufacturer"], ""), **{k: m.get(k) for k in MANUFACTURER_PART_FIELDS},
+             "parameters": parameters_to_json(params.get((MODEL_MANUFACTURER_PART, m["pk"]), []), templates)}
             for m in sorted(mp_by_part.get(pk, []), key=lambda m: m["pk"])
         ]
         suppliers = []
@@ -205,6 +220,9 @@ def main():
             ]
             suppliers.append(entry)
         data["suppliers"] = suppliers
+        data["parameters"] = parameters_to_json(params.get((MODEL_PART, pk), []), templates)
+        data["test_templates"] = [{k: t.get(k) for k in TEST_TEMPLATE_FIELDS}
+                                  for t in sorted(tests_by_part.get(pk, []), key=lambda t: t["test_name"].lower())]
         writer.write(folder / f"{stem}.json", data,
                      f"({part_label(p['name'], p.get('revision'))}, level {levels[pk]})")
 

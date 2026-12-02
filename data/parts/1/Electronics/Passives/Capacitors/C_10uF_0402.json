@@ -30,13 +30,15 @@
             "manufacturer_name": "TDK Corporation",
             "MPN": "CGJ X7R E1 KIT",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Murata Electronics",
             "MPN": "GRM15-KIT-X5R-X7R-DE",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -215,5 +217,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "10uF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "10",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

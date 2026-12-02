@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "282 Thomas Courts",
-            "line2": "",
-            "postal_code": "65851",
-            "postal_city": "South Ronald",
-            "province": "Rhode Island",
-            "country": "Falkland Islands (Malvinas)",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "735 Scott Port Apt. 604",
@@ -38,6 +23,21 @@
             "postal_city": "North Elizabeth",
             "province": "Indiana",
             "country": "Dominican Republic",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "282 Thomas Courts",
+            "line2": "",
+            "postal_code": "65851",
+            "postal_city": "South Ronald",
+            "province": "Rhode Island",
+            "country": "Falkland Islands (Malvinas)",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "lori.meyer@kemet.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

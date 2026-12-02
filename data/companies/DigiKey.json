@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "2038 Carla Tunnel",
-            "line2": "",
-            "postal_code": "59870",
-            "postal_city": "West Robert",
-            "province": "Rhode Island",
-            "country": "United Kingdom",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "04964 Cox View Suite 815",
@@ -38,6 +23,21 @@
             "postal_city": "Wesleyport",
             "province": "Delaware",
             "country": "Bolivia",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "2038 Carla Tunnel",
+            "line2": "",
+            "postal_code": "59870",
+            "postal_city": "West Robert",
+            "province": "Rhode Island",
+            "country": "United Kingdom",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -57,6 +57,18 @@
             "phone": "",
             "email": "jimmy.mcleod@digikey.com",
             "role": ""
+        }
+    ],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "COD",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-004",
+            "note": ""
         }
     ]
 }

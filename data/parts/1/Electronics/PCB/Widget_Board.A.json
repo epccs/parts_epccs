@@ -71,5 +71,7 @@
             "MPN": "",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [],
+    "test_templates": []
 }

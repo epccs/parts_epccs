@@ -5,7 +5,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Category 0"
+        "pathstring": "Category 0",
+        "parameter_templates": []
     },
     {
         "name": "Consumables",
@@ -13,7 +14,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Consumables"
+        "pathstring": "Consumables",
+        "parameter_templates": []
     },
     {
         "name": "Electronics",
@@ -21,7 +23,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics"
+        "pathstring": "Electronics",
+        "parameter_templates": []
     },
     {
         "name": "Furniture",
@@ -29,7 +32,8 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Furniture"
+        "pathstring": "Furniture",
+        "parameter_templates": []
     },
     {
         "name": "Mechanical",
@@ -37,7 +41,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Mechanical"
+        "pathstring": "Mechanical",
+        "parameter_templates": []
     },
     {
         "name": "Paint",
@@ -45,6 +50,7 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Paint"
+        "pathstring": "Paint",
+        "parameter_templates": []
     }
 ]

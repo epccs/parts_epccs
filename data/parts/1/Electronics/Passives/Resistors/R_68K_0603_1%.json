@@ -30,31 +30,36 @@
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CRGCQ0603F68K",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RC0201FR-0768KL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERJ-1GNF7681C",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RR0816P-683-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERJ-PB3B7681V",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0603",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/10",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "68kohm",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

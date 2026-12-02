@@ -30,31 +30,36 @@
             "manufacturer_name": "Vishay Dale",
             "MPN": "RCA0603100KFKEAHP",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Bourns Inc.",
             "MPN": "CRT0603-BY-1003ELF",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RR0816P-104-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RG1608P-104-B-T5",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RG1608N-104-W-T1",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0603",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/10",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "100kohm",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

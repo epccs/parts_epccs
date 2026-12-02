@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: rm-inv-companies.py
-# version: 2026-12-01-v2
+# version: 2026-12-02-v1
 # --------------------------------------------------------------
 # Delete InvenTree companies named by JSON files in data/companies/
 # * Glob patterns are required (file names or company names), e.g. 'Customer_?.json', '*'
@@ -32,6 +32,7 @@ from inv_common import (
 DEPENDENCIES = [
     ("addresses", "company/address/", "company", False, "deleted"),
     ("contacts", "company/contact/", "company", False, "deleted"),
+    ("parameters", "parameter/", {"model_type": "company.company"}, False, "deleted"),
     ("supplier parts", "parts_supplied", None, True, "deleted"),
     ("supplier price breaks", "company/price-break/", "supplier", True, "deleted"),
     ("manufacturer parts", "parts_manufactured", None, True, "deleted"),
@@ -57,6 +58,8 @@ def check_dependencies(api, company) -> dict:
     for label, source, flt, _, _ in DEPENDENCIES:
         if flt is None:
             deps[label] = company.get(source) or 0  # count included in the company record
+        elif isinstance(flt, dict):  # generic parameters: filter by model type + id
+            deps[label] = api.count(source, {**flt, "model_id": company["pk"]})
         else:
             deps[label] = count_or_zero(api, source, {flt: company["pk"]})
     return deps

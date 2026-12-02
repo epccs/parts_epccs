@@ -41,5 +41,23 @@
             "MPN": "",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Length",
+            "data": "10",
+            "note": ""
+        },
+        {
+            "template": "Material",
+            "data": "Alloy",
+            "note": ""
+        },
+        {
+            "template": "Thread",
+            "data": "5",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

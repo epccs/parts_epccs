@@ -41,5 +41,23 @@
             "MPN": "",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Length",
+            "data": "15",
+            "note": ""
+        },
+        {
+            "template": "Material",
+            "data": "Stainless Steel",
+            "note": ""
+        },
+        {
+            "template": "Thread",
+            "data": "3",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

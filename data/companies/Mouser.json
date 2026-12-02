@@ -58,5 +58,17 @@
             "email": "shawanda.lopez@mouser.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "EOM",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-009",
+            "note": ""
+        }
     ]
 }

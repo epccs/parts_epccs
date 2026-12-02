@@ -30,8 +30,27 @@
             "manufacturer_name": "Hammond Manufacturing",
             "MPN": "1553WDBK",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [
+        {
+            "template": "Height",
+            "data": "25",
+            "note": ""
+        },
+        {
+            "template": "Length",
+            "data": "147",
+            "note": ""
+        },
+        {
+            "template": "Width",
+            "data": "90",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

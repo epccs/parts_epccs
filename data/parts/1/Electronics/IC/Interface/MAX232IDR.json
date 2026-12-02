@@ -30,7 +30,8 @@
             "manufacturer_name": "Texas Instruments",
             "MPN": "MAX232IDR",
             "description": "MAX232IDR",
-            "link": ""
+            "link": "",
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -59,5 +60,7 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [],
+    "test_templates": []
 }

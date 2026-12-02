@@ -14,5 +14,6 @@
     "is_internal": true,
     "tax_id": "",
     "addresses": [],
-    "contacts": []
+    "contacts": [],
+    "parameters": []
 }

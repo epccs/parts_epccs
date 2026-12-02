@@ -30,31 +30,36 @@
             "manufacturer_name": "TE Connectivity Passive Product",
             "MPN": "CRG0805F68K",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-6AEB683V",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-6ARB912V",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RC0805FR-0768KL",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Yageo",
             "MPN": "RC0805FR-0768K1L",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/5",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "68kohm",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

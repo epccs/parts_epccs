@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # file name: json2inv-companies.py
-# version: 2026-12-01-v4
+# version: 2026-12-02-v1
 # --------------------------------------------------------------
-# Import companies + addresses + contacts from data/companies/*.json -> InvenTree
+# Import companies + addresses + contacts + parameters from data/companies/*.json -> InvenTree
+# * Parameter templates the companies use are created from data/parameters/ when missing
+#   (a full push creates every template there); parameters are matched by template
 # * Company name comes from the JSON "name" (not the file name)
 # * Existing companies are matched by exact name, falling back to the sanitized form
 #   (older JSON files stored 'Bourns_Inc' for 'Bourns Inc.'), so re-runs do not duplicate
@@ -22,8 +24,8 @@
 import argparse
 
 from inv_common import (
-    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_FIELDS, CONTACT_API, CONTACT_FIELDS,
-    ApiError, CompanyIndex, InvenTreeAPI, address_key, contact_key, load_company_files, norm,
+    ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_FIELDS, CONTACT_API, CONTACT_FIELDS, MODEL_COMPANY,
+    ApiError, CompanyIndex, InvenTreeAPI, ParameterSync, address_key, contact_key, load_company_files, norm,
     sanitize_filename, set_verbose,
 )
 
@@ -76,7 +78,7 @@ def sync_children(api, company_pk, data, server_children, dry_run, label) -> int
 
 
 def summary_counts(data: dict) -> str:
-    return ", ".join(f"{len(data[k] or [])} {k}" for k, *_ in CHILDREN if k in data)
+    return ", ".join(f"{len(data[k] or [])} {k}" for k in [c[0] for c in CHILDREN] + ["parameters"] if k in data)
 
 
 def main():
@@ -102,6 +104,8 @@ def main():
         grouped = server_children.setdefault(key, {})
         for item in api.get_all(endpoint):
             grouped.setdefault(item["company"], []).append(item)
+    params = ParameterSync(api, args.dry_run, args.update)
+    errors = params.push_all_templates() if not args.patterns else 0
 
     counts = {"created": 0, "updated": 0, "unchanged": 0, "skipped": 0, "failed": 0}
     for path, data in files:
@@ -117,6 +121,7 @@ def main():
                     index.add(new)
                     new_pk = new["pk"]
                 sync_children(api, new_pk, data, {}, args.dry_run, name)
+                params.run(params.plan(MODEL_COMPANY, new_pk, data.get("parameters"), name), name)
                 counts["created"] += 1
                 continue
 
@@ -137,13 +142,16 @@ def main():
                 if not args.dry_run:
                     api.patch(f"{COMPANY_API}{existing['pk']}/", diff)
             n = sync_children(api, existing["pk"], data, server_children, args.dry_run, label)
+            n += params.run(params.plan(MODEL_COMPANY, existing["pk"], data.get("parameters"), label), label)
             changed = changed or bool(n)
             counts["updated" if changed else "unchanged"] += 1
-        except ApiError as e:
+        except (ApiError, LookupError) as e:
             counts["failed"] += 1
             print(f"ERROR: {path.name}: {e}")
 
     print("SUMMARY: " + ", ".join(f"{v} {k}" for k, v in counts.items() if v or k in ("created", "failed"))
+          + "".join(f"; {v} {k}" for k, v in params.counts.items())
+          + (f"; {errors} template errors" if errors else "")
           + ("   (existing companies not checked; use --update)" if counts["skipped"] else "")
           + ("   (dry run, nothing changed)" if args.dry_run else ""))
 

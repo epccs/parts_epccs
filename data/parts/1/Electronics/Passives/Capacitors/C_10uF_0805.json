@@ -30,13 +30,21 @@
             "manufacturer_name": "TDK Corporation",
             "MPN": "CGA4J1X7R0J106K125AC",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": [
+                {
+                    "template": "Temperature Coefficient",
+                    "data": "X7R",
+                    "note": ""
+                }
+            ]
         },
         {
             "manufacturer_name": "TDK Corporation",
             "MPN": "C2012X7R1A106M125AC",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -215,5 +223,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "10uF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "20",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

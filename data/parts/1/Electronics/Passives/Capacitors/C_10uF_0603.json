@@ -30,13 +30,15 @@
             "manufacturer_name": "Samsung Electro-Mechanics",
             "MPN": "CL10B106MQ8NRNC",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "KEMET",
             "MPN": "C0603C104K5RECAUTO",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -215,5 +217,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "10uF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0603",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "10",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

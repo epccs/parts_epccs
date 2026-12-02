@@ -30,7 +30,8 @@
             "manufacturer_name": "Hammond Manufacturing",
             "MPN": "1551ABK",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -48,5 +49,28 @@
             "MPN": "1551ABK",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "Black",
+            "note": ""
+        },
+        {
+            "template": "Height",
+            "data": "15",
+            "note": ""
+        },
+        {
+            "template": "Length",
+            "data": "35",
+            "note": ""
+        },
+        {
+            "template": "Width",
+            "data": "20",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

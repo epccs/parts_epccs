@@ -29,5 +29,13 @@
     "revision_of": null,
     "bom_validated": true,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "Blue",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

@@ -343,3 +343,284 @@ def category_files() -> list[tuple[Path, list[dict]]]:
 def load_category_defs() -> dict[str, dict]:
     """Category JSON entries by pathstring."""
     return {c["pathstring"]: c for _, entries in category_files() for c in entries}
+
+
+def write_json(path: Path, data, dry_run: bool) -> str:
+    """Write data as the pull scripts do (indent 4, UTF-8) only if it changed.
+    Returns 'new', 'changed' or 'unchanged'."""
+    text = json.dumps(data, indent=4, ensure_ascii=False) + "\n"
+    old = path.read_text(encoding="utf-8") if path.exists() else None
+    if old == text:
+        return "unchanged"
+    if not dry_run:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return "new" if old is None else "changed"
+
+
+# ----------------------------------------------------------------------
+# Parameters (InvenTree 1.7: generic parameters on parts, companies, manufacturer parts),
+# parameter templates, selection lists, part test templates, category parameter templates
+# ----------------------------------------------------------------------
+PARAMETERS_DIR = DATA_DIR / "parameters"
+PARAMETER_TEMPLATES_FILE = PARAMETERS_DIR / "templates.json"
+SELECTION_LISTS_FILE = PARAMETERS_DIR / "selection_lists.json"
+PARAMETER_API = "parameter/"
+PARAMETER_TEMPLATE_API = "parameter/template/"
+SELECTION_LIST_API = "selection/"
+TEST_TEMPLATE_API = "part/test-template/"
+CATEGORY_PARAMETER_API = "part/category/parameters/"
+
+MODEL_PART = "part.part"
+MODEL_COMPANY = "company.company"
+MODEL_MANUFACTURER_PART = "company.manufacturerpart"
+
+# Writable fields; the template's "selectionlist" is stored by list name
+PARAMETER_TEMPLATE_FIELDS = ["name", "units", "description", "model_type", "checkbox", "choices", "enabled", "unique"]
+SELECTION_LIST_FIELDS = ["name", "description", "active", "locked"]
+SELECTION_ENTRY_FIELDS = ["value", "label", "description", "active"]
+PARAMETER_FIELDS = ["data", "note"]  # + "template" by name
+TEST_TEMPLATE_FIELDS = ["test_name", "description", "enabled", "required", "requires_value",
+                        "requires_attachment", "choices"]
+
+
+def same_value(a, b) -> bool:
+    """Compare JSON and server values: None == '', 1 == 1.0 == '1.00000'."""
+    a, b = norm(a), norm(b)
+    if a == b:
+        return True
+    try:
+        return float(a) == float(b)
+    except (TypeError, ValueError):
+        return False
+
+
+def changed_fields(payload: dict, server: dict) -> dict:
+    return {k: v for k, v in payload.items() if not same_value(v, server.get(k))}
+
+
+def pull_parameter_files(api: InvenTreeAPI, dry_run: bool) -> dict[int, dict]:
+    """Write data/parameters/templates.json (every parameter template) and selection_lists.json
+    (the selection lists those templates use). Returns the server templates by pk."""
+    templates = api.get_all(PARAMETER_TEMPLATE_API)
+    lists = {sl["pk"]: sl for sl in api.get_all(SELECTION_LIST_API)}
+    tjson = []
+    for t in sorted(templates, key=lambda t: t["name"].lower()):
+        entry = {k: t.get(k) for k in PARAMETER_TEMPLATE_FIELDS}
+        entry["selectionlist"] = lists[t["selectionlist"]]["name"] if t.get("selectionlist") in lists else None
+        tjson.append(entry)
+    ljson = []
+    for pk in sorted({t["selectionlist"] for t in templates if t.get("selectionlist") in lists},
+                     key=lambda pk: lists[pk]["name"].lower()):
+        entry = {k: lists[pk].get(k) for k in SELECTION_LIST_FIELDS}
+        entries = api.get_all(f"{SELECTION_LIST_API}{pk}/entry/")
+        entry["entries"] = [{k: e.get(k) for k in SELECTION_ENTRY_FIELDS}
+                            for e in sorted(entries, key=lambda e: e.get("id") or 0)]
+        ljson.append(entry)
+    for path, data, label in ((PARAMETER_TEMPLATES_FILE, tjson, f"{len(tjson)} parameter templates"),
+                              (SELECTION_LISTS_FILE, ljson, f"{len(ljson)} selection lists")):
+        state = write_json(path, data, dry_run)
+        if state != "unchanged":
+            print(f"{'would write' if dry_run else 'wrote'} {state:7} {path.relative_to(DATA_DIR).as_posix()}  ({label})")
+    return {t["pk"]: t for t in templates}
+
+
+def parameters_by_model(api: InvenTreeAPI) -> dict[tuple, list]:
+    """All server parameters grouped by (model_type, model_id)."""
+    out = {}
+    for p in api.get_all(PARAMETER_API):
+        out.setdefault((p.get("model_type"), p.get("model_id")), []).append(p)
+    return out
+
+
+def parameters_to_json(params: list[dict], templates: dict[int, dict]) -> list[dict]:
+    """Server parameters -> JSON list, by template name."""
+    out = [{"template": templates[p["template"]]["name"] if p["template"] in templates else f"#{p['template']}",
+            **{k: p.get(k) for k in PARAMETER_FIELDS}} for p in params]
+    return sorted(out, key=lambda p: p["template"].lower())
+
+
+class ParameterSync:
+    """Push side: parameter templates (created from data/parameters/ when missing) and the parameters
+    of parts, companies and manufacturer parts. Parameters are matched by template; parameters on the
+    server that are not in the JSON are reported, never deleted.
+
+    plan() returns (description, action) pairs instead of acting, so a caller can run them with a
+    locked part unlocked. Templates and selection lists are created right away (unless dry run)."""
+
+    def __init__(self, api: InvenTreeAPI, dry_run: bool, update: bool):
+        self.api, self.dry_run, self.update = api, dry_run, update
+        self.templates = {}
+        for t in api.get_all(PARAMETER_TEMPLATE_API):
+            self.templates.setdefault(t["name"], t)
+        self.lists = {sl["name"]: sl for sl in api.get_all(SELECTION_LIST_API)}
+        self.params = parameters_by_model(api)
+        self.template_defs = {t["name"]: t for t in self._load(PARAMETER_TEMPLATES_FILE)}
+        self.list_defs = {sl["name"]: sl for sl in self._load(SELECTION_LISTS_FILE)}
+        self.fake_pk = 0
+        self.counts = {}
+        self.checked = set()  # templates/lists already compared with --update
+
+    @staticmethod
+    def _load(path: Path) -> list:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def _say(self, verb: str, text: str):
+        print(f"{'would ' + verb if self.dry_run else verb} {text}")
+
+    def _count(self, what: str, n: int = 1):
+        self.counts[what] = self.counts.get(what, 0) + n
+
+    def _fake(self) -> int:
+        self.fake_pk -= 1
+        return self.fake_pk
+
+    # -- selection lists ----------------------------------------------
+    def _add_entries(self, list_pk: int, entries: list[dict]):
+        for e in entries:
+            self.api.post(f"{SELECTION_LIST_API}{list_pk}/entry/",
+                          {**{k: e[k] for k in SELECTION_ENTRY_FIELDS if k in e}, "list": list_pk})
+
+    def list_pk(self, name: str) -> int:
+        existing = self.lists.get(name)
+        spec = self.list_defs.get(name)
+        if existing is None:
+            if spec is None:
+                raise LookupError(f"selection list '{name}' is neither on the server nor in {SELECTION_LISTS_FILE.name}")
+            entries = spec.get("entries", [])
+            self._say("create", f"selection list '{name}' ({len(entries)} entries)")
+            self._count("selection lists created")
+            if self.dry_run:
+                existing = {**spec, "pk": self._fake()}
+            else:
+                payload = {k: spec[k] for k in SELECTION_LIST_FIELDS if k in spec}
+                payload["locked"] = False  # a locked list takes no entries (and cannot be unlocked): lock last
+                existing = self.api.post(SELECTION_LIST_API, payload)
+                self._add_entries(existing["pk"], entries)
+                if spec.get("locked"):
+                    self.api.patch(f"{SELECTION_LIST_API}{existing['pk']}/", {"locked": True})
+            self.lists[name] = existing
+            self.checked.add(("list", name))  # just made from the JSON: nothing to compare
+        elif self.update and spec is not None and ("list", name) not in self.checked:
+            self.checked.add(("list", name))
+            self._update_list(existing, spec)
+        return existing["pk"]
+
+    def _update_list(self, existing: dict, spec: dict):
+        name, pk = existing["name"], existing["pk"]
+        server_entries = self.api.get_all(f"{SELECTION_LIST_API}{pk}/entry/")
+        by_value = {e["value"]: e for e in server_entries}
+        json_entries = spec.get("entries", [])
+        fields = changed_fields({k: spec[k] for k in SELECTION_LIST_FIELDS if k in spec and k != "locked"}, existing)
+        missing = [e for e in json_entries if e["value"] not in by_value]
+        differ = [(e, by_value[e["value"]]) for e in json_entries if e["value"] in by_value and changed_fields(
+            {k: e[k] for k in SELECTION_ENTRY_FIELDS if k in e}, by_value[e["value"]])]
+        extra = set(by_value) - {e["value"] for e in json_entries}
+        if extra:
+            print(f"  note: selection list '{name}' has {len(extra)} entries that are not in the JSON (left as is)")
+        lock = bool(spec.get("locked")) and not existing.get("locked")
+        if not (fields or missing or differ or lock):
+            return
+        if existing.get("locked"):
+            print(f"WARNING: selection list '{name}' differs from the JSON but is locked on the server "
+                  f"(InvenTree does not allow unlocking it through the API); left as is")
+            return
+        self._say("update", f"selection list '{name}': {sorted(fields)}, {len(missing)} entries to add, "
+                            f"{len(differ)} to update" + (", lock" if lock else ""))
+        self._count("selection lists updated")
+        if self.dry_run:
+            return
+        if fields:
+            self.api.patch(f"{SELECTION_LIST_API}{pk}/", fields)
+        self._add_entries(pk, missing)
+        for e, s in differ:
+            self.api.patch(f"{SELECTION_LIST_API}{pk}/entry/{s['id']}/",
+                           changed_fields({k: e[k] for k in SELECTION_ENTRY_FIELDS if k in e}, s))
+        if lock:
+            self.api.patch(f"{SELECTION_LIST_API}{pk}/", {"locked": True})
+
+    # -- templates ----------------------------------------------------
+    def _template_payload(self, spec: dict) -> dict:
+        payload = {k: spec[k] for k in PARAMETER_TEMPLATE_FIELDS if k in spec}
+        payload["selectionlist"] = self.list_pk(spec["selectionlist"]) if spec.get("selectionlist") else None
+        return payload
+
+    def template_pk(self, name: str) -> int:
+        """Server pk of the template with this name, creating it from templates.json when missing
+        (and with --update bringing it in line with the JSON, once per run)."""
+        existing = self.templates.get(name)
+        spec = self.template_defs.get(name)
+        if existing is None:
+            if spec is None:
+                raise LookupError(f"parameter template '{name}' is neither on the server nor in "
+                                  f"{PARAMETER_TEMPLATES_FILE.name}")
+            payload = self._template_payload(spec)
+            self._say("create", f"parameter template '{name}'")
+            self._count("parameter templates created")
+            existing = {**payload, "pk": self._fake()} if self.dry_run else self.api.post(PARAMETER_TEMPLATE_API, payload)
+            self.templates[name] = existing
+            self.checked.add(name)
+        elif self.update and spec is not None and name not in self.checked:
+            self.checked.add(name)
+            changes = changed_fields(self._template_payload(spec), existing)
+            if changes:
+                self._say("update", f"parameter template '{name}': {sorted(changes)}")
+                self._count("parameter templates updated")
+                if not self.dry_run:
+                    self.api.patch(f"{PARAMETER_TEMPLATE_API}{existing['pk']}/", changes)
+        return existing["pk"]
+
+    def push_all_templates(self) -> int:
+        """Every template in templates.json (a full push carries unused ones too). Returns error count."""
+        errors = 0
+        for name in self.template_defs:
+            try:
+                self.template_pk(name)
+            except (ApiError, LookupError) as e:
+                errors += 1
+                print(f"ERROR: parameter template '{name}': {e}")
+        return errors
+
+    # -- parameters ---------------------------------------------------
+    def plan(self, model_type: str, model_id: int, items: list[dict] | None, label: str) -> list[tuple]:
+        """(description, action) pairs that make the server parameters of this object match the JSON.
+        items None = the JSON does not manage parameters (older file): nothing to do."""
+        if items is None:
+            return []
+        server = list(self.params.get((model_type, model_id), []))
+        actions = []
+        for item in items:
+            tpk = self.template_pk(item["template"])
+            payload = {k: item[k] for k in PARAMETER_FIELDS if k in item}
+            match = next((p for p in server if p["template"] == tpk), None)
+            if match is None:
+                actions.append((f"parameter {item['template']} = {item.get('data')!r}",
+                                lambda p={**payload, "template": tpk, "model_type": model_type, "model_id": model_id}:
+                                self.api.post(PARAMETER_API, p)))
+                continue
+            server.remove(match)
+            changes = changed_fields(payload, match) if self.update else {}
+            if changes:
+                actions.append((f"parameter {item['template']}: {sorted(changes)}",
+                                lambda pk=match["pk"], c=changes: self.api.patch(f"{PARAMETER_API}{pk}/", c)))
+        if self.update:
+            names = {t["pk"]: n for n, t in self.templates.items()}
+            for extra in server:
+                print(f"  note: server parameter {names.get(extra['template'], extra['template'])} of {label} "
+                      f"is not in the JSON (left as is)")
+        return actions
+
+    def run(self, actions: list[tuple], label: str) -> bool:
+        """Print and (unless dry run) perform planned actions. Returns True if there were any."""
+        if not actions:
+            return False
+        if len(actions) > 3:
+            self._say("set", f"  {len(actions)} parameters of {label}")
+        else:
+            for text, _ in actions:
+                self._say("set", f"  {text} of {label}")
+        self._count("parameters set", len(actions))
+        if not self.dry_run:
+            for _, fn in actions:
+                fn()
+        return True

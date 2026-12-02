@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "191 Garcia Tunnel",
-            "line2": "",
-            "postal_code": "46785",
-            "postal_city": "Port Jeffreyton",
-            "province": "Maryland",
-            "country": "New Caledonia",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "77673 Bishop Turnpike",
@@ -38,6 +23,21 @@
             "postal_city": "North Cheryl",
             "province": "Hawaii",
             "country": "Portugal",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "191 Garcia Tunnel",
+            "line2": "",
+            "postal_code": "46785",
+            "postal_city": "Port Jeffreyton",
+            "province": "Maryland",
+            "country": "New Caledonia",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -57,6 +57,13 @@
             "phone": "",
             "email": "janice.bundy@lcsc.com",
             "role": ""
+        }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-007",
+            "note": ""
         }
     ]
 }

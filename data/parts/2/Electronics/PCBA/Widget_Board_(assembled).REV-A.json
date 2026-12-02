@@ -26,5 +26,17 @@
     "revision_of": null,
     "bom_validated": false,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": [
+        {
+            "test_name": "Continuity Check",
+            "description": "Continuity checks all pass",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        }
+    ]
 }

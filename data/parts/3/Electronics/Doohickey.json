@@ -26,5 +26,35 @@
     "revision_of": null,
     "bom_validated": true,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": [
+        {
+            "test_name": "Checksum",
+            "description": "Firmware checksum",
+            "enabled": true,
+            "required": true,
+            "requires_value": true,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Color",
+            "description": "Optionally, what color was this item painted?",
+            "enabled": true,
+            "required": false,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Firmware",
+            "description": "Programmed with firmware - add version",
+            "enabled": true,
+            "required": true,
+            "requires_value": true,
+            "requires_attachment": false,
+            "choices": ""
+        }
+    ]
 }

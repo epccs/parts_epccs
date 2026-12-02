@@ -26,5 +26,44 @@
     "revision_of": null,
     "bom_validated": false,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": [
+        {
+            "test_name": "Commissioning",
+            "description": "Automated commissioning checks have been performed",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Optional",
+            "description": "An optional test (not required)",
+            "enabled": true,
+            "required": false,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Paint",
+            "description": "Paint has been applied",
+            "enabled": true,
+            "required": true,
+            "requires_value": true,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Sticker",
+            "description": "Applied QC sticker",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        }
+    ]
 }

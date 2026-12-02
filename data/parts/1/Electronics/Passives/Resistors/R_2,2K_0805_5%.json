@@ -30,31 +30,36 @@
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-6AEB222V",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Rohm Semiconductor",
             "MPN": "ESR10EZPJ222",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Susumu",
             "MPN": "RR1220P-222-D",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Rohm Semiconductor",
             "MPN": "KTR10EZPF2201",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Panasonic Electronic Components",
             "MPN": "ERA-6AEB4222V",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -308,5 +313,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Power",
+            "data": "1/5",
+            "note": ""
+        },
+        {
+            "template": "Resistance",
+            "data": "2k2",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "5",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

@@ -30,7 +30,8 @@
             "manufacturer_name": "Molex",
             "MPN": "0530470210",
             "description": "",
-            "link": ""
+            "link": "",
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -48,5 +49,7 @@
             "MPN": "0530470210",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [],
+    "test_templates": []
 }

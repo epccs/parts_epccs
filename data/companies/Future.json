@@ -30,21 +30,6 @@
             "link": ""
         },
         {
-            "title": "North Branch",
-            "primary": false,
-            "line1": "Prospect Place 76",
-            "line2": "",
-            "postal_code": "16890",
-            "postal_city": "Martinez",
-            "province": "New York",
-            "country": "St. Helena",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "HQ",
             "primary": false,
             "line1": "Lawn Court 67",
@@ -73,6 +58,21 @@
             "shipping_notes": "",
             "internal_shipping_notes": "",
             "link": ""
+        },
+        {
+            "title": "North Branch",
+            "primary": false,
+            "line1": "Prospect Place 76",
+            "line2": "",
+            "postal_code": "16890",
+            "postal_city": "Martinez",
+            "province": "New York",
+            "country": "St. Helena",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
         }
     ],
     "contacts": [
@@ -87,6 +87,13 @@
             "phone": "",
             "email": "iola.shanahan@future.com",
             "role": ""
+        }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-006",
+            "note": ""
         }
     ]
 }

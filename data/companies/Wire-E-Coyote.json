@@ -60,5 +60,17 @@
             "link": ""
         }
     ],
-    "contacts": []
+    "contacts": [],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "NET-90",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-016",
+            "note": ""
+        }
+    ]
 }

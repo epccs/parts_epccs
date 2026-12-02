@@ -30,7 +30,8 @@
             "manufacturer_name": "Hammond Manufacturing",
             "MPN": "1591BTBU",
             "description": "",
-            "link": "https://www.hammfg.com/part/1591BTBU?referer=1190"
+            "link": "https://www.hammfg.com/part/1591BTBU?referer=1190",
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -48,5 +49,13 @@
             "MPN": "1591BTBU",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "Blue",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

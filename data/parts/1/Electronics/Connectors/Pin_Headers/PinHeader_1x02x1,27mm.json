@@ -26,5 +26,23 @@
     "revision_of": null,
     "bom_validated": false,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [
+        {
+            "template": "Pitch",
+            "data": "1.27",
+            "note": ""
+        },
+        {
+            "template": "Positions",
+            "data": "2",
+            "note": ""
+        },
+        {
+            "template": "Rows",
+            "data": "1",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

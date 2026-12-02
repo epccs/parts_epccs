@@ -2,7 +2,7 @@
 
 This file documents the CLI usage of scripts in the `api` folder for managing companies, parts,
 and categories in an InvenTree instance via its API. The scripts support exporting, importing,
-and deleting data using JSON files in `data/companies` and `data/parts`.
+and deleting data using JSON files in `data/companies`, `data/parts` and `data/parameters`.
 
 ## Prerequisites
 
@@ -41,7 +41,8 @@ and deleting data using JSON files in `data/companies` and `data/parts`.
 
 ### 1. inv-companies2json.py
 
-Exports companies + addresses + contacts from InvenTree to `data/companies/*.json`.
+Exports companies + addresses + contacts + parameters from InvenTree to `data/companies/*.json`.
+Also writes the parameter templates to `data/parameters/` (see "Parameters" below).
 
 ```bash
 python3 ./api/inv-companies2json.py [glob_pattern...] [--dry-run] [--prune] [-v]
@@ -62,7 +63,7 @@ python3 ./api/inv-companies2json.py [glob_pattern...] [--dry-run] [--prune] [-v]
 
 ### 2. json2inv-companies.py
 
-Imports companies + addresses + contacts from `data/companies/*.json` into InvenTree.
+Imports companies + addresses + contacts + parameters from `data/companies/*.json` into InvenTree.
 
 ```bash
 python3 ./api/json2inv-companies.py [glob_pattern...] [--update] [--dry-run] [-v]
@@ -114,6 +115,22 @@ python3 ./api/rm-inv-companies.py glob_pattern... [--dry-run] [--clean-dependenc
 - JSON format 2 (see `Parts_JSON.md`): real names in the JSON, sanitized names only in file/dir names.
 - Push companies first (`json2inv-companies.py`); the parts push does not create companies.
 
+### Parameters and test templates (companies and parts scripts)
+
+- `data/parameters/templates.json` holds every parameter template; `selection_lists.json` the selection
+  lists (with entries) that templates use. Both pull scripts write them (always all templates).
+- Parameters are stored with their object (part, manufacturer part, company) as
+  `{"template": <name>, "data": ..., "note": ...}` and matched on the server by template.
+- Category default parameters are in the `category.json` entries (`parameter_templates`).
+- Part test templates (the part's own; variants inherit their template's) are in the part JSON
+  (`test_templates`), matched by test name. Test *results* belong to stock items and are not carried.
+- The pushes create a missing template (and its selection list) from `data/parameters/` the first time it is
+  needed; a full push (no patterns) creates every template. With `--update` existing templates, selection lists,
+  parameters and test templates are brought in line; server ones not in the JSON are reported, never deleted.
+- A selection list is created unlocked, filled, then locked if the JSON says so: InvenTree 1.7 refuses any
+  API change to a locked list (even unlocking it), so a locked list that differs is only reported.
+- A JSON file without these keys (older pull) leaves parameters / test templates alone.
+
 ### 4. inv-parts_to_json.py
 
 Pulls categories, parts, BOMs, manufacturer/supplier parts and price breaks into `data/parts`.
@@ -127,6 +144,7 @@ python3 ./api/inv-parts_to_json.py [glob_pattern...] [--dry-run] [--prune] [-v]
 - Level = 1 + highest level of the part's dependencies (`variant_of`, `revision_of`, BOM sub-parts);
   dependency cycles are reported and broken.
 - BOM files hold only the part's own lines (inherited template lines stay with the template).
+- Also pulls parameters, test templates, category default parameters and `data/parameters/` (see above).
 - Only changed files are written. A full pull (no patterns) lists files that no longer belong to any
   part/category as `stale`; `--prune` deletes them (parts can move level, e.g. when a revision is added).
 - Patterns match the real part name or the file name, e.g. `"*Table"`, `"C_*_0402"`.
@@ -154,6 +172,8 @@ python3 ./api/json_to_inv-parts.py [glob_pattern...] [--update] [--dry-run] [-v]
   match the JSON (locked parts are unlocked for the change and locked again). Server items that are not in
   the JSON are reported, never deleted.
 - Missing companies or dependencies are reported as errors (that part/supplier is skipped); the run goes on.
+- Also pushes parameters, test templates and category default parameters (see above); a locked part is
+  unlocked around those changes.
 - After creating a category it waits until the server reports the right path (InvenTree 1.7 rebuilds
   category trees in its background worker; creating children too early gives them a wrong path).
 - Likewise it waits for a whole-BOM validation (also run by the background worker, which marks every line

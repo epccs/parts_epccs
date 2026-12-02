@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # file name: inv-companies2json.py
-# version: 2026-12-01-v3
+# version: 2026-12-02-v1
 # --------------------------------------------------------------
-# Export InvenTree companies + their addresses and contacts to data/companies/*.json
+# Export InvenTree companies + their addresses, contacts and parameters to data/companies/*.json
+# (and the parameter templates to data/parameters/, as inv-parts_to_json.py does)
 # * The JSON keeps the real company name ("Bourns Inc."); only the file name is
 #   sanitized (Bourns_Inc.json: spaces -> _, dots removed, invalid chars -> _)
 # * Optional glob patterns, matched (case-insensitive) against the real name or the file name
@@ -23,20 +24,24 @@ import json
 
 from inv_common import (
     ADDRESS_API, ADDRESS_FIELDS, COMPANY_API, COMPANY_DIR, COMPANY_FIELDS, CONTACT_API, CONTACT_FIELDS,
-    ApiError, InvenTreeAPI, debug, glob_match, sanitize_filename, set_verbose,
+    MODEL_COMPANY,
+    ApiError, address_key, InvenTreeAPI, debug, glob_match, parameters_by_model, parameters_to_json, pull_parameter_files,
+    sanitize_filename, set_verbose,
 )
 
 
-def company_to_json(company: dict, addresses: list[dict], contacts: list[dict]) -> dict:
+def company_to_json(company: dict, addresses: list[dict], contacts: list[dict], parameters: list[dict]) -> dict:
     data = {k: company.get(k) for k in COMPANY_FIELDS}
     data["addresses"] = [
         {k: a.get(k) for k in ADDRESS_FIELDS}
-        for a in sorted(addresses, key=lambda a: a["pk"])
+        # by content, not pk: the push creates the primary address last, so pk order differs between instances
+        for a in sorted(addresses, key=lambda a: (not a.get("primary"), address_key(a)))
     ]
     data["contacts"] = [
         {k: c.get(k) for k in CONTACT_FIELDS}
         for c in sorted(contacts, key=lambda c: c["pk"])
     ]
+    data["parameters"] = parameters
     return data
 
 
@@ -68,7 +73,9 @@ def main():
     contacts = api.get_all(CONTACT_API)
     addr_by_company = group_by_company(addresses)
     cont_by_company = group_by_company(contacts)
+    params = parameters_by_model(api)
     print(f"Fetched {len(companies)} companies, {len(addresses)} addresses, {len(contacts)} contacts")
+    templates = pull_parameter_files(api, args.dry_run)
 
     selected = [c for c in companies
                 if not args.patterns
@@ -90,7 +97,8 @@ def main():
         written_files.add(path.name.lower())
         c_addr = addr_by_company.get(c["pk"], [])
         c_cont = cont_by_company.get(c["pk"], [])
-        text = json.dumps(company_to_json(c, c_addr, c_cont), indent=4, ensure_ascii=False) + "\n"
+        c_par = parameters_to_json(params.get((MODEL_COMPANY, c["pk"]), []), templates)
+        text = json.dumps(company_to_json(c, c_addr, c_cont, c_par), indent=4, ensure_ascii=False) + "\n"
         old = path.read_text(encoding="utf-8") if path.exists() else None
         if old == text:
             counts["unchanged"] += 1
@@ -99,7 +107,7 @@ def main():
         state = "new" if old is None else "changed"
         counts[state] += 1
         print(f"{'would write' if args.dry_run else 'wrote'} {state:7} {path.name}  "
-              f"('{c['name']}', {len(c_addr)} addresses, {len(c_cont)} contacts)")
+              f"('{c['name']}', {len(c_addr)} addresses, {len(c_cont)} contacts, {len(c_par)} parameters)")
         if not args.dry_run:
             COMPANY_DIR.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

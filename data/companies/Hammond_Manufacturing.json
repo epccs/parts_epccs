@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "48054 Elizabeth Rest Suite 146",
-            "line2": "",
-            "postal_code": "48355",
-            "postal_city": "East Mary",
-            "province": "Alaska",
-            "country": "Sudan",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "368 Todd Flat Apt. 519",
@@ -38,6 +23,21 @@
             "postal_city": "West Darren",
             "province": "Louisiana",
             "country": "United States of America",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "48054 Elizabeth Rest Suite 146",
+            "line2": "",
+            "postal_code": "48355",
+            "postal_city": "East Mary",
+            "province": "Alaska",
+            "country": "Sudan",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "harley.kinney@hammond.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

@@ -5,7 +5,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/IC/Interface"
+        "pathstring": "Electronics/IC/Interface",
+        "parameter_templates": []
     },
     {
         "name": "MCU",
@@ -13,6 +14,7 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/IC/MCU"
+        "pathstring": "Electronics/IC/MCU",
+        "parameter_templates": []
     }
 ]

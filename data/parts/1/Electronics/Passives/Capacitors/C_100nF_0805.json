@@ -30,13 +30,15 @@
             "manufacturer_name": "AVX Corporation",
             "MPN": "08055C104KAT4A",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "AVX Corporation",
             "MPN": "08053C104KAT2A",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -215,5 +217,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "100nF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0805",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "5",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

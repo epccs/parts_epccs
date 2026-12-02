@@ -58,5 +58,17 @@
             "email": "thomas.fleck@pcbwoy.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "NET-90",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-013",
+            "note": ""
+        }
     ]
 }

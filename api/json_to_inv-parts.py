@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: json_to_inv-parts.py
-# version: 2026-12-02-v1 (JSON format 2)
+# version: 2026-12-02-v2 (JSON format 2)
 # --------------------------------------------------------------
 # Push parts + categories + manufacturer/supplier parts + price breaks + BOMs
 # from data/parts/ (format 2, written by inv-parts_to_json.py) to InvenTree.
@@ -14,6 +14,10 @@
 #   --update: also bring existing parts, categories, manufacturer/supplier parts, price breaks and
 #   BOM lines in line with the JSON. Server items not in the JSON are reported, never deleted.
 # * Companies are NOT created here: push them first with json2inv-companies.py.
+# * Parameters of parts / manufacturer parts, test templates and category default parameters are
+#   pushed with them (matched by template / test name). Parameter templates and selection lists are
+#   created from data/parameters/ when needed (a full push creates all of them). A part JSON without a
+#   "parameters" / "test_templates" key (older file) leaves those alone.
 # * --dry-run shows what would happen without writing to the server.
 #
 # example usage:
@@ -29,11 +33,11 @@ import time
 from collections import defaultdict
 
 from inv_common import (
-    BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, COMPANY_API, MANUFACTURER_PART_API,
-    MANUFACTURER_PART_FIELDS, PART_API, PART_FIELDS, PRICE_BREAK_API,
-    SUPPLIER_PART_API, SUPPLIER_PART_FIELDS,
-    ApiError, CompanyIndex, InvenTreeAPI, category_paths, debug, load_category_defs, load_part_files, norm, part_key,
-    part_label, set_verbose,
+    BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, CATEGORY_PARAMETER_API, COMPANY_API,
+    MANUFACTURER_PART_API, MANUFACTURER_PART_FIELDS, MODEL_MANUFACTURER_PART, MODEL_PART, PART_API, PART_FIELDS,
+    PRICE_BREAK_API, SUPPLIER_PART_API, SUPPLIER_PART_FIELDS, TEST_TEMPLATE_API, TEST_TEMPLATE_FIELDS,
+    ApiError, CompanyIndex, InvenTreeAPI, ParameterSync, category_paths, debug, load_category_defs,
+    load_part_files, norm, part_key, part_label, set_verbose,
 )
 
 
@@ -99,6 +103,9 @@ class Pusher:
         self.sp_by_part = group(api.get_all(SUPPLIER_PART_API), "part")
         self.pb_by_sp = group(api.get_all(PRICE_BREAK_API), "part")
         self.bom_by_part = group(api.get_all(BOM_API), "part")
+        self.params = ParameterSync(api, self.dry_run, self.update)
+        self.tests_by_part = group(api.get_all(TEST_TEMPLATE_API), "part")
+        self.cat_params = group(api.get_all(CATEGORY_PARAMETER_API), "category")
         print(f"Server has {len(self.parts)} parts, {len(self.categories)} categories")
 
     # -- categories -----------------------------------------------------
@@ -122,14 +129,41 @@ class Pusher:
                     self.counts["categories created"] += 1
                     if not self.dry_run:
                         self.wait_for_pathstring(created["pk"], path)
+                    self.push_category_parameters(d.get("parameter_templates"), created["pk"], path)
                 elif self.update:
                     changes = diff(fields, existing)
                     if changes:
                         self.say("update", f"category '{path}': {sorted(changes)}")
                         self.patch(CATEGORY_API, existing["pk"], changes)
                         self.counts["categories updated"] += 1
-            except ApiError as e:
+                    self.push_category_parameters(d.get("parameter_templates"), existing["pk"], path)
+            except (ApiError, LookupError) as e:
                 self.error(f"category '{path}': {e}")
+
+    def push_category_parameters(self, items, cat_pk, path):
+        """Default parameter templates of a category (matched by template). None = not in the JSON."""
+        if items is None:
+            return
+        server = list(self.cat_params.get(cat_pk, []))
+        for item in items:
+            tpk = self.params.template_pk(item["template"])
+            match = next((c for c in server if c["template"] == tpk), None)
+            if match is None:
+                self.say("add", f"  default parameter {item['template']} to category '{path}'")
+                self.counts["category parameters added"] += 1
+                if not self.dry_run:
+                    self.api.post(CATEGORY_PARAMETER_API, {"category": cat_pk, "template": tpk,
+                                                           "default_value": item.get("default_value") or ""})
+                continue
+            server.remove(match)
+            if self.update and not same(item.get("default_value"), match.get("default_value")):
+                self.say("update", f"  default parameter {item['template']} of category '{path}'")
+                self.counts["category parameters updated"] += 1
+                self.patch(CATEGORY_PARAMETER_API, match["pk"], {"default_value": item.get("default_value") or ""})
+        if self.update:
+            for extra in server:
+                print(f"  note: server default parameter (template pk {extra['template']}) of category '{path}' "
+                      f"is not in the JSON (left as is)")
 
     def wait_for_pathstring(self, pk, path, timeout=30.0):
         """The server rebuilds category trees in its background worker; creating children before
@@ -166,6 +200,7 @@ class Pusher:
             self.say("create", f"part {label} ({rel})")
             self.parts[key] = self.create(PART_API, payload)
             self.push_suppliers(data, self.parts[key]["pk"], label)
+            self.push_extras(data, self.parts[key], label)
             return "created"
         if not self.update:
             return "skipped"
@@ -176,7 +211,50 @@ class Pusher:
             self.with_unlocked(existing, lambda: self.patch(PART_API, existing["pk"], changes))
             changed = True
         changed |= self.push_suppliers(data, existing["pk"], label)
+        changed |= self.push_extras(data, existing, label)
         return "updated" if changed else "unchanged"
+
+    def plan_tests(self, data, part_pk, label) -> list:
+        """(description, action) pairs for the part's own test templates, matched by test name."""
+        if "test_templates" not in data:
+            return []
+        server = list(self.tests_by_part.get(part_pk, []))
+        actions = []
+        for t in data["test_templates"]:
+            payload = {k: t[k] for k in TEST_TEMPLATE_FIELDS if k in t}
+            name = t["test_name"].strip().lower()
+            match = next((s for s in server if s["test_name"].strip().lower() == name), None)
+            if match is None:
+                actions.append((f"add test template '{t['test_name']}'",
+                                lambda p={**payload, "part": part_pk}: self.api.post(TEST_TEMPLATE_API, p)))
+                continue
+            server.remove(match)
+            changes = diff(payload, match) if self.update else {}
+            if changes:
+                actions.append((f"update test template '{t['test_name']}': {sorted(changes)}",
+                                lambda pk=match["pk"], c=changes: self.api.patch(f"{TEST_TEMPLATE_API}{pk}/", c)))
+        if self.update:
+            for extra in server:
+                print(f"  note: server test template '{extra['test_name']}' of {label} is not in the JSON (left as is)")
+        return actions
+
+    def push_extras(self, data, part, label) -> bool:
+        """Parameters and test templates of a part (a locked part is unlocked around the change)."""
+        p_actions = self.params.plan(MODEL_PART, part["pk"], data.get("parameters"), label)
+        t_actions = self.plan_tests(data, part["pk"], label)
+        if not (p_actions or t_actions):
+            return False
+        for text, _ in t_actions:
+            print(f"  {'would ' if self.dry_run else ''}{text}")
+            self.counts["test templates set"] += 1
+
+        def apply():
+            self.params.run(p_actions, label)
+            if not self.dry_run:
+                for _, fn in t_actions:
+                    fn()
+        self.with_unlocked(part, apply)
+        return True
 
     def with_unlocked(self, server_part, action):
         """Locked parts cannot be edited; unlock around the change and lock again."""
@@ -221,6 +299,9 @@ class Pusher:
                 self.patch(MANUFACTURER_PART_API, match["pk"], diff(payload, match))
                 changed = True
             mp_pk[(mname, mpn)] = match["pk"]
+            mp_label = f"manufacturer part {mname} {mpn}"
+            changed |= self.params.run(
+                self.params.plan(MODEL_MANUFACTURER_PART, match["pk"], spec.get("parameters"), mp_label), mp_label)
 
         server_sps = list(self.sp_by_part.get(part_pk, []))
         for s in data.get("suppliers", []):
@@ -372,6 +453,8 @@ def main():
           + ("   (--update)" if args.update else ""))
     push = Pusher(api, args.dry_run, args.update)
     push.load_server()
+    if not args.patterns:
+        push.counts["parameter template errors"] += push.params.push_all_templates()
 
     # 1. categories: those the parts need; on a full push also every category in category.json
     defs = load_category_defs()
@@ -413,7 +496,7 @@ def main():
         counts[s] += 1
     print("SUMMARY: parts " + ", ".join(f"{counts[k]} {k}" for k in ("created", "updated", "unchanged", "skipped", "failed")
                                        if counts[k] or k in ("created", "failed"))
-          + "".join(f"; {v} {k}" for k, v in push.counts.items())
+          + "".join(f"; {v} {k}" for k, v in {**push.counts, **push.params.counts}.items() if v)
           + (f"; {len(push.errors)} errors" if push.errors else "")
           + ("   (existing parts not checked; use --update)" if counts["skipped"] else "")
           + ("   (dry run, nothing changed)" if args.dry_run else ""))

@@ -5,7 +5,17 @@
         "default_keywords": "passive capacitor",
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Passives/Capacitors"
+        "pathstring": "Electronics/Passives/Capacitors",
+        "parameter_templates": [
+            {
+                "template": "Capacitance",
+                "default_value": ""
+            },
+            {
+                "template": "Package",
+                "default_value": "0603"
+            }
+        ]
     },
     {
         "name": "Inductors",
@@ -13,7 +23,13 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Passives/Inductors"
+        "pathstring": "Electronics/Passives/Inductors",
+        "parameter_templates": [
+            {
+                "template": "Inductance",
+                "default_value": ""
+            }
+        ]
     },
     {
         "name": "Resistors",
@@ -21,6 +37,20 @@
         "default_keywords": "passive resistor",
         "icon": "",
         "structural": false,
-        "pathstring": "Electronics/Passives/Resistors"
+        "pathstring": "Electronics/Passives/Resistors",
+        "parameter_templates": [
+            {
+                "template": "Package",
+                "default_value": "0805"
+            },
+            {
+                "template": "Power",
+                "default_value": ""
+            },
+            {
+                "template": "Resistance",
+                "default_value": ""
+            }
+        ]
     }
 ]

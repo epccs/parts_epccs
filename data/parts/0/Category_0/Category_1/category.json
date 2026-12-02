@@ -5,6 +5,7 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Category 0/Category 1/Category 2"
+        "pathstring": "Category 0/Category 1/Category 2",
+        "parameter_templates": []
     }
 ]

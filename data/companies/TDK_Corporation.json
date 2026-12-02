@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "USS Roberson",
-            "line2": "",
-            "postal_code": "52891",
-            "postal_city": "Port Darren",
-            "province": "Georgia",
-            "country": "Netherlands",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "7282 Ashley Radial Apt. 869",
@@ -38,6 +23,21 @@
             "postal_city": "Lake Curtistown",
             "province": "Pennsylvania",
             "country": "Monaco",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "USS Roberson",
+            "line2": "",
+            "postal_code": "52891",
+            "postal_city": "Port Darren",
+            "province": "Georgia",
+            "country": "Netherlands",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "james.zimmermann@tdk.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

@@ -58,5 +58,17 @@
             "email": "leonard.palmer@wirey.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "COD",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-017",
+            "note": ""
+        }
     ]
 }

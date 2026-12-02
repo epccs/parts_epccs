@@ -101,5 +101,23 @@
             "MPN": "",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "White",
+            "note": ""
+        },
+        {
+            "template": "Material",
+            "data": "Silicon",
+            "note": ""
+        },
+        {
+            "template": "Wire Gauge",
+            "data": "10",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

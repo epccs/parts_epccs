@@ -26,5 +26,35 @@
     "revision_of": null,
     "bom_validated": false,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [],
+    "test_templates": [
+        {
+            "test_name": "Test A",
+            "description": "This widget has passed test sequence A",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Test B",
+            "description": "This widget has passed test sequence B",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        },
+        {
+            "test_name": "Test C",
+            "description": "This widget has passed test sequence C",
+            "enabled": true,
+            "required": true,
+            "requires_value": false,
+            "requires_attachment": false,
+            "choices": ""
+        }
+    ]
 }

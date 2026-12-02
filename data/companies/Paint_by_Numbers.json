@@ -43,5 +43,12 @@
             "email": "terry.yale@paint.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-011",
+            "note": ""
+        }
     ]
 }

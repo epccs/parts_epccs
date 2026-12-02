@@ -26,5 +26,13 @@
     "revision_of": null,
     "bom_validated": true,
     "manufacturer_parts": [],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [
+        {
+            "template": "Animal",
+            "data": "Armadillo",
+            "note": "I have selected an Armadillo"
+        }
+    ],
+    "test_templates": []
 }

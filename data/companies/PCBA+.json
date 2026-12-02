@@ -14,5 +14,17 @@
     "is_internal": false,
     "tax_id": "",
     "addresses": [],
-    "contacts": []
+    "contacts": [],
+    "parameters": [
+        {
+            "template": "Payment Terms",
+            "data": "NET-30",
+            "note": ""
+        },
+        {
+            "template": "Supplier ID",
+            "data": "SUP-012",
+            "note": ""
+        }
+    ]
 }

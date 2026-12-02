@@ -43,5 +43,12 @@
             "email": "manuel.morrow@newark.com",
             "role": ""
         }
+    ],
+    "parameters": [
+        {
+            "template": "Supplier ID",
+            "data": "SUP-010",
+            "note": ""
+        }
     ]
 }

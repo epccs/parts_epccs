@@ -30,8 +30,32 @@
             "manufacturer_name": "Hammond Manufacturing",
             "MPN": "1551ACLR",
             "description": "",
-            "link": ""
+            "link": "",
+            "parameters": []
         }
     ],
-    "suppliers": []
+    "suppliers": [],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "White",
+            "note": ""
+        },
+        {
+            "template": "Height",
+            "data": "15",
+            "note": ""
+        },
+        {
+            "template": "Length",
+            "data": "3.5cm",
+            "note": ""
+        },
+        {
+            "template": "Width",
+            "data": "20",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

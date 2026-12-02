@@ -83,5 +83,13 @@
             "MPN": "",
             "price_breaks": []
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Color",
+            "data": "Red",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

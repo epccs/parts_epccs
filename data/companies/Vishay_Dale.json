@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "08681 Johnson Crossroad Apt. 033",
-            "line2": "",
-            "postal_code": "55862",
-            "postal_city": "Amandaton",
-            "province": "Delaware",
-            "country": "Montenegro",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "7608 Ryan Prairie",
@@ -38,6 +23,21 @@
             "postal_city": "Gibsonbury",
             "province": "New Mexico",
             "country": "Greenland",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "08681 Johnson Crossroad Apt. 033",
+            "line2": "",
+            "postal_code": "55862",
+            "postal_city": "Amandaton",
+            "province": "Delaware",
+            "country": "Montenegro",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "lori.stanwick@vishay.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

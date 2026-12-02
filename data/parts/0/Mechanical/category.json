@@ -5,7 +5,8 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Mechanical/Enclosures"
+        "pathstring": "Mechanical/Enclosures",
+        "parameter_templates": []
     },
     {
         "name": "Fasteners",
@@ -13,7 +14,8 @@
         "default_keywords": null,
         "icon": "",
         "structural": false,
-        "pathstring": "Mechanical/Fasteners"
+        "pathstring": "Mechanical/Fasteners",
+        "parameter_templates": []
     },
     {
         "name": "Widgets",
@@ -21,6 +23,7 @@
         "default_keywords": "",
         "icon": "",
         "structural": false,
-        "pathstring": "Mechanical/Widgets"
+        "pathstring": "Mechanical/Widgets",
+        "parameter_templates": []
     }
 ]

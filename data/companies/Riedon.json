@@ -32,12 +32,12 @@
         {
             "title": "HQ",
             "primary": false,
-            "line1": "Strauss Street 43",
+            "line1": "Dictum Court 26",
             "line2": "",
-            "postal_code": "10636",
-            "postal_city": "Dotsero",
-            "province": "",
-            "country": "Tajikistan",
+            "postal_code": "369",
+            "postal_city": "Foxworth",
+            "province": "Minnesota",
+            "country": "Norfolk Island",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -47,12 +47,12 @@
         {
             "title": "HQ",
             "primary": false,
-            "line1": "Dictum Court 26",
+            "line1": "Strauss Street 43",
             "line2": "",
-            "postal_code": "369",
-            "postal_city": "Foxworth",
-            "province": "Minnesota",
-            "country": "Norfolk Island",
+            "postal_code": "10636",
+            "postal_city": "Dotsero",
+            "province": "",
+            "country": "Tajikistan",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -73,5 +73,6 @@
             "email": "harry.raschke@riedon.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }

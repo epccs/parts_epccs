@@ -1,0 +1,2208 @@
+[
+    {
+        "name": "Animals",
+        "description": "Various animals and descriptions thereof",
+        "active": true,
+        "locked": true,
+        "entries": [
+            {
+                "value": "Aardvark",
+                "label": "Aardvark",
+                "description": "A nocturnal mammal native to Africa with a long snout used for eating ants.",
+                "active": true
+            },
+            {
+                "value": "Aardwolf",
+                "label": "Aardwolf",
+                "description": "An insectivorous mammal related to the hyena, native to East and Southern Africa.",
+                "active": true
+            },
+            {
+                "value": "African Elephant",
+                "label": "African Elephant",
+                "description": "The largest land animal on Earth, known for its large ears and tusks.",
+                "active": true
+            },
+            {
+                "value": "African Lion",
+                "label": "African Lion",
+                "description": "A large cat living in prides, known as the 'king of beasts' in the savannah.",
+                "active": true
+            },
+            {
+                "value": "African Wild Dog",
+                "label": "African Wild Dog",
+                "description": "A highly social canine found in sub-Saharan Africa, known for its painted coat.",
+                "active": true
+            },
+            {
+                "value": "Albatross",
+                "label": "Albatross",
+                "description": "A large seabird with the longest wingspan of any living bird.",
+                "active": true
+            },
+            {
+                "value": "Alligator",
+                "label": "Alligator",
+                "description": "A large crocodilian reptile found in the Americas and China.",
+                "active": true
+            },
+            {
+                "value": "Alpaca",
+                "label": "Alpaca",
+                "description": "A domesticated species of South American camelid resembling a small llama.",
+                "active": true
+            },
+            {
+                "value": "Anaconda",
+                "label": "Anaconda",
+                "description": "A large, non-venomous boa found in tropical South America.",
+                "active": true
+            },
+            {
+                "value": "Angelfish",
+                "label": "Angelfish",
+                "description": "A popular freshwater or marine fish known for its thin, disc-like body.",
+                "active": true
+            },
+            {
+                "value": "Ant",
+                "label": "Ant",
+                "description": "A small, social insect known for building complex colony structures.",
+                "active": true
+            },
+            {
+                "value": "Anteater",
+                "label": "Anteater",
+                "description": "A mammal characterized by its long snout and tongue, specialized for eating insects.",
+                "active": true
+            },
+            {
+                "value": "Antelope",
+                "label": "Antelope",
+                "description": "A swift-running herbivorous mammal with horns, found in Africa and Eurasia.",
+                "active": true
+            },
+            {
+                "value": "Arctic Fox",
+                "label": "Arctic Fox",
+                "description": "A small fox native to the Arctic regions, known for its thick white winter fur.",
+                "active": true
+            },
+            {
+                "value": "Arctic Wolf",
+                "label": "Arctic Wolf",
+                "description": "A subspecies of grey wolf that lives in the high Arctic regions.",
+                "active": true
+            },
+            {
+                "value": "Armadillo",
+                "label": "Armadillo",
+                "description": "A mammal known for having a leathery armor shell.",
+                "active": true
+            },
+            {
+                "value": "Axolotl",
+                "label": "Axolotl",
+                "description": "A Mexican salamander that remains in its larval form throughout its life.",
+                "active": true
+            },
+            {
+                "value": "Baboon",
+                "label": "Baboon",
+                "description": "A large Old World monkey with a dog-like muzzle and powerful jaws.",
+                "active": true
+            },
+            {
+                "value": "Badger",
+                "label": "Badger",
+                "description": "A short-legged omnivore in the weasel family, known for its burrowing skills.",
+                "active": true
+            },
+            {
+                "value": "Bald Eagle",
+                "label": "Bald Eagle",
+                "description": "A bird of prey found in North America, the national bird of the United States.",
+                "active": true
+            },
+            {
+                "value": "Bandicoot",
+                "label": "Bandicoot",
+                "description": "A small to medium-sized terrestrial marsupial omnivore found in Australia.",
+                "active": true
+            },
+            {
+                "value": "Barn Owl",
+                "label": "Barn Owl",
+                "description": "A widely distributed owl with a heart-shaped facial disc.",
+                "active": true
+            },
+            {
+                "value": "Barracuda",
+                "label": "Barracuda",
+                "description": "A large, predatory ray-finned fish known for its fearsome appearance.",
+                "active": true
+            },
+            {
+                "value": "Basenji",
+                "label": "Basenji",
+                "description": "A breed of hunting dog from central Africa that does not bark.",
+                "active": true
+            },
+            {
+                "value": "Basking Shark",
+                "label": "Basking Shark",
+                "description": "The second-largest living fish, a slow-moving filter feeder.",
+                "active": true
+            },
+            {
+                "value": "Bat",
+                "label": "Bat",
+                "description": "The only mammal capable of true and sustained flight.",
+                "active": true
+            },
+            {
+                "value": "Beaver",
+                "label": "Beaver",
+                "description": "A large, semiaquatic rodent known for building dams and lodges.",
+                "active": true
+            },
+            {
+                "value": "Bee",
+                "label": "Bee",
+                "description": "Flying insects known for their role in pollination and producing honey.",
+                "active": true
+            },
+            {
+                "value": "Beetle",
+                "label": "Beetle",
+                "description": "An insect with hard wing-cases, belonging to the order Coleoptera.",
+                "active": true
+            },
+            {
+                "value": "Beluga Whale",
+                "label": "Beluga Whale",
+                "description": "An Arctic and sub-Arctic cetacean known for its white color.",
+                "active": true
+            },
+            {
+                "value": "Bengal Tiger",
+                "label": "Bengal Tiger",
+                "description": "The most numerous tiger subspecies, native to the Indian subcontinent.",
+                "active": true
+            },
+            {
+                "value": "Bison",
+                "label": "Bison",
+                "description": "Large even-toed ungulates often referred to as buffalo in North America.",
+                "active": true
+            },
+            {
+                "value": "Black Bear",
+                "label": "Black Bear",
+                "description": "A medium-sized bear native to North America.",
+                "active": true
+            },
+            {
+                "value": "Black Mamba",
+                "label": "Black Mamba",
+                "description": "A highly venomous snake species found in parts of sub-Saharan Africa.",
+                "active": true
+            },
+            {
+                "value": "Black Rhino",
+                "label": "Black Rhino",
+                "description": "A species of rhinoceros native to eastern and southern Africa.",
+                "active": true
+            },
+            {
+                "value": "Blue Jay",
+                "label": "Blue Jay",
+                "description": "A passerine bird native to North America with bright blue plumage.",
+                "active": true
+            },
+            {
+                "value": "Blue Whale",
+                "label": "Blue Whale",
+                "description": "A marine mammal and the largest animal known to have ever existed.",
+                "active": true
+            },
+            {
+                "value": "Bobcat",
+                "label": "Bobcat",
+                "description": "A North American cat with a short tail and tufted ears.",
+                "active": true
+            },
+            {
+                "value": "Bonobo",
+                "label": "Bonobo",
+                "description": "An endangered great ape, closely related to the chimpanzee.",
+                "active": true
+            },
+            {
+                "value": "Bottlenose Dolphin",
+                "label": "Bottlenose Dolphin",
+                "description": "A common and well-known dolphin species found in warm waters.",
+                "active": true
+            },
+            {
+                "value": "Brown Bear",
+                "label": "Brown Bear",
+                "description": "A large bear species found across Eurasia and North America.",
+                "active": true
+            },
+            {
+                "value": "Buffalo",
+                "label": "Buffalo",
+                "description": "A large herbivorous animal, including the African and Water buffalo.",
+                "active": true
+            },
+            {
+                "value": "Bullfrog",
+                "label": "Bullfrog",
+                "description": "A large frog species native to North America, known for its loud call.",
+                "active": true
+            },
+            {
+                "value": "Butterfly",
+                "label": "Butterfly",
+                "description": "An insect with large, often brightly colored wings and a fluttering flight.",
+                "active": true
+            },
+            {
+                "value": "Camel",
+                "label": "Camel",
+                "description": "An even-toed ungulate known for the humps on its back.",
+                "active": true
+            },
+            {
+                "value": "Capybara",
+                "label": "Capybara",
+                "description": "The largest living rodent in the world, native to South America.",
+                "active": true
+            },
+            {
+                "value": "Caracal",
+                "label": "Caracal",
+                "description": "A medium-sized wild cat native to Africa and parts of Asia.",
+                "active": true
+            },
+            {
+                "value": "Caribou",
+                "label": "Caribou",
+                "description": "A species of deer with large antlers, found in Arctic and sub-Arctic regions.",
+                "active": true
+            },
+            {
+                "value": "Cassowary",
+                "label": "Cassowary",
+                "description": "A large, flightless bird native to the tropical forests of New Guinea.",
+                "active": true
+            },
+            {
+                "value": "Cat",
+                "label": "Cat",
+                "description": "A small domesticated carnivorous mammal kept as a pet.",
+                "active": true
+            },
+            {
+                "value": "Caterpillar",
+                "label": "Caterpillar",
+                "description": "The larval stage of a butterfly or moth.",
+                "active": true
+            },
+            {
+                "value": "Catfish",
+                "label": "Catfish",
+                "description": "A diverse group of ray-finned fish named for their prominent barbels.",
+                "active": true
+            },
+            {
+                "value": "Chameleon",
+                "label": "Chameleon",
+                "description": "A lizard known for its ability to change color and its long tongue.",
+                "active": true
+            },
+            {
+                "value": "Cheetah",
+                "label": "Cheetah",
+                "description": "The fastest land animal, known for its spotted coat and speed.",
+                "active": true
+            },
+            {
+                "value": "Chimpanzee",
+                "label": "Chimpanzee",
+                "description": "A species of great ape native to the forests of tropical Africa.",
+                "active": true
+            },
+            {
+                "value": "Chinchilla",
+                "label": "Chinchilla",
+                "description": "A small rodent native to the Andes mountains with very soft fur.",
+                "active": true
+            },
+            {
+                "value": "Chipmunk",
+                "label": "Chipmunk",
+                "description": "Small, striped rodents of the family Sciuridae.",
+                "active": true
+            },
+            {
+                "value": "Cobra",
+                "label": "Cobra",
+                "description": "A venomous snake known for the hood it flares when threatened.",
+                "active": true
+            },
+            {
+                "value": "Cockatoo",
+                "label": "Cockatoo",
+                "description": "A type of parrot with a prominent crest and curved bill.",
+                "active": true
+            },
+            {
+                "value": "Cod",
+                "label": "Cod",
+                "description": "A popular food fish found in the colder waters of the North Atlantic.",
+                "active": true
+            },
+            {
+                "value": "Coati",
+                "label": "Coati",
+                "description": "A member of the raccoon family native to South and Central America.",
+                "active": true
+            },
+            {
+                "value": "Cougar",
+                "label": "Cougar",
+                "description": "A large cat native to the Americas, also known as a mountain lion.",
+                "active": true
+            },
+            {
+                "value": "Coyote",
+                "label": "Coyote",
+                "description": "A canine native to North America, smaller than a wolf.",
+                "active": true
+            },
+            {
+                "value": "Crab",
+                "label": "Crab",
+                "description": "A decapod crustacean with a thick exoskeleton and a pair of pincers.",
+                "active": true
+            },
+            {
+                "value": "Crane",
+                "label": "Crane",
+                "description": "A tall, long-legged and long-necked bird of the order Gruiformes.",
+                "active": true
+            },
+            {
+                "value": "Crocodile",
+                "label": "Crocodile",
+                "description": "A large semiaquatic reptile found in tropical regions of Africa, Asia, and Australia.",
+                "active": true
+            },
+            {
+                "value": "Crow",
+                "label": "Crow",
+                "description": "A large black bird known for its intelligence and adaptability.",
+                "active": true
+            },
+            {
+                "value": "Cuckoo",
+                "label": "Cuckoo",
+                "description": "A bird known for its distinctive call and brood parasitism.",
+                "active": true
+            },
+            {
+                "value": "Dachshund",
+                "label": "Dachshund",
+                "description": "A short-legged, long-bodied, hound-type dog breed.",
+                "active": true
+            },
+            {
+                "value": "Dalmatian",
+                "label": "Dalmatian",
+                "description": "A breed of medium-sized dog, noted for its unique black-spotted coat.",
+                "active": true
+            },
+            {
+                "value": "Deer",
+                "label": "Deer",
+                "description": "Hoofed ruminant mammals forming the family Cervidae.",
+                "active": true
+            },
+            {
+                "value": "Dingo",
+                "label": "Dingo",
+                "description": "A wild dog found in Australia.",
+                "active": true
+            },
+            {
+                "value": "Dodo",
+                "label": "Dodo",
+                "description": "An extinct flightless bird that was endemic to the island of Mauritius.",
+                "active": true
+            },
+            {
+                "value": "Dog",
+                "label": "Dog",
+                "description": "A domesticated carnivorous mammal, widely kept as a pet and working animal.",
+                "active": true
+            },
+            {
+                "value": "Dolphin",
+                "label": "Dolphin",
+                "description": "A highly intelligent marine mammal known for its playful behavior.",
+                "active": true
+            },
+            {
+                "value": "Donkey",
+                "label": "Donkey",
+                "description": "A domesticated member of the horse family, Equidae.",
+                "active": true
+            },
+            {
+                "value": "Dragonfly",
+                "label": "Dragonfly",
+                "description": "An insect with large multifaceted eyes and two pairs of strong wings.",
+                "active": true
+            },
+            {
+                "value": "Dromedary",
+                "label": "Dromedary",
+                "description": "The one-humped camel native to the Middle East and Africa.",
+                "active": true
+            },
+            {
+                "value": "Duck",
+                "label": "Duck",
+                "description": "A waterbird with a broad blunt bill and webbed feet.",
+                "active": true
+            },
+            {
+                "value": "Dugong",
+                "label": "Dugong",
+                "description": "A medium-sized marine mammal, related to the manatee.",
+                "active": true
+            },
+            {
+                "value": "Eagle",
+                "label": "Eagle",
+                "description": "A large bird of prey with a powerful hooked beak and keen eyesight.",
+                "active": true
+            },
+            {
+                "value": "Earthworm",
+                "label": "Earthworm",
+                "description": "A tube-shaped, segmented worm found in soil.",
+                "active": true
+            },
+            {
+                "value": "Echidna",
+                "label": "Echidna",
+                "description": "A spiny egg-laying mammal native to Australia and New Guinea.",
+                "active": true
+            },
+            {
+                "value": "Eel",
+                "label": "Eel",
+                "description": "An elongated, snake-like fish belonging to the order Anguilliformes.",
+                "active": true
+            },
+            {
+                "value": "Egret",
+                "label": "Egret",
+                "description": "A type of heron with white plumage and long legs.",
+                "active": true
+            },
+            {
+                "value": "Elephant",
+                "label": "Elephant",
+                "description": "Large mammals characterized by a long trunk and tusks.",
+                "active": true
+            },
+            {
+                "value": "Elephant Seal",
+                "label": "Elephant Seal",
+                "description": "Large, earless seals known for the male's proboscis.",
+                "active": true
+            },
+            {
+                "value": "Elk",
+                "label": "Elk",
+                "description": "One of the largest species within the deer family, native to North America.",
+                "active": true
+            },
+            {
+                "value": "Emu",
+                "label": "Emu",
+                "description": "The second-largest living bird by height, native to Australia.",
+                "active": true
+            },
+            {
+                "value": "Falcon",
+                "label": "Falcon",
+                "description": "A bird of prey known for its incredible speed and hunting prowess.",
+                "active": true
+            },
+            {
+                "value": "Fennec Fox",
+                "label": "Fennec Fox",
+                "description": "A small nocturnal fox found in the Sahara Desert, known for its large ears.",
+                "active": true
+            },
+            {
+                "value": "Ferret",
+                "label": "Ferret",
+                "description": "A domesticated form of the European polecat, used for hunting or kept as a pet.",
+                "active": true
+            },
+            {
+                "value": "Finch",
+                "label": "Finch",
+                "description": "Small passerine birds found worldwide, often with colorful plumage.",
+                "active": true
+            },
+            {
+                "value": "Firefly",
+                "label": "Firefly",
+                "description": "A beetle that produces light through bioluminescence to attract mates.",
+                "active": true
+            },
+            {
+                "value": "Flamingo",
+                "label": "Flamingo",
+                "description": "A wading bird known for its pink feathers and long, thin legs.",
+                "active": true
+            },
+            {
+                "value": "Flea",
+                "label": "Flea",
+                "description": "Small flightless insects that survive as external parasites of mammals and birds.",
+                "active": true
+            },
+            {
+                "value": "Fly",
+                "label": "Fly",
+                "description": "A common insect with a single pair of wings and compound eyes.",
+                "active": true
+            },
+            {
+                "value": "Flying Squirrel",
+                "label": "Flying Squirrel",
+                "description": "A type of squirrel that can glide between trees using a membrane.",
+                "active": true
+            },
+            {
+                "value": "Fox",
+                "label": "Fox",
+                "description": "A small-to-medium-sized omnivorous mammal in the dog family.",
+                "active": true
+            },
+            {
+                "value": "Frog",
+                "label": "Frog",
+                "description": "A tailless amphibian with long hind legs adapted for jumping.",
+                "active": true
+            },
+            {
+                "value": "Galapagos Tortoise",
+                "label": "Galapagos Tortoise",
+                "description": "The largest living species of tortoise, native to the Galapagos Islands.",
+                "active": true
+            },
+            {
+                "value": "Gar",
+                "label": "Gar",
+                "description": "An ancient group of ray-finned fish with elongated bodies and snouts.",
+                "active": true
+            },
+            {
+                "value": "Gecko",
+                "label": "Gecko",
+                "description": "A small lizard known for its ability to climb vertical surfaces.",
+                "active": true
+            },
+            {
+                "value": "Gerbil",
+                "label": "Gerbil",
+                "description": "A small burrowing desert rodent often kept as a pet.",
+                "active": true
+            },
+            {
+                "value": "Giant Panda",
+                "label": "Giant Panda",
+                "description": "A bear native to south-central China, famous for its black and white coat.",
+                "active": true
+            },
+            {
+                "value": "Gibbon",
+                "label": "Gibbon",
+                "description": "Small, arboreal apes found in the tropical forests of Southeast Asia.",
+                "active": true
+            },
+            {
+                "value": "Gila Monster",
+                "label": "Gila Monster",
+                "description": "A species of venomous lizard native to the southwestern United States.",
+                "active": true
+            },
+            {
+                "value": "Giraffe",
+                "label": "Giraffe",
+                "description": "The tallest living terrestrial animal, known for its long neck.",
+                "active": true
+            },
+            {
+                "value": "Gnat",
+                "label": "Gnat",
+                "description": "A small two-winged fly, often found in swarms.",
+                "active": true
+            },
+            {
+                "value": "Gnu",
+                "label": "Gnu",
+                "description": "A large African antelope, also known as a wildebeest.",
+                "active": true
+            },
+            {
+                "value": "Goat",
+                "label": "Goat",
+                "description": "A hardy domesticated mammal kept for its milk, meat, and wool.",
+                "active": true
+            },
+            {
+                "value": "Goldfish",
+                "label": "Goldfish",
+                "description": "A small, colorful freshwater fish often kept in aquariums.",
+                "active": true
+            },
+            {
+                "value": "Goose",
+                "label": "Goose",
+                "description": "A large waterbird with a long neck and webbed feet.",
+                "active": true
+            },
+            {
+                "value": "Gopher",
+                "label": "Gopher",
+                "description": "A burrowing rodent native to North and Central America.",
+                "active": true
+            },
+            {
+                "value": "Gorilla",
+                "label": "Gorilla",
+                "description": "The largest living primates, native to the forests of central Africa.",
+                "active": true
+            },
+            {
+                "value": "Grasshopper",
+                "label": "Grasshopper",
+                "description": "An insect with powerful hind legs for jumping and singing abilities.",
+                "active": true
+            },
+            {
+                "value": "Great White Shark",
+                "label": "Great White Shark",
+                "description": "A large predatory shark found in coastal surface waters of all major oceans.",
+                "active": true
+            },
+            {
+                "value": "Green Sea Turtle",
+                "label": "Green Sea Turtle",
+                "description": "A large sea turtle found in tropical and subtropical seas around the world.",
+                "active": true
+            },
+            {
+                "value": "Grizzly Bear",
+                "label": "Grizzly Bear",
+                "description": "A large subspecies of brown bear found in North America.",
+                "active": true
+            },
+            {
+                "value": "Groundhog",
+                "label": "Groundhog",
+                "description": "A rodent in the marmot family, also known as a woodchuck.",
+                "active": true
+            },
+            {
+                "value": "Grouse",
+                "label": "Grouse",
+                "description": "A heavily built ground-dwelling bird found in temperate regions.",
+                "active": true
+            },
+            {
+                "value": "Guanaco",
+                "label": "Guanaco",
+                "description": "A wild camelid native to South America, related to the llama.",
+                "active": true
+            },
+            {
+                "value": "Guinea Pig",
+                "label": "Guinea Pig",
+                "description": "A species of rodent native to the Andes, popular as a household pet.",
+                "active": true
+            },
+            {
+                "value": "Gull",
+                "label": "Gull",
+                "description": "A seabird known for its loud wailing or squawking call.",
+                "active": true
+            },
+            {
+                "value": "Hamster",
+                "label": "Hamster",
+                "description": "A small rodent with cheek pouches, often kept as a pet.",
+                "active": true
+            },
+            {
+                "value": "Hare",
+                "label": "Hare",
+                "description": "A fast-running mammal with long ears, similar to a rabbit.",
+                "active": true
+            },
+            {
+                "value": "Harp Seal",
+                "label": "Harp Seal",
+                "description": "An earless seal native to the northernmost Atlantic and Arctic Oceans.",
+                "active": true
+            },
+            {
+                "value": "Hawk",
+                "label": "Hawk",
+                "description": "A bird of prey known for its sharp eyesight and talons.",
+                "active": true
+            },
+            {
+                "value": "Hedgehog",
+                "label": "Hedgehog",
+                "description": "A small spiny mammal found in Europe, Asia, and Africa.",
+                "active": true
+            },
+            {
+                "value": "Hermit Crab",
+                "label": "Hermit Crab",
+                "description": "A crustacean that lives in empty gastropod shells for protection.",
+                "active": true
+            },
+            {
+                "value": "Heron",
+                "label": "Heron",
+                "description": "A long-legged, long-necked wading bird found in wetlands.",
+                "active": true
+            },
+            {
+                "value": "Herring",
+                "label": "Herring",
+                "description": "A forage fish, often found in large schools in the North Atlantic.",
+                "active": true
+            },
+            {
+                "value": "Hippopotamus",
+                "label": "Hippopotamus",
+                "description": "A large, semi-aquatic mammal native to sub-Saharan Africa.",
+                "active": true
+            },
+            {
+                "value": "Honey Badger",
+                "label": "Honey Badger",
+                "description": "A mammal known for its strength, ferocity, and toughness.",
+                "active": true
+            },
+            {
+                "value": "Horned Toad",
+                "label": "Horned Toad",
+                "description": "A lizard with a flat body and spikes, found in North America.",
+                "active": true
+            },
+            {
+                "value": "Horse",
+                "label": "Horse",
+                "description": "A large hoofed mammal used for riding and work.",
+                "active": true
+            },
+            {
+                "value": "Hummingbird",
+                "label": "Hummingbird",
+                "description": "A tiny bird known for its rapid wing beats and ability to hover.",
+                "active": true
+            },
+            {
+                "value": "Humpback Whale",
+                "label": "Humpback Whale",
+                "description": "A large baleen whale known for its breaching and complex songs.",
+                "active": true
+            },
+            {
+                "value": "Hyena",
+                "label": "Hyena",
+                "description": "A carnivorous mammal known for its scavenger role and 'laughing' call.",
+                "active": true
+            },
+            {
+                "value": "Ibex",
+                "label": "Ibex",
+                "description": "A wild goat with long, curved horns, found in mountainous regions.",
+                "active": true
+            },
+            {
+                "value": "Ibis",
+                "label": "Ibis",
+                "description": "A long-legged wading bird with a long, down-curved bill.",
+                "active": true
+            },
+            {
+                "value": "Iguana",
+                "label": "Iguana",
+                "description": "A large, herbivorous lizard native to tropical areas of Mexico and South America.",
+                "active": true
+            },
+            {
+                "value": "Impala",
+                "label": "Impala",
+                "description": "A medium-sized African antelope known for its leaping ability.",
+                "active": true
+            },
+            {
+                "value": "Jackal",
+                "label": "Jackal",
+                "description": "A medium-sized omnivorous mammal of the dog genus.",
+                "active": true
+            },
+            {
+                "value": "Jaguar",
+                "label": "Jaguar",
+                "description": "A large cat and the only living Panthera species native to the Americas.",
+                "active": true
+            },
+            {
+                "value": "Jellyfish",
+                "label": "Jellyfish",
+                "description": "A gelatinous sea creature with stinging tentacles.",
+                "active": true
+            },
+            {
+                "value": "Jerboa",
+                "label": "Jerboa",
+                "description": "A hopping desert rodent found throughout North Africa and Asia.",
+                "active": true
+            },
+            {
+                "value": "Kangaroo",
+                "label": "Kangaroo",
+                "description": "A large marsupial from Australia that moves by hopping on its powerful hind legs.",
+                "active": true
+            },
+            {
+                "value": "Killer Whale",
+                "label": "Killer Whale",
+                "description": "The largest member of the dolphin family, also known as an orca.",
+                "active": true
+            },
+            {
+                "value": "Kingfisher",
+                "label": "Kingfisher",
+                "description": "A brightly colored bird known for its ability to dive into water for fish.",
+                "active": true
+            },
+            {
+                "value": "Kiwi",
+                "label": "Kiwi",
+                "description": "A flightless bird endemic to New Zealand, known for its long bill.",
+                "active": true
+            },
+            {
+                "value": "Koala",
+                "label": "Koala",
+                "description": "An arboreal herbivorous marsupial native to Australia.",
+                "active": true
+            },
+            {
+                "value": "Komodo Dragon",
+                "label": "Komodo Dragon",
+                "description": "The largest living species of lizard, found in Indonesia.",
+                "active": true
+            },
+            {
+                "value": "Kookaburra",
+                "label": "Kookaburra",
+                "description": "A terrestrial tree kingfisher native to Australia and New Guinea.",
+                "active": true
+            },
+            {
+                "value": "Krill",
+                "label": "Krill",
+                "description": "Small crustaceans found in all the world's oceans.",
+                "active": true
+            },
+            {
+                "value": "Kudu",
+                "label": "Kudu",
+                "description": "A large African antelope with long, spiral horns.",
+                "active": true
+            },
+            {
+                "value": "Ladybug",
+                "label": "Ladybug",
+                "description": "A small, colorful beetle often seen as beneficial for eating garden pests.",
+                "active": true
+            },
+            {
+                "value": "Lamprey",
+                "label": "Lamprey",
+                "description": "A jawless fish characterized by a funnel-like sucking mouth.",
+                "active": true
+            },
+            {
+                "value": "Langur",
+                "label": "Langur",
+                "description": "A group of Old World monkeys found in South and Southeast Asia.",
+                "active": true
+            },
+            {
+                "value": "Leafhopper",
+                "label": "Leafhopper",
+                "description": "A small insect that feeds on plant sap and can jump quickly.",
+                "active": true
+            },
+            {
+                "value": "Lemming",
+                "label": "Lemming",
+                "description": "A small rodent found in or near the Arctic.",
+                "active": true
+            },
+            {
+                "value": "Lemur",
+                "label": "Lemur",
+                "description": "A type of primate endemic to the island of Madagascar.",
+                "active": true
+            },
+            {
+                "value": "Leopard",
+                "label": "Leopard",
+                "description": "A large cat found in Africa and parts of Asia, known for its spotted coat.",
+                "active": true
+            },
+            {
+                "value": "Liger",
+                "label": "Liger",
+                "description": "A hybrid offspring of a male lion and a female tiger.",
+                "active": true
+            },
+            {
+                "value": "Limpet",
+                "label": "Limpet",
+                "description": "An aquatic snail with a conical shell that clings to rocks.",
+                "active": true
+            },
+            {
+                "value": "Lion",
+                "label": "Lion",
+                "description": "A muscular, deep-chested cat and the second-largest living cat after the tiger.",
+                "active": true
+            },
+            {
+                "value": "Lizard",
+                "label": "Lizard",
+                "description": "A widespread group of squamate reptiles with over 6,000 species.",
+                "active": true
+            },
+            {
+                "value": "Llama",
+                "label": "Llama",
+                "description": "A domesticated South American camelid used as a pack animal.",
+                "active": true
+            },
+            {
+                "value": "Lobster",
+                "label": "Lobster",
+                "description": "A marine crustacean with large claws and a muscular tail.",
+                "active": true
+            },
+            {
+                "value": "Locust",
+                "label": "Locust",
+                "description": "A swarming phase of certain species of short-horned grasshoppers.",
+                "active": true
+            },
+            {
+                "value": "Loon",
+                "label": "Loon",
+                "description": "A diving bird found in North America and northern Eurasia.",
+                "active": true
+            },
+            {
+                "value": "Loris",
+                "label": "Loris",
+                "description": "A nocturnal primate found in Southeast Asia.",
+                "active": true
+            },
+            {
+                "value": "Louse",
+                "label": "Louse",
+                "description": "A small, wingless insect that lives as a parasite on animals and humans.",
+                "active": true
+            },
+            {
+                "value": "Lynx",
+                "label": "Lynx",
+                "description": "A medium-sized wild cat with tufted ears and a short tail.",
+                "active": true
+            },
+            {
+                "value": "Macaw",
+                "label": "Macaw",
+                "description": "A large, colorful parrot native to Central and South America.",
+                "active": true
+            },
+            {
+                "value": "Magpie",
+                "label": "Magpie",
+                "description": "A bird of the crow family known for its black and white plumage.",
+                "active": true
+            },
+            {
+                "value": "Mallard",
+                "label": "Mallard",
+                "description": "A common wild duck from which most domestic ducks are descended.",
+                "active": true
+            },
+            {
+                "value": "Mamba",
+                "label": "Mamba",
+                "description": "Highly venomous snakes found in sub-Saharan Africa.",
+                "active": true
+            },
+            {
+                "value": "Manatee",
+                "label": "Manatee",
+                "description": "A large, slow-moving aquatic mammal often called a 'sea cow'.",
+                "active": true
+            },
+            {
+                "value": "Mandrill",
+                "label": "Mandrill",
+                "description": "A large Old World monkey known for its colorful face.",
+                "active": true
+            },
+            {
+                "value": "Manta Ray",
+                "label": "Manta Ray",
+                "description": "A large species of ray known for its wide, flat body and filter feeding.",
+                "active": true
+            },
+            {
+                "value": "Mantis",
+                "label": "Mantis",
+                "description": "An insect known for its 'praying' stance and predatory nature.",
+                "active": true
+            },
+            {
+                "value": "Marmoset",
+                "label": "Marmoset",
+                "description": "A small monkey found in the tropical forests of South America.",
+                "active": true
+            },
+            {
+                "value": "Marmot",
+                "label": "Marmot",
+                "description": "Large squirrels that live in mountainous areas.",
+                "active": true
+            },
+            {
+                "value": "Marsupial",
+                "label": "Marsupial",
+                "description": "A group of mammals characterized by carrying their young in a pouch.",
+                "active": true
+            },
+            {
+                "value": "Meerkat",
+                "label": "Meerkat",
+                "description": "A small mongoose found in southern Africa, known for its upright stance.",
+                "active": true
+            },
+            {
+                "value": "Mink",
+                "label": "Mink",
+                "description": "A small semiaquatic carnivorous mammal known for its soft fur.",
+                "active": true
+            },
+            {
+                "value": "Mockingbird",
+                "label": "Mockingbird",
+                "description": "A bird known for its ability to mimic the songs of other birds.",
+                "active": true
+            },
+            {
+                "value": "Mole",
+                "label": "Mole",
+                "description": "A small burrowing mammal with velvet-like fur and tiny eyes.",
+                "active": true
+            },
+            {
+                "value": "Mongoose",
+                "label": "Mongoose",
+                "description": "A small carnivorous mammal known for its ability to fight snakes.",
+                "active": true
+            },
+            {
+                "value": "Monkey",
+                "label": "Monkey",
+                "description": "A primate of a group that includes baboons and marmosets.",
+                "active": true
+            },
+            {
+                "value": "Moose",
+                "label": "Moose",
+                "description": "The largest species in the deer family, found in northern forests.",
+                "active": true
+            },
+            {
+                "value": "Moth",
+                "label": "Moth",
+                "description": "An insect related to the butterfly, typically nocturnal.",
+                "active": true
+            },
+            {
+                "value": "Mountain Goat",
+                "label": "Mountain Goat",
+                "description": "A hoofed mammal found in the mountains of North America.",
+                "active": true
+            },
+            {
+                "value": "Mouse",
+                "label": "Mouse",
+                "description": "A small rodent with a pointed snout and long tail.",
+                "active": true
+            },
+            {
+                "value": "Mule",
+                "label": "Mule",
+                "description": "The offspring of a male donkey and a female horse.",
+                "active": true
+            },
+            {
+                "value": "Musk Ox",
+                "label": "Musk Ox",
+                "description": "An Arctic mammal known for its thick coat and musky odor.",
+                "active": true
+            },
+            {
+                "value": "Narwhal",
+                "label": "Narwhal",
+                "description": "A medium-sized whale with a long, spiral tusk protruding from its head.",
+                "active": true
+            },
+            {
+                "value": "Newt",
+                "label": "Newt",
+                "description": "A small semiaquatic salamander.",
+                "active": true
+            },
+            {
+                "value": "Nightingale",
+                "label": "Nightingale",
+                "description": "A small bird renowned for its powerful and beautiful song.",
+                "active": true
+            },
+            {
+                "value": "Nilgai",
+                "label": "Nilgai",
+                "description": "The largest antelope of Asia, found in India and Pakistan.",
+                "active": true
+            },
+            {
+                "value": "Nutria",
+                "label": "Nutria",
+                "description": "A large, semiaquatic rodent native to South America.",
+                "active": true
+            },
+            {
+                "value": "Ocelot",
+                "label": "Ocelot",
+                "description": "A medium-sized wild cat native to the Americas.",
+                "active": true
+            },
+            {
+                "value": "Octopus",
+                "label": "Octopus",
+                "description": "A soft-bodied, eight-armed mollusk found in the ocean.",
+                "active": true
+            },
+            {
+                "value": "Okapi",
+                "label": "Okapi",
+                "description": "A forest-dwelling mammal related to the giraffe, found in the Congo.",
+                "active": true
+            },
+            {
+                "value": "Opossum",
+                "label": "Opossum",
+                "description": "A marsupial found in the Americas, known for playing dead.",
+                "active": true
+            },
+            {
+                "value": "Orangutan",
+                "label": "Orangutan",
+                "description": "Large, orange-furred apes native to the rainforests of Indonesia and Malaysia.",
+                "active": true
+            },
+            {
+                "value": "Oryx",
+                "label": "Oryx",
+                "description": "A large antelope with long, straight horns.",
+                "active": true
+            },
+            {
+                "value": "Ostrich",
+                "label": "Ostrich",
+                "description": "The world's largest and heaviest living bird, which is flightless.",
+                "active": true
+            },
+            {
+                "value": "Otter",
+                "label": "Otter",
+                "description": "A semi-aquatic carnivorous mammal known for its playful behavior.",
+                "active": true
+            },
+            {
+                "value": "Owl",
+                "label": "Owl",
+                "description": "A nocturnal bird of prey with large eyes and a flat face.",
+                "active": true
+            },
+            {
+                "value": "Ox",
+                "label": "Ox",
+                "description": "An adult male bovine trained as a draft animal.",
+                "active": true
+            },
+            {
+                "value": "Oyster",
+                "label": "Oyster",
+                "description": "A bivalve mollusk found in marine or brackish habitats.",
+                "active": false
+            },
+            {
+                "value": "Panda",
+                "label": "Panda",
+                "description": "A large bear-like mammal native to China, primarily eats bamboo.",
+                "active": true
+            },
+            {
+                "value": "Pangolin",
+                "label": "Pangolin",
+                "description": "A scaly mammal that rolls into a ball when threatened.",
+                "active": true
+            },
+            {
+                "value": "Panther",
+                "label": "Panther",
+                "description": "A term often used for leopards or jaguars that are all black.",
+                "active": true
+            },
+            {
+                "value": "Parrot",
+                "label": "Parrot",
+                "description": "A brightly colored bird known for its ability to mimic human speech.",
+                "active": true
+            },
+            {
+                "value": "Peacock",
+                "label": "Peacock",
+                "description": "A male peafowl known for its large, colorful tail feathers.",
+                "active": true
+            },
+            {
+                "value": "Pelican",
+                "label": "Pelican",
+                "description": "A large water bird with a long beak and a large throat pouch.",
+                "active": true
+            },
+            {
+                "value": "Penguin",
+                "label": "Penguin",
+                "description": "A flightless seabird that lives almost exclusively in the Southern Hemisphere.",
+                "active": true
+            },
+            {
+                "value": "Peregrine Falcon",
+                "label": "Peregrine Falcon",
+                "description": "A bird of prey known for being the fastest animal in the world during its dive.",
+                "active": true
+            },
+            {
+                "value": "Pheasant",
+                "label": "Pheasant",
+                "description": "A large, colorful bird often hunted for game.",
+                "active": true
+            },
+            {
+                "value": "Pig",
+                "label": "Pig",
+                "description": "A domesticated mammal kept for its meat, known for its snout.",
+                "active": true
+            },
+            {
+                "value": "Pigeon",
+                "label": "Pigeon",
+                "description": "A stout-bodied bird found in cities and forests worldwide.",
+                "active": true
+            },
+            {
+                "value": "Piranha",
+                "label": "Piranha",
+                "description": "A freshwater fish with sharp teeth, native to South American rivers.",
+                "active": true
+            },
+            {
+                "value": "Platypus",
+                "label": "Platypus",
+                "description": "An egg-laying mammal with a duck-like bill, native to Australia.",
+                "active": true
+            },
+            {
+                "value": "Polar Bear",
+                "label": "Polar Bear",
+                "description": "The largest species of bear, native to the Arctic Circle.",
+                "active": true
+            },
+            {
+                "value": "Porcupine",
+                "label": "Porcupine",
+                "description": "A rodent with a coat of sharp spines, or quills.",
+                "active": true
+            },
+            {
+                "value": "Porpoise",
+                "label": "Porpoise",
+                "description": "A small cetacean related to whales and dolphins.",
+                "active": true
+            },
+            {
+                "value": "Prairie Dog",
+                "label": "Prairie Dog",
+                "description": "A burrowing rodent native to the grasslands of North America.",
+                "active": true
+            },
+            {
+                "value": "Praying Mantis",
+                "label": "Praying Mantis",
+                "description": "An insect named for its prayer-like posture, a formidable predator.",
+                "active": true
+            },
+            {
+                "value": "Prawn",
+                "label": "Prawn",
+                "description": "A common name for small aquatic crustaceans with ten legs.",
+                "active": true
+            },
+            {
+                "value": "Pufferfish",
+                "label": "Pufferfish",
+                "description": "A fish that can inflate itself with water or air as a defense mechanism.",
+                "active": true
+            },
+            {
+                "value": "Puffin",
+                "label": "Puffin",
+                "description": "A seabird with a brightly colored beak, found in the North Atlantic.",
+                "active": true
+            },
+            {
+                "value": "Puma",
+                "label": "Puma",
+                "description": "A large cat of the subfamily Felinae, also known as a mountain lion.",
+                "active": true
+            },
+            {
+                "value": "Python",
+                "label": "Python",
+                "description": "A large, non-venomous constrictor snake found in Africa, Asia, and Australia.",
+                "active": true
+            },
+            {
+                "value": "Quail",
+                "label": "Quail",
+                "description": "A small ground-nesting bird often hunted for meat or eggs.",
+                "active": true
+            },
+            {
+                "value": "Quokka",
+                "label": "Quokka",
+                "description": "A small macropod about the size of a domestic cat, native to Australia.",
+                "active": true
+            },
+            {
+                "value": "Quoll",
+                "label": "Quoll",
+                "description": "A carnivorous marsupial native to Australia and New Guinea.",
+                "active": true
+            },
+            {
+                "value": "Rabbit",
+                "label": "Rabbit",
+                "description": "A small mammal with long ears, known for hopping and burrowing.",
+                "active": true
+            },
+            {
+                "value": "Raccoon",
+                "label": "Raccoon",
+                "description": "A medium-sized mammal with a masked face and ringed tail.",
+                "active": true
+            },
+            {
+                "value": "Rat",
+                "label": "Rat",
+                "description": "A medium-sized, long-tailed rodent found worldwide.",
+                "active": true
+            },
+            {
+                "value": "Rattlesnake",
+                "label": "Rattlesnake",
+                "description": "A venomous snake known for the rattling sound it makes with its tail.",
+                "active": true
+            },
+            {
+                "value": "Red Panda",
+                "label": "Red Panda",
+                "description": "A small mammal native to the Himalayas and southwestern China.",
+                "active": true
+            },
+            {
+                "value": "Reindeer",
+                "label": "Reindeer",
+                "description": "A species of deer with large antlers, native to Arctic regions.",
+                "active": true
+            },
+            {
+                "value": "Rhinoceros",
+                "label": "Rhinoceros",
+                "description": "A large herbivorous mammal with one or two horns on its snout.",
+                "active": true
+            },
+            {
+                "value": "Roadrunner",
+                "label": "Roadrunner",
+                "description": "A fast-running cuckoo found in the deserts of North America.",
+                "active": true
+            },
+            {
+                "value": "Robin",
+                "label": "Robin",
+                "description": "A small insectivorous bird with a red breast, common in gardens.",
+                "active": true
+            },
+            {
+                "value": "Salamander",
+                "label": "Salamander",
+                "description": "An amphibian that typically has a lizard-like appearance.",
+                "active": true
+            },
+            {
+                "value": "Salmon",
+                "label": "Salmon",
+                "description": "A popular food fish known for its migration from the sea to rivers to spawn.",
+                "active": true
+            },
+            {
+                "value": "Sand Dollar",
+                "label": "Sand Dollar",
+                "description": "A flat, burrowing sea urchin that lives on the ocean floor.",
+                "active": true
+            },
+            {
+                "value": "Scorpion",
+                "label": "Scorpion",
+                "description": "A predatory arachnid with a venomous stinger on its tail.",
+                "active": true
+            },
+            {
+                "value": "Sea Horse",
+                "label": "Sea Horse",
+                "description": "A small marine fish with a head resembling that of a horse.",
+                "active": true
+            },
+            {
+                "value": "Sea Lion",
+                "label": "Sea Lion",
+                "description": "A marine mammal with external ear flaps and the ability to walk on all fours.",
+                "active": true
+            },
+            {
+                "value": "Sea Turtle",
+                "label": "Sea Turtle",
+                "description": "A marine reptile with a streamlined shell and flippers.",
+                "active": true
+            },
+            {
+                "value": "Seal",
+                "label": "Seal",
+                "description": "Semiaquatic marine mammals known for their sleek bodies and flippers.",
+                "active": true
+            },
+            {
+                "value": "Serval",
+                "label": "Serval",
+                "description": "A medium-sized wild cat native to sub-Saharan Africa.",
+                "active": true
+            },
+            {
+                "value": "Shark",
+                "label": "Shark",
+                "description": "A group of elasmobranch fish characterized by a cartilaginous skeleton.",
+                "active": true
+            },
+            {
+                "value": "Sheep",
+                "label": "Sheep",
+                "description": "A domesticated ruminant mammal kept for wool, meat, and milk.",
+                "active": true
+            },
+            {
+                "value": "Shrew",
+                "label": "Shrew",
+                "description": "A small insectivorous mammal that looks like a mouse but has a long snout.",
+                "active": true
+            },
+            {
+                "value": "Shrimp",
+                "label": "Shrimp",
+                "description": "A small crustacean with an elongated body and ten legs.",
+                "active": true
+            },
+            {
+                "value": "Siamang",
+                "label": "Siamang",
+                "description": "The largest species of gibbon, native to the forests of Southeast Asia.",
+                "active": true
+            },
+            {
+                "value": "Skink",
+                "label": "Skink",
+                "description": "A lizard belonging to the family Scincidae, often with small or no legs.",
+                "active": true
+            },
+            {
+                "value": "Skunk",
+                "label": "Skunk",
+                "description": "A mammal known for its ability to spray a foul-smelling liquid.",
+                "active": true
+            },
+            {
+                "value": "Sloth",
+                "label": "Sloth",
+                "description": "A slow-moving mammal found in the tropical rainforests of South America.",
+                "active": true
+            },
+            {
+                "value": "Snail",
+                "label": "Snail",
+                "description": "A gastropod mollusk with a coiled shell.",
+                "active": true
+            },
+            {
+                "value": "Snake",
+                "label": "Snake",
+                "description": "An elongated, legless, carnivorous reptile of the suborder Serpentes.",
+                "active": true
+            },
+            {
+                "value": "Snow Leopard",
+                "label": "Snow Leopard",
+                "description": "A large cat native to the mountain ranges of Central and South Asia.",
+                "active": true
+            },
+            {
+                "value": "Snowy Owl",
+                "label": "Snowy Owl",
+                "description": "A large, white owl native to Arctic regions of North America and Eurasia.",
+                "active": true
+            },
+            {
+                "value": "Sparrow",
+                "label": "Sparrow",
+                "description": "A small passerine bird that is common in many parts of the world.",
+                "active": true
+            },
+            {
+                "value": "Spider",
+                "label": "Spider",
+                "description": "An eight-legged arachnid that often spins webs to catch prey.",
+                "active": true
+            },
+            {
+                "value": "Spider Monkey",
+                "label": "Spider Monkey",
+                "description": "A New World monkey with long limbs and a prehensile tail.",
+                "active": true
+            },
+            {
+                "value": "Sponge",
+                "label": "Sponge",
+                "description": "Simple aquatic animals that live on the seafloor and filter water.",
+                "active": true
+            },
+            {
+                "value": "Squid",
+                "label": "Squid",
+                "description": "An elongated, fast-swimming cephalopod with ten tentacles.",
+                "active": true
+            },
+            {
+                "value": "Squirrel",
+                "label": "Squirrel",
+                "description": "A small to medium-sized rodent with a bushy tail.",
+                "active": true
+            },
+            {
+                "value": "Starfish",
+                "label": "Starfish",
+                "description": "A star-shaped echinoderm found on the seafloor.",
+                "active": true
+            },
+            {
+                "value": "Stingray",
+                "label": "Stingray",
+                "description": "A flat fish with a long tail that has a venomous stinger.",
+                "active": true
+            },
+            {
+                "value": "Stoat",
+                "label": "Stoat",
+                "description": "A small carnivorous mammal that turns white in winter (ermine).",
+                "active": true
+            },
+            {
+                "value": "Stork",
+                "label": "Stork",
+                "description": "A large, long-legged, long-necked wading bird with a heavy bill.",
+                "active": true
+            },
+            {
+                "value": "Swan",
+                "label": "Swan",
+                "description": "A large waterbird known for its graceful long neck and white plumage.",
+                "active": true
+            },
+            {
+                "value": "Tapir",
+                "label": "Tapir",
+                "description": "A large herbivorous mammal with a short, prehensile trunk.",
+                "active": true
+            },
+            {
+                "value": "Tarantula",
+                "label": "Tarantula",
+                "description": "A large, hairy spider found in tropical and subtropical regions.",
+                "active": true
+            },
+            {
+                "value": "Tasmanian Devil",
+                "label": "Tasmanian Devil",
+                "description": "A carnivorous marsupial native to the island of Tasmania.",
+                "active": true
+            },
+            {
+                "value": "Termite",
+                "label": "Termite",
+                "description": "A social insect known for consuming wood and building large mounds.",
+                "active": true
+            },
+            {
+                "value": "Tiger",
+                "label": "Tiger",
+                "description": "The largest species of cat, known for its orange coat with black stripes.",
+                "active": true
+            },
+            {
+                "value": "Toad",
+                "label": "Toad",
+                "description": "A tailless amphibian with dry, warty skin and short legs.",
+                "active": true
+            },
+            {
+                "value": "Toucan",
+                "label": "Toucan",
+                "description": "A tropical bird with a large, brightly colored bill.",
+                "active": true
+            },
+            {
+                "value": "Tree Frog",
+                "label": "Tree Frog",
+                "description": "A frog that spends most of its life in trees.",
+                "active": true
+            },
+            {
+                "value": "Trout",
+                "label": "Trout",
+                "description": "A popular freshwater food and game fish of the salmon family.",
+                "active": true
+            },
+            {
+                "value": "Tuna",
+                "label": "Tuna",
+                "description": "A large and fast-swimming saltwater fish, prized for food.",
+                "active": true
+            },
+            {
+                "value": "Turkey",
+                "label": "Turkey",
+                "description": "A large bird native to North America, often domesticated for food.",
+                "active": true
+            },
+            {
+                "value": "Turtle",
+                "label": "Turtle",
+                "description": "A reptile with a hard shell that protects its body.",
+                "active": true
+            },
+            {
+                "value": "Uakari",
+                "label": "Uakari",
+                "description": "A small New World monkey with a bright red face.",
+                "active": true
+            },
+            {
+                "value": "Vampire Bat",
+                "label": "Vampire Bat",
+                "description": "A bat that feeds primarily on the blood of other animals.",
+                "active": true
+            },
+            {
+                "value": "Vaquita",
+                "label": "Vaquita",
+                "description": "A rare species of porpoise found in the Gulf of California.",
+                "active": true
+            },
+            {
+                "value": "Vulture",
+                "label": "Vulture",
+                "description": "A scavenging bird of prey known for feeding on carrion.",
+                "active": true
+            },
+            {
+                "value": "Wallaby",
+                "label": "Wallaby",
+                "description": "A small or medium-sized marsupial related to the kangaroo.",
+                "active": true
+            },
+            {
+                "value": "Walrus",
+                "label": "Walrus",
+                "description": "A large marine mammal with tusks and whiskers.",
+                "active": true
+            },
+            {
+                "value": "Warthog",
+                "label": "Warthog",
+                "description": "A wild member of the pig family found in sub-Saharan Africa.",
+                "active": true
+            },
+            {
+                "value": "Wasp",
+                "label": "Wasp",
+                "description": "A stinging insect related to bees and ants.",
+                "active": true
+            },
+            {
+                "value": "Water Buffalo",
+                "label": "Water Buffalo",
+                "description": "A large bovid used for plowing and transport in Asia.",
+                "active": true
+            },
+            {
+                "value": "Weasel",
+                "label": "Weasel",
+                "description": "A small carnivorous mammal with a long body and short legs.",
+                "active": true
+            },
+            {
+                "value": "Whale",
+                "label": "Whale",
+                "description": "A very large marine mammal that breathes through a blowhole.",
+                "active": true
+            },
+            {
+                "value": "Whale Shark",
+                "label": "Whale Shark",
+                "description": "The largest fish in the world, a slow-moving filter feeder.",
+                "active": true
+            },
+            {
+                "value": "Whippet",
+                "label": "Whippet",
+                "description": "A medium-sized dog breed of the sighthound family.",
+                "active": true
+            },
+            {
+                "value": "Whooping Crane",
+                "label": "Whooping Crane",
+                "description": "The tallest North American bird, known for its loud call.",
+                "active": true
+            },
+            {
+                "value": "Wildebeest",
+                "label": "Wildebeest",
+                "description": "A large African antelope, also known as a gnu.",
+                "active": true
+            },
+            {
+                "value": "Wolf",
+                "label": "Wolf",
+                "description": "A large wild canine that lives and hunts in packs.",
+                "active": true
+            },
+            {
+                "value": "Wolverine",
+                "label": "Wolverine",
+                "description": "A powerful, solitary carnivore in the weasel family.",
+                "active": true
+            },
+            {
+                "value": "Wombat",
+                "label": "Wombat",
+                "description": "A burrowing marsupial native to Australia, known for its square droppings.",
+                "active": true
+            },
+            {
+                "value": "Woodpecker",
+                "label": "Woodpecker",
+                "description": "A bird known for drumming its beak on trees to find insects.",
+                "active": true
+            },
+            {
+                "value": "Yak",
+                "label": "Yak",
+                "description": "A long-haired bovid found throughout the Himalayan region.",
+                "active": true
+            },
+            {
+                "value": "Zebra",
+                "label": "Zebra",
+                "description": "An African wild horse with distinctive black and white stripes.",
+                "active": true
+            },
+            {
+                "value": "Zebu",
+                "label": "Zebu",
+                "description": "A species of domestic cattle originating in South Asia.",
+                "active": true
+            },
+            {
+                "value": "Zorilla",
+                "label": "Zorilla",
+                "description": "A member of the weasel family that resembles a skunk.",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "RandomWords01",
+        "description": "Random word-pair test data set 1",
+        "active": true,
+        "locked": false,
+        "entries": [
+            {
+                "value": "Velvet Vortex",
+                "label": "Velvet Vortex",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Rustic Anchor",
+                "label": "Rustic Anchor",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Quiet Estuary",
+                "label": "Quiet Estuary",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Sharp Ember",
+                "label": "Sharp Ember",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Vivid Estuary",
+                "label": "Vivid Estuary",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Silent Current",
+                "label": "Silent Current",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Sharp Thicket",
+                "label": "Sharp Thicket",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Lucky Timber",
+                "label": "Lucky Timber",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Sharp Forge",
+                "label": "Sharp Forge",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Hidden Voyage",
+                "label": "Hidden Voyage",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Frozen Comet",
+                "label": "Frozen Comet",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Rugged Falcon",
+                "label": "Rugged Falcon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Shadow Nebula",
+                "label": "Shadow Nebula",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Velvet Nebula",
+                "label": "Velvet Nebula",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Golden Harbor",
+                "label": "Golden Harbor",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Vivid Voyage",
+                "label": "Vivid Voyage",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Ancient Anchor",
+                "label": "Ancient Anchor",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Cosmic Vortex",
+                "label": "Cosmic Vortex",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Frozen Ember",
+                "label": "Frozen Ember",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Iron Beacon",
+                "label": "Iron Beacon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Velvet Timber",
+                "label": "Velvet Timber",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Quiet Falcon",
+                "label": "Quiet Falcon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Rustic Canyon",
+                "label": "Rustic Canyon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Shadow Glacier",
+                "label": "Shadow Glacier",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Velvet Glacier",
+                "label": "Velvet Glacier",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Frozen Vortex",
+                "label": "Frozen Vortex",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Hidden Orbit",
+                "label": "Hidden Orbit",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Sharp Falcon",
+                "label": "Sharp Falcon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Wild Delta",
+                "label": "Wild Delta",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Electric Compass",
+                "label": "Electric Compass",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Frozen Thicket",
+                "label": "Frozen Thicket",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Serene Tundra",
+                "label": "Serene Tundra",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Velvet Quartz",
+                "label": "Velvet Quartz",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Azure Vortex",
+                "label": "Azure Vortex",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Ancient Nebula",
+                "label": "Ancient Nebula",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Stormy Canyon",
+                "label": "Stormy Canyon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Bright Nebula",
+                "label": "Bright Nebula",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Frozen Grove",
+                "label": "Frozen Grove",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Golden Grove",
+                "label": "Golden Grove",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Golden Delta",
+                "label": "Golden Delta",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Bold Ridge",
+                "label": "Bold Ridge",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Sharp Summit",
+                "label": "Sharp Summit",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Velvet Tundra",
+                "label": "Velvet Tundra",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Rustic Vortex",
+                "label": "Rustic Vortex",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Iron Horizon",
+                "label": "Iron Horizon",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Silent Nebula",
+                "label": "Silent Nebula",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Lucky Quartz",
+                "label": "Lucky Quartz",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Stormy Summit",
+                "label": "Stormy Summit",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Vivid Timber",
+                "label": "Vivid Timber",
+                "description": "",
+                "active": true
+            },
+            {
+                "value": "Amber Comet",
+                "label": "Amber Comet",
+                "description": "",
+                "active": true
+            }
+        ]
+    }
+]

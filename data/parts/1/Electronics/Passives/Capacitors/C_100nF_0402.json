@@ -30,13 +30,15 @@
             "manufacturer_name": "Samsung Electro-Mechanics",
             "MPN": "CL05B104KA5NNNC",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         },
         {
             "manufacturer_name": "Samsung Electro-Mechanics",
             "MPN": "CL05B104KP5NNNC",
             "description": null,
-            "link": null
+            "link": null,
+            "parameters": []
         }
     ],
     "suppliers": [
@@ -215,5 +217,28 @@
                 }
             ]
         }
-    ]
+    ],
+    "parameters": [
+        {
+            "template": "Capacitance",
+            "data": "100nF",
+            "note": ""
+        },
+        {
+            "template": "Package",
+            "data": "0402",
+            "note": ""
+        },
+        {
+            "template": "Polarized",
+            "data": "False",
+            "note": ""
+        },
+        {
+            "template": "Tolerance",
+            "data": "5",
+            "note": ""
+        }
+    ],
+    "test_templates": []
 }

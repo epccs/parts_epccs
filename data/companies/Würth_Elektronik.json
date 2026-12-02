@@ -15,21 +15,6 @@
     "tax_id": "",
     "addresses": [
         {
-            "title": "Primary Address",
-            "primary": false,
-            "line1": "788 Brown Drives Suite 791",
-            "line2": "",
-            "postal_code": "44873",
-            "postal_city": "North Benjamintown",
-            "province": "Delaware",
-            "country": "Yemen",
-            "phone": "",
-            "email": "",
-            "shipping_notes": "",
-            "internal_shipping_notes": "",
-            "link": ""
-        },
-        {
             "title": "Secondary Address",
             "primary": true,
             "line1": "3741 Miller Circles Apt. 762",
@@ -38,6 +23,21 @@
             "postal_city": "New Adrianside",
             "province": "Mississippi",
             "country": "Turkey",
+            "phone": "",
+            "email": "",
+            "shipping_notes": "",
+            "internal_shipping_notes": "",
+            "link": ""
+        },
+        {
+            "title": "Primary Address",
+            "primary": false,
+            "line1": "788 Brown Drives Suite 791",
+            "line2": "",
+            "postal_code": "44873",
+            "postal_city": "North Benjamintown",
+            "province": "Delaware",
+            "country": "Yemen",
             "phone": "",
             "email": "",
             "shipping_notes": "",
@@ -58,5 +58,6 @@
             "email": "margie.brown@würth.com",
             "role": ""
         }
-    ]
+    ],
+    "parameters": []
 }
