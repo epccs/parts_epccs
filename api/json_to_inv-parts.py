@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: json_to_inv-parts.py
-# version: 2026-12-01-v2 (JSON format 2)
+# version: 2026-12-02-v1 (JSON format 2)
 # --------------------------------------------------------------
 # Push parts + categories + manufacturer/supplier parts + price breaks + BOMs
 # from data/parts/ (format 2, written by inv-parts_to_json.py) to InvenTree.
@@ -24,18 +24,16 @@
 # python3 ./api/json_to_inv-parts.py "*/Furniture/**/*"            # one category tree, all levels
 # --------------------------------------------------------------
 import argparse
-import glob
 import itertools
-import json
 import time
 from collections import defaultdict
-from pathlib import Path
 
 from inv_common import (
     BOM_API, BOM_FIELDS, CATEGORY_API, CATEGORY_FIELDS, COMPANY_API, MANUFACTURER_PART_API,
-    MANUFACTURER_PART_FIELDS, PART_API, PART_FIELDS, PART_FORMAT, PARTS_DIR, PRICE_BREAK_API,
+    MANUFACTURER_PART_FIELDS, PART_API, PART_FIELDS, PRICE_BREAK_API,
     SUPPLIER_PART_API, SUPPLIER_PART_FIELDS,
-    ApiError, CompanyIndex, InvenTreeAPI, debug, norm, part_key, part_label, set_verbose,
+    ApiError, CompanyIndex, InvenTreeAPI, category_paths, debug, load_category_defs, load_part_files, norm, part_key,
+    part_label, set_verbose,
 )
 
 
@@ -88,13 +86,7 @@ class Pusher:
     # -- load -----------------------------------------------------------
     def load_server(self):
         api = self.api
-        # Index categories by the path built from name + parent chain, not the server's pathstring:
-        # InvenTree 1.7 rebuilds trees in the background worker, so pathstring can lag behind.
-        cats = {c["pk"]: c for c in api.get_all(CATEGORY_API)}
-
-        def path(c):
-            return (path(cats[c["parent"]]) + "/" if c.get("parent") in cats else "") + c["name"]
-        self.categories = {path(c): c for c in cats.values()}
+        self.categories = category_paths(api.get_all(CATEGORY_API))
         self.parts = {}
         for p in api.get_all(PART_API):
             k = part_key(p["name"], p.get("revision"))
@@ -279,9 +271,9 @@ class Pusher:
 
     # -- BOM ------------------------------------------------------------
     def push_bom(self, data, bom, label) -> bool:
-        """Add/update BOM lines, validate the whole BOM if the JSON says so, then set each line's
-        validated flag through bom/{id}/validate/ (the 'validated' value sent with a create/PATCH
-        is not kept, and validating the whole BOM marks every line)."""
+        """Add/update BOM lines, validate the whole BOM if the JSON says so (and wait for the background
+        worker to finish that), then set each line's validated flag through bom/{id}/validate/ (the
+        'validated' value sent with a create/PATCH is not kept, and validating the whole BOM marks every line)."""
         part = self.parts[part_key(data["name"], data.get("revision"))]
         need_validate = bool(data.get("bom_validated")) and not (
             part["pk"] > 0 and self.api.get(f"{PART_API}{part['pk']}/bom-validate/").get("bom_validated"))
@@ -317,6 +309,7 @@ class Pusher:
                 fn()
             if need_validate:
                 self.api.patch(f"{PART_API}{part['pk']}/bom-validate/", {"valid": True})
+                self.wait_for_bom_validated(part["pk"], label)
             # validation flags, against the server's lines as they are now
             current = [b for b in self.api.get_all(BOM_API, {"part": part["pk"]}) if b["part"] == part["pk"]]
             for sub_pk, ref, valid, sub, _ in wanted:
@@ -337,6 +330,17 @@ class Pusher:
         self.with_unlocked(part, apply)
         return True
 
+    def wait_for_bom_validated(self, pk, label, timeout=30.0):
+        """InvenTree 1.7 validates a whole BOM in its background worker, which marks every line
+        validated; per-line flags set before that has run are overwritten. Wait for it."""
+        deadline = time.monotonic() + timeout
+        while not self.api.get(f"{PART_API}{pk}/bom-validate/").get("bom_validated"):
+            if time.monotonic() > deadline:
+                print(f"WARNING: BOM of {label} still not validated after {timeout:.0f}s; "
+                      f"BOM line validated flags may be wrong (check with --update --dry-run)")
+                return
+            time.sleep(0.5)
+
     def lock(self, data, label) -> bool:
         part = self.parts[part_key(data["name"], data.get("revision"))]
         if not data.get("locked") or part.get("locked"):
@@ -345,37 +349,6 @@ class Pusher:
         self.patch(PART_API, part["pk"], {"locked": True})
         part["locked"] = True
         return True
-
-
-def load_files(patterns):
-    files = set()
-    for pat in patterns or ["**/*"]:
-        for g in (pat, pat + ".json"):
-            files.update(glob.glob(str(PARTS_DIR / g), recursive=True))
-    out = []
-    for f in sorted(files):
-        if not f.endswith(".json") or f.endswith(".bom.json") or f.endswith("category.json"):
-            continue
-        path = Path(f).resolve()
-        rel = path.relative_to(PARTS_DIR)
-        if not rel.parts[0].isdigit() or rel.parts[0] == "0":
-            continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or data.get("format") != PART_FORMAT:
-            raise SystemExit(f"{rel.as_posix()} is not JSON format {PART_FORMAT}; re-pull with inv-parts_to_json.py first")
-        bom_path = path.with_name(path.name[:-5] + ".bom.json")
-        bom = json.loads(bom_path.read_text(encoding="utf-8")) if bom_path.exists() else None
-        out.append((int(rel.parts[0]), rel.as_posix(), data, bom))
-    out.sort(key=lambda t: (t[0], t[1].lower()))
-    return out
-
-
-def load_category_defs():
-    defs = {}
-    for f in (PARTS_DIR / "0").rglob("category.json"):
-        for c in json.loads(f.read_text(encoding="utf-8")):
-            defs[c["pathstring"]] = c
-    return defs
 
 
 def main():
@@ -390,7 +363,7 @@ def main():
     args = parser.parse_args()
     set_verbose(args.verbose)
 
-    files = load_files(args.patterns)
+    files = load_part_files(args.patterns)
     if not files:
         print("No matching part files under data/parts")
         return

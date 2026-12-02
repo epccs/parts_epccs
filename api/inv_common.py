@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # file name: inv_common.py
-# version: 2026-12-01-v1
+# version: 2026-12-02-v1
 # --------------------------------------------------------------
 # Shared helpers for the api/ scripts:
 # * INVENTREE_URL / INVENTREE_TOKEN from the environment (URL with or without trailing /)
@@ -9,6 +9,7 @@
 # * filename sanitizing and glob matching
 # --------------------------------------------------------------
 import fnmatch
+import glob
 import json
 import os
 import re
@@ -292,3 +293,53 @@ def part_ref(part: dict | None) -> dict | None:
 
 def part_label(name: str, revision: str | None = "") -> str:
     return f"'{name}'" + (f" rev {revision}" if revision else "")
+
+
+def category_paths(categories: list[dict]) -> dict[str, dict]:
+    """Index server categories by the path built from name + parent chain, not the server's
+    pathstring: InvenTree 1.7 rebuilds trees in the background worker, so pathstring can lag behind."""
+    cats = {c["pk"]: c for c in categories}
+
+    def path(c):
+        return (path(cats[c["parent"]]) + "/" if c.get("parent") in cats else "") + c["name"]
+    return {path(c): c for c in cats.values()}
+
+
+def load_part_files(patterns: list[str] | None) -> list[tuple[int, str, dict, list | None]]:
+    """(level, path relative to data/parts, part JSON, BOM JSON or None) for the part files matching the
+    glob patterns (relative to data/parts, '.json' optional; all files if none), sorted by level and path.
+    Exits if a file is not JSON format 2."""
+    files = set()
+    for pat in patterns or ["**/*"]:
+        for g in (pat, pat + ".json"):
+            files.update(glob.glob(str(PARTS_DIR / g), recursive=True))
+    out = []
+    for f in sorted(files):
+        if not f.endswith(".json") or f.endswith(".bom.json") or f.endswith("category.json"):
+            continue
+        path = Path(f).resolve()
+        rel = path.relative_to(PARTS_DIR)
+        if not rel.parts[0].isdigit() or rel.parts[0] == "0":
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("format") != PART_FORMAT:
+            raise SystemExit(f"{rel.as_posix()} is not JSON format {PART_FORMAT}; re-pull with inv-parts_to_json.py first")
+        bom_path = path.with_name(path.name[:-5] + ".bom.json")
+        bom = json.loads(bom_path.read_text(encoding="utf-8")) if bom_path.exists() else None
+        out.append((int(rel.parts[0]), rel.as_posix(), data, bom))
+    out.sort(key=lambda t: (t[0], t[1].lower()))
+    return out
+
+
+def category_files() -> list[tuple[Path, list[dict]]]:
+    """(path, entries) of every data/parts/0/**/category.json; each file lists the child categories
+    of its directory (the top-level file lists the root categories)."""
+    out = []
+    for f in sorted((PARTS_DIR / "0").rglob("category.json")):
+        out.append((f, json.loads(f.read_text(encoding="utf-8"))))
+    return out
+
+
+def load_category_defs() -> dict[str, dict]:
+    """Category JSON entries by pathstring."""
+    return {c["pathstring"]: c for _, entries in category_files() for c in entries}

@@ -19,9 +19,8 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - SSH: `ssh rsutherland@dev-inventree.local` and `ssh rsutherland@inventree.local` work with key auth
   (non-interactive commands only; no interactive `sudo` password prompts or editors from Claude's shell).
   On both machines rsutherland is in the `docker` group, so `docker compose` works without sudo.
-- Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment. The company and parts pull/push
-  scripts use `api/inv_common.py` and run from any cwd; the `rm-inv-parts.py` / `rm-inv-categories.py`
-  scripts still need the repo root as cwd.
+- Scripts read `INVENTREE_URL` and `INVENTREE_TOKEN` from the environment. All scripts use `api/inv_common.py`
+  and run from any cwd.
 - Data in this public repo is from the dev instance's fictitious demo data.
 
 ## Layout
@@ -42,8 +41,10 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - InvenTree 1.7 behaviour the scripts work around: category trees are rebuilt by the background worker
   (a category created right after its parent can get a wrong `pathstring`); BOM line / whole-BOM validation
   only via `bom/{id}/validate/` and `part/{id}/bom-validate/`; a locked part, or a locked variant of a
-  template, blocks BOM edits; parts used in a BOM or locked/active cannot be deleted; category DELETE needs
-  `delete_parts` + `delete_child_categories`.
+  template, blocks BOM edits; whole-BOM validation runs in the background worker (wait before setting line
+  flags); parts used in a BOM or locked/active cannot be deleted; category DELETE without flags moves parts and
+  subcategories to the parent, with `delete_parts` it bulk-deletes parts skipping those checks (the rm script
+  only deletes empty categories, flags false).
 - Keep changes compatible with existing JSON files in `data/`, or provide a migration step.
 - Keep `BACKEND_SETUP_1.x.md` / `BACKEND_DEVSETUP_1.x.md` in step with what is done on the servers.
 - Scripts run on the servers (Windows Python has no `requests`); each server has its own, often stale,
@@ -57,11 +58,10 @@ Done 2026-12-01 (review items 1-10, 15): real names in JSON (companies + parts),
 revision/variant links, all BOM/part/supplier fields, BOM validation, per-supplier price breaks (the old
 pull had stored the same price breaks for every supplier part), level-ordered push, shared `api/inv_common.py`,
 company contacts. Pull -> push -> pull between dev and inventree.local gives identical files.
+Done 2026-12-02 (16): rm-inv-parts.py / rm-inv-categories.py rewritten for format 2 (dependency-ordered,
+blocking report, `--dry-run`); tested on inventree.local by deleting Furniture + Category 0 and re-pushing
+(round trip identical). Fixed the push race with background BOM validation found by that test.
 
-16. **rm-inv-parts.py / rm-inv-categories.py.** Rewrite on `inv_common.py` for JSON format 2 (match parts by
-    JSON name + revision, categories by `pathstring`), with `--dry-run`, one confirmation, dependency report
-    like `rm-inv-companies.py`. Deleting parts needs: not used in a BOM (delete highest level first), inactive,
-    unlocked; categories need the `delete_*` flags. Until then they do not find real-named parts.
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
 12. Optional: consider the official `inventree` Python package instead of raw `requests`.
 17. Optional: part parameters, test templates, attachments are not pulled/pushed (check whether dev uses them).

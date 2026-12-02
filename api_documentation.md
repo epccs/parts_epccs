@@ -156,6 +156,8 @@ python3 ./api/json_to_inv-parts.py [glob_pattern...] [--update] [--dry-run] [-v]
 - Missing companies or dependencies are reported as errors (that part/supplier is skipped); the run goes on.
 - After creating a category it waits until the server reports the right path (InvenTree 1.7 rebuilds
   category trees in its background worker; creating children too early gives them a wrong path).
+- Likewise it waits for a whole-BOM validation (also run by the background worker, which marks every line
+  validated) before setting the `validated` flag of single BOM lines.
 - Patterns are paths under `data/parts` (`.json` optional).
 - Examples:
 
@@ -169,49 +171,59 @@ python3 ./api/json_to_inv-parts.py [glob_pattern...] [--update] [--dry-run] [-v]
 
 ### 6. rm-inv-parts.py
 
-NOTE: not yet updated for JSON format 2 (it still matches the sanitized name, so parts whose real name
-has spaces or dots are not found). See TODO in `CLAUDE.md`.
-
-Deletes parts from InvenTree based on JSON files in `data/parts`.
-
-Usage:
+Deletes the InvenTree parts named by part JSON files in `data/parts` (format 2).
 
 ```bash
-python3 ./api/rm-inv-parts.py [glob_pattern...] [--remove-json]
+python3 ./api/rm-inv-parts.py glob_pattern... [--dry-run] [--clean-dependencies] [--remove-json] [--yes] [-v]
 ```
 
-- Arguments:
-  - `glob_pattern`: Glob patterns (e.g., `Paint/Yellow_Paint.json`, `Electronics/Passives/Capacitors/C_*.json`).
-  - `--remove-json`: Deletes JSON files after successful deletion from InvenTree.
+- Patterns are required and are paths under `data/parts`, as for `json_to_inv-parts.py` (`"**/*"` for all).
+  Parts are matched on name + revision from the JSON.
+- Deleting a part in InvenTree 1.7 also deletes (cascade) its BOM lines, manufacturer/supplier parts (+ price
+  breaks), stock items (+ their return order lines) and build orders. Sales/purchase order lines are kept but
+  lose their part. Its variants and revisions lose their `variant_of` / `revision_of` link.
+  The script counts these for each part and shows them.
+- Always BLOCKED: a part used in the BOM of a part that is not selected, or with variants/revisions that are
+  not selected (select those too). Parts with stock items, build orders or order lines are BLOCKED unless
+  `--clean-dependencies` is given. A blocked assembly also blocks the selected parts in its BOM.
+- Parts are deleted assemblies first, then their sub-parts (variants/revisions before their template/original).
+  Locked or active parts are unlocked and made inactive just before deleting (InvenTree refuses otherwise);
+  if the delete fails, that state is put back.
+- Asks once (type `YES`) before deleting; `--yes` skips the question.
+- `--remove-json` deletes the JSON and `.bom.json` of each deleted part (and directories left empty).
+- Categories are left alone; delete empty ones afterwards with `rm-inv-categories.py`.
 - Examples:
 
   ```bash
-  python3 ./api/rm-inv-parts.py "Paint/Yellow_Paint.json" --remove-json                   # Deletes single part and JSON
-  python3 ./api/rm-inv-parts.py "Electronics/Passives/Capacitors/C_*.json"               # Deletes capacitors
+  python3 ./api/rm-inv-parts.py "*/Furniture/**/*" --dry-run          # what would be deleted / blocked
+  python3 ./api/rm-inv-parts.py "4/Mechanical/Widgets/Encabulator.C"
+  python3 ./api/rm-inv-parts.py "**/*" --clean-dependencies --remove-json --yes
   ```
 
 ### 7. rm-inv-categories.py
 
-NOTE: not yet updated for JSON format 2 / InvenTree 1.7 (category DELETE now needs `delete_parts` and
-`delete_child_categories` in the request). See TODO in `CLAUDE.md`.
-
-Deletes empty categories from InvenTree based on folders in `data/parts`.
-
-Usage:
+Deletes EMPTY InvenTree part categories named by `data/parts/0/**/category.json`.
 
 ```bash
-python3 ./api/rm-inv-categories.py [glob_pattern...] [--remove-json]
+python3 ./api/rm-inv-categories.py glob_pattern... [--dry-run] [--remove-json] [--yes] [-v]
 ```
 
-- Arguments:
-  - `glob_pattern`: Glob patterns for category folders (e.g., `Electronics/Passives/Capacitors`, `*`).
-  - `--remove-json`: Deletes `category.json` files after successful deletion.
+- Patterns are required and match the real category path (`"Electronics/Passives/Capacitors"`) or its
+  directory form (`"Category_0/Category_1"`), case ignored. `*` also matches `/`: `"Furniture*"` is
+  Furniture and everything below it; `"*"` is all.
+- A category that still holds parts, or has a subcategory that is not selected (or is blocked), is BLOCKED.
+  Delete the parts first with `rm-inv-parts.py`. Deepest categories are deleted first.
+- The DELETE request always sends `delete_parts` and `delete_child_categories` as false. (InvenTree itself
+  would move parts/subcategories to the parent, or with `delete_parts` bulk-delete the parts, skipping the
+  checks for locked, active and BOM use.)
+- Asks once (type `YES`) before deleting; `--yes` skips the question.
+- `--remove-json` removes each deleted category from its `category.json` (emptied files and directories are
+  deleted) and warns if part files still use the category (a push would create it again).
 - Examples:
 
   ```bash
-  python3 ./api/rm-inv-categories.py "Category_0/Category_1/Category_2/Category_3/Category_4" --remove-json  # Deletes Category_4 if empty
-  python3 ./api/rm-inv-parts.py "Electronics/Passives/Capacitors/C_*.json" && \
-  python3 ./api/rm-inv-categories.py "Electronics/Passives/Capacitors" --remove-json  # Deletes parts then category
+  python3 ./api/rm-inv-categories.py "Category_0*" --dry-run
+  python3 ./api/rm-inv-parts.py "*/Furniture/**/*" &&   python3 ./api/rm-inv-categories.py "Furniture*" --remove-json      # parts, then their categories
   ```
 
 ## Notes
