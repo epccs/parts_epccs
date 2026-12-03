@@ -602,4 +602,3 @@ Notes:
 - `docker compose exec` needs the stack running. If InvenTree is down at 03:00 (e.g. mid-update), that night is
   logged as a failed backup (and mailed) and nothing is pruned.
 - Remove the schedule with `crontab -l | grep -v inventree-backup.sh | crontab -`.
-- To be added: a copy of the backup dir to another computer, since the HDD is in the same box.

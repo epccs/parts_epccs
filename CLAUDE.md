@@ -74,9 +74,9 @@ items) are instance data, not carried. Company address order in JSON is now by c
 
 ## TODO — server (inventree.local)
 
-13. **Email.** Done 2026-12-03: gmail SMTP via the Workspace account works (the old `.env` used the wrong
-    `..._USE_TLS/_USE_SSL` names, which InvenTree ignores). Documented in `BACKEND_SETUP_1.x.md` 1b.
-    Both test mails received. The backup script mails on failure since 2026-12-03 (see 14).
-14. **Off-machine backup copy.** Nightly backups are done (2026-12-02: cron 03:00 runs
-    `~/bin/inventree-backup.sh`, keeps 7 dailies + 26 Sundays, log `~/inventree-backup.log`; see
-    `BACKEND_SETUP_1.x.md` j.). Still to do: copy the backups to another computer (the owner will sort out how).
+Done 2026-12-02/03: (14) nightly backups, cron 03:00 runs `~/bin/inventree-backup.sh` (7 dailies + 26 Sundays,
+log `~/inventree-backup.log`, mails `INVENTREE_ADMIN_EMAIL` on failure; `BACKEND_SETUP_1.x.md` j.). (13) email:
+gmail SMTP via the Workspace account (the old `.env` used the wrong `..._USE_TLS/_USE_SSL` names, which InvenTree
+ignores; `BACKEND_SETUP_1.x.md` 1b). Copying backups off the machine was dropped by the owner.
+
+15. **https.** Not working (ToDo at the top of `BACKEND_SETUP_1.x.md`); planned for the next session.
