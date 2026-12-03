@@ -468,10 +468,14 @@ cat > ~/bin/inventree-backup.sh <<'EOF'
 #!/bin/bash
 # inventree-backup.sh: nightly InvenTree backup + prune (see BACKEND_SETUP_1.x.md, j.)
 # Keeps the backups of the last 7 days that have one, plus the last 26 Sundays.
-#   inventree-backup.sh            back up, then prune
-#   inventree-backup.sh --dry-run  no backup; list what the prune would delete
+# On failure it mails INVENTREE_ADMIN_EMAIL with the INVENTREE_EMAIL_* settings from the InvenTree .env.
+#   inventree-backup.sh              back up, then prune
+#   inventree-backup.sh --dry-run    no backup; list what the prune would delete
+#   inventree-backup.sh --test-mail  send a test failure mail, nothing else
 set -u
 COMPOSE_DIR="$HOME/git/InvenTree/contrib/container"
+ENV_FILE="$COMPOSE_DIR/.env"
+LOG_FILE="$HOME/inventree-backup.log"   # where cron appends this script's output
 MOUNT=/srv/samba-share
 BACKUP_DIR="$MOUNT/inventree-backup"
 KEEP_DAILY=7
@@ -480,19 +484,68 @@ DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 
 log() { echo "$(date '+%F %T') $*"; }
 
+# mail the subject + the end of the log; sent from the host (not the InvenTree container, which may be down)
+mail_failure() {
+    python3 - "$ENV_FILE" "$1" "$2" <<'PY'
+import smtplib, ssl, socket, sys
+from email.message import EmailMessage
+env_file, subject, body = sys.argv[1:4]
+env = {}
+for line in open(env_file, encoding="utf-8"):
+    line = line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    k, v = line.split("=", 1)
+    v = v.split(" #", 1)[0].strip().strip("\"'")
+    env[k.strip()] = v
+host = env["INVENTREE_EMAIL_HOST"]
+port = int(env.get("INVENTREE_EMAIL_PORT", "587"))
+user = env["INVENTREE_EMAIL_USERNAME"]
+msg = EmailMessage()
+msg["From"] = env.get("INVENTREE_EMAIL_SENDER") or user
+msg["To"] = env["INVENTREE_ADMIN_EMAIL"]
+msg["Subject"] = f"[{socket.gethostname()}] {subject}"
+msg.set_content(body)
+if env.get("INVENTREE_EMAIL_SSL", "").lower() in ("true", "1", "yes"):
+    s = smtplib.SMTP_SSL(host, port, timeout=60, context=ssl.create_default_context())
+else:
+    s = smtplib.SMTP(host, port, timeout=60)
+    if env.get("INVENTREE_EMAIL_TLS", "").lower() in ("true", "1", "yes"):
+        s.starttls(context=ssl.create_default_context())
+with s:
+    s.login(user, env["INVENTREE_EMAIL_PASSWORD"])
+    s.send_message(msg)
+print("mail sent to", msg["To"])
+PY
+}
+
+# log the error, mail it (with the last log lines), and stop; nothing is pruned
+fail() {
+    log "ERROR: $*"
+    body="$(log "ERROR: $*")"$'\n\n'"Last lines of $LOG_FILE:"$'\n'"$(tail -n 30 "$LOG_FILE" 2>/dev/null)"
+    mail_failure "InvenTree backup FAILED" "$body" 2>&1 | while read -r l; do log "mail: $l"; done
+    exit 1
+}
+
+if [ "${1:-}" = "--test-mail" ]; then
+    mail_failure "InvenTree backup mail test" "Test of the failure mail from inventree-backup.sh; no backup was made." \
+        2>&1 | while read -r l; do log "mail: $l"; done
+    exit 0
+fi
+
 # fstab mounts the HDD with nofail; if it is missing, the backup would land on the NVM
-mountpoint -q "$MOUNT" || { log "ERROR: $MOUNT is not mounted; no backup, nothing pruned"; exit 1; }
-cd "$BACKUP_DIR" || exit 1
+mountpoint -q "$MOUNT" || fail "$MOUNT is not mounted; no backup, nothing pruned"
+cd "$BACKUP_DIR" || fail "cannot cd to $BACKUP_DIR"
 
 if [ $DRY = 0 ]; then
     log "backup start"
     if ! (cd "$COMPOSE_DIR" && docker compose exec -T inventree-server invoke backup); then
-        log "ERROR: invoke backup failed; nothing pruned"; exit 1
+        fail "invoke backup failed; nothing pruned"
     fi
     # both files of this run must be there (written in the last hour)
     if [ -z "$(find . -maxdepth 1 -name 'InvenTree-db-*.psql.bin.gz' -mmin -60)" ] ||
        [ -z "$(find . -maxdepth 1 -name 'InvenTree-media-*.tar.gz' -mmin -60)" ]; then
-        log "ERROR: no new backup files in $BACKUP_DIR; nothing pruned"; exit 1
+        fail "no new backup files in $BACKUP_DIR; nothing pruned"
     fi
     log "backup done"
 fi
@@ -521,7 +574,8 @@ log "prune: ${#days[@]} days with backups, kept:${keep}, $deleted files $([ $DRY
 EOF
 chmod +x ~/bin/inventree-backup.sh
 
-# try it: the dry run lists what would be pruned (nothing yet), then one real run
+# try it: a test mail, the dry run lists what would be pruned (nothing yet), then one real run
+~/bin/inventree-backup.sh --test-mail
 ~/bin/inventree-backup.sh --dry-run
 ~/bin/inventree-backup.sh
 ls -la /srv/samba-share/inventree-backup
@@ -538,10 +592,14 @@ Notes:
 
 - The backup files are root-owned, but the backup dir is owned by rsutherland, so the script can delete them
   without sudo (and so can Samba).
-- Without an MTA cron does not mail, so the log is the only record; a failed night only shows up there. Check it
-  now and then, and check the share holds a backup from last night. (InvenTree email works since 2026-12-03, but
-  the script does not send mail yet.)
+- Failure mail (since 2026-12-03): every error path (HDD not mounted, backup dir missing, `invoke backup` failed,
+  no new backup files) logs the error, mails it with the last 30 log lines to `INVENTREE_ADMIN_EMAIL`, and exits
+  without pruning. The mail is sent from the host by `python3` (`smtplib`) with the `INVENTREE_EMAIL_*` settings
+  read from the InvenTree `.env` (see 1b), not through InvenTree, so it still works when InvenTree is down.
+  The mail result is logged as `mail: ...` (a Python traceback there means the mail failed too).
+- No mail is sent when the backup works, and none if the script never runs (machine off, cron entry gone), so
+  still look at the log now and then, and check the share holds a backup from last night.
 - `docker compose exec` needs the stack running. If InvenTree is down at 03:00 (e.g. mid-update), that night is
-  logged as a failed backup and nothing is pruned.
+  logged as a failed backup (and mailed) and nothing is pruned.
 - Remove the schedule with `crontab -l | grep -v inventree-backup.sh | crontab -`.
 - To be added: a copy of the backup dir to another computer, since the HDD is in the same box.
