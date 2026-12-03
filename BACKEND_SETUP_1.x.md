@@ -4,7 +4,6 @@ This guide will help you Install Inventree 1.x on Ubuntu 26.04 (earlier versions
 Last fresh install on `inventree.local`: 2026-12-01, InvenTree 1.7.5 (stable), Docker 29.10.1, Ubuntu 26.04.
 
 - ToDo: https is not working.
-- ToDo: email is not working (SMTP fail)
 
 ## Prerequisite Docker
 
@@ -247,8 +246,8 @@ INVENTREE_EMAIL_HOST=smtp.gmail.com
 INVENTREE_EMAIL_PORT=587
 INVENTREE_EMAIL_USERNAME=your_google_email@gmail.com
 INVENTREE_EMAIL_PASSWORD=not-a-real-password  # @GitGuardian this is an example
-INVENTREE_EMAIL_USE_TLS=False
-INVENTREE_EMAIL_USE_SSL=True
+INVENTREE_EMAIL_TLS=True
+INVENTREE_EMAIL_SSL=False
 INVENTREE_EMAIL_SENDER=your_google_email@gmail.com
 # ...
 # Database credentials !!!SHOULD BE!!! changed from the default values!
@@ -266,13 +265,44 @@ Notes on `.env`:
   config.yaml, secret_key.txt) in `~/git/InvenTree/contrib/container/inventree-data/` on the NVM, owned by root.
   Backups are redirected to the HDD by the override in 1c.
 
-InvenTree requires email settings for notifications (e.g., user invites, alerts). Configure these in the `.env` file. I am going to use a gmail account.
+InvenTree requires email settings for notifications (e.g., user invites, alerts). Configure these in the `.env` file.
+Prod sends through a Google Workspace account (gmail SMTP, STARTTLS on 587); working since 2026-12-03.
 
 Important:
 
-- INVENTREE_EMAIL_HOST_PASSWORD: You cannot use your regular Google account password here. You must generate an App Password for InvenTree. This is a security measure required by Google to use third-party applications with your account. You can generate an App Password in your Google Account settings under "Security" and then "2-Step Verification". If you have Google Workspace (<https://workspace.google.com/lp/business/>) the admin account can not be used to generate an App Password.
+- The variable names are `INVENTREE_EMAIL_TLS` / `INVENTREE_EMAIL_SSL` (not `..._USE_TLS` / `..._USE_SSL`; unknown
+  names are silently ignored, which left both False and gmail refused the login: that was the old "SMTP fail").
+  Port 587 needs TLS=True, SSL=False (SSL=True goes with port 465). Check what InvenTree reads in
+  `src/backend/InvenTree/InvenTree/settings.py` (region email) inside the server container.
+- `INVENTREE_EMAIL_BACKEND` is optional (smtp is the default). InvenTree always sets Django's `EMAIL_BACKEND` to its
+  own `InvenTreeMailLoggingBackend`, which logs each mail and passes it to the backend named here.
+- INVENTREE_EMAIL_PASSWORD: not the account password but a Google App Password. Sign in as the sending account, turn
+  on 2-Step Verification (<https://myaccount.google.com/security>), then open <https://myaccount.google.com/apppasswords>
+  directly (often not linked from the menus), name it e.g. `inventree-prod`, and paste the 16 characters
+  **without the spaces** Google shows. If that page says the setting is not available, a Workspace admin must allow
+  2-Step Verification (admin.google.com > Security > Authentication > 2-Step Verification).
+- INVENTREE_EMAIL_USERNAME and INVENTREE_EMAIL_SENDER: use the same address (the sender may also be an alias of
+  that account).
+- After editing `.env` run `docker compose up -d` (a `restart` does not re-read `.env`); InvenTree's `send_email`
+  queues mail for the worker, so the worker needs the settings too (`up -d` recreates both).
+- Recipients: InvenTree mails a user at the email of their InvenTree account (user settings, or admin), not at the
+  sender. `INVENTREE_ADMIN_EMAIL` is only read when the admin user is created (database init). On prod mail is sent
+  from rons@epccs.com and the admin user `rons` receives at a gmail address (changed 2026-12-03).
+- Every mail is logged with status (`S` sent, `F` failed) and the SMTP error, e.g. the old failure was
+  `SMTP AUTH extension not supported by server.` (no TLS). Read the log in the shell below with:
+  `from common.models import EmailMessage as M; [print(m.timestamp, m.to, m.status, m.error_message) for m in M.objects.order_by("-timestamp")[:5]]`
 
-- INVENTREE_EMAIL_HOST_USER and INVENTREE_EMAIL_SENDER: It's best practice to use the same email address for both of these variables.
+Test from the server container (prints the settings in use, then `sent: 1` if gmail accepted it):
+
+```bash
+cd ~/git/InvenTree/contrib/container
+docker compose exec -T inventree-server sh -c "cd /home/inventree/src/backend/InvenTree && python manage.py shell" <<EOF
+from django.conf import settings as s
+print(s.EMAIL_HOST, s.EMAIL_PORT, "tls", s.EMAIL_USE_TLS, "ssl", s.EMAIL_USE_SSL, "from", s.DEFAULT_FROM_EMAIL)
+from django.core.mail import send_mail
+print("sent:", send_mail("InvenTree test email", "Test from inventree.local", None, ["you@example.com"]))
+EOF
+```
 
 ### c. Backups on the HDD (compose override)
 
@@ -508,8 +538,9 @@ Notes:
 
 - The backup files are root-owned, but the backup dir is owned by rsutherland, so the script can delete them
   without sudo (and so can Samba).
-- Without an MTA cron does not mail, so the log is the only record. A failed night only shows up there until
-  email is set up (TODO 13). Check it now and then, and check the share holds a backup from last night.
+- Without an MTA cron does not mail, so the log is the only record; a failed night only shows up there. Check it
+  now and then, and check the share holds a backup from last night. (InvenTree email works since 2026-12-03, but
+  the script does not send mail yet.)
 - `docker compose exec` needs the stack running. If InvenTree is down at 03:00 (e.g. mid-update), that night is
   logged as a failed backup and nothing is pruned.
 - Remove the schedule with `crontab -l | grep -v inventree-backup.sh | crontab -`.
