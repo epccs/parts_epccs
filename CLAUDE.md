@@ -47,6 +47,9 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
   subcategories to the parent, with `delete_parts` it bulk-deletes parts skipping those checks (the rm script
   only deletes empty categories, flags false).
 - Keep changes compatible with existing JSON files in `data/`, or provide a migration step.
+- The owner's private sibling repo `../parts_epccs_priv` holds the real data and copies of `api/` and the docs;
+  after a script change is committed here, remind the owner to copy it there (see its CLAUDE.md). Its instance is a
+  third machine, `protactinium.local` (setup notes and its TODOs are in that repo's CLAUDE.md, not here).
 - Keep `BACKEND_SETUP_1.x.md` / `BACKEND_DEVSETUP_1.x.md` in step with what is done on the servers.
 - Scripts run on the servers (Windows Python has no `requests`); each server has its own, often stale,
   `~/git/parts_epccs` checkout. To run uncommitted scripts/data, scp `api/` + the needed `data/` subdir to a
@@ -68,7 +71,6 @@ inventree.local; dev and prod pulls identical. Attachments: none on dev, not car
 items) are instance data, not carried. Company address order in JSON is now by content (was pk order).
 
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
-12. Optional: consider the official `inventree` Python package instead of raw `requests`.
 
 ## TODO — server (inventree.local)
 
