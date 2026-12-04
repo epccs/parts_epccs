@@ -16,7 +16,7 @@ and deleting data using JSON files in `data/companies`, `data/parts` and `data/p
 - Environment Variables:
 
   ```bash
-  export INVENTREE_URL='http://inventree.local/'  # Your InvenTree instance URL
+  export INVENTREE_URL='https://inventree.local/'  # Your InvenTree instance URL
   export INVENTREE_TOKEN='your-token'             # Your API token
   ```
 

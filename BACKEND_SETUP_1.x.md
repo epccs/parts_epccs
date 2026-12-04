@@ -3,7 +3,7 @@
 This guide will help you Install Inventree 1.x on Ubuntu 26.04 (earlier versions of it were used on 24.04, 25.04 and 25.10).
 Last fresh install on `inventree.local`: 2026-12-01, InvenTree 1.7.5 (stable), Docker 29.10.1, Ubuntu 26.04.
 
-- ToDo: https is not working.
+- HTTPS: Caddy's internal CA, see 1k (the root certificate must be imported on each client).
 
 ## Prerequisite Docker
 
@@ -232,7 +232,8 @@ nano .env
 ```conf
 # ...
 # InvenTree server URL - update this to match your server URL.
-INVENTREE_SITE_URL="http://inventree.local"
+INVENTREE_SITE_URL="https://inventree.local"  # https: see 1k
+INVENTREE_SESSION_COOKIE_SECURE=True  # cookies only over https (1k)
 # ...
 # InvenTree superuser account details
 # Un-comment (and complete) these lines to auto-create an admin account
@@ -384,8 +385,8 @@ docker compose run --rm inventree-server invoke update
 ```bash
 docker compose up -d
 docker compose ps
-# the API root reports the running version
-curl -s http://inventree.local/api/ | head -c 200
+# the API root reports the running version (needs Caddy's root certificate trusted, see k.)
+curl -s https://inventree.local/api/ | head -c 200
 ```
 
 ### g. Update Containers
@@ -415,7 +416,7 @@ docker compose up -d inventree-db inventree-cache
 until docker compose exec inventree-db pg_isready >/dev/null 2>&1; do sleep 2; done
 docker compose run --rm inventree-server invoke update
 docker compose up -d
-curl -s http://inventree.local/api/ | head -c 200
+curl -s https://inventree.local/api/ | head -c 200
 ```
 
 ### h. Stop Containers
@@ -442,6 +443,7 @@ docker system prune -af
 cd ~/git/InvenTree
 git stash && git fetch && git reset --hard origin/stable && git stash pop
 # then back to e. (init database) and f. (start); the override in c. and the HDD backups survive
+# the Caddy CA in inventree-data/caddy is gone too: re-import the new root on the clients (k.)
 ```
 
 ### j. Nightly Backups (cron)
@@ -602,3 +604,119 @@ Notes:
 - `docker compose exec` needs the stack running. If InvenTree is down at 03:00 (e.g. mid-update), that night is
   logged as a failed backup (and mailed) and nothing is pruned.
 - Remove the schedule with `crontab -l | grep -v inventree-backup.sh | crontab -`.
+### k. HTTPS (Caddy internal CA)
+
+Why: on plain http the browser login (password, session cookie) and the API token cross the LAN in the clear, where
+a compromised router or switch can read them. Caddy (the `inventree-proxy` container) does the TLS; InvenTree
+itself still talks plain http inside the docker network.
+
+How it works: Caddy only enables TLS for a site address that starts with `https://`. With
+`INVENTREE_SITE_URL="http://inventree.local"` it listened on 443 without TLS, so https handshakes failed (log:
+`server is listening only on the HTTP port, so no automatic HTTPS will be applied`). For `.local` names (also
+`localhost`, IPs, `.internal`, `.home.arpa`) Caddy can't get a public certificate, so it makes its own local CA
+(root valid ~10 years, intermediate and the server certificate renewed automatically) and redirects http to https.
+Each client must trust that root once. Alternative not used: a real domain with a Let's Encrypt certificate via the
+DNS-01 challenge (no CA to install, but needs a custom Caddy build with a DNS-provider plugin and an API token).
+
+1. `.env`: switch the site URL to https and mark the cookies secure (only sent over https):
+
+    ```conf
+    INVENTREE_SITE_URL="https://inventree.local"
+    INVENTREE_SESSION_COOKIE_SECURE=True
+    ```
+
+    `INVENTREE_USE_X_FORWARDED_PROTO=True` (already in the template) lets Django see that the request came in by
+    https. CSRF trusted origins come from the site URL, so nothing else is needed.
+
+2. Recreate the containers (`up -d` re-reads `.env`; the proxy picks up the new site URL) and check Caddy:
+
+    ```bash
+    cd ~/git/InvenTree/contrib/container
+    docker compose up -d
+    docker compose logs --tail 40 inventree-proxy | grep -iE "tls|certificate|pki|error"
+    ```
+
+    Expect lines about the local CA (`pki`) and a certificate obtained for `inventree.local`. A warning that Caddy
+    could not install its root into the container's trust store is harmless.
+
+3. Export the root certificate (public; the private key `root.key` stays on the server in the root-owned
+   `inventree-data/caddy/pki/authorities/local/`):
+
+    ```bash
+    docker compose cp inventree-proxy:/data/caddy/pki/authorities/local/root.crt ~/caddy-inventree-root.crt
+    openssl x509 -in ~/caddy-inventree-root.crt -noout -subject -enddate   # name and expiry (~10 years)
+    # keep a copy on the HDD share
+    cp ~/caddy-inventree-root.crt /srv/samba-share/inventree-backup/
+    ```
+
+    The CA lives only in `inventree-data/caddy/` (not in the nightly InvenTree backup). If it is lost (e.g. the nuke
+    in i.) Caddy makes a new CA and every client has to import the new root.
+
+4. Trust the root on Ubuntu (each machine that runs the `api/` scripts against prod; Ubuntu's `python3-requests`
+   uses the system store `/etc/ssl/certs/ca-certificates.crt`, so no `REQUESTS_CA_BUNDLE` is needed).
+   `sudo` asks for a password, so run it from a terminal, not from a script (`-t` gives ssh a terminal):
+
+    ```bash
+    ssh -t rsutherland@inventree.local 'sudo cp ~/caddy-inventree-root.crt /usr/local/share/ca-certificates/caddy-inventree.crt && sudo update-ca-certificates'
+    # should end with "1 added, 0 removed; done."
+    ```
+
+    On another Ubuntu machine (e.g. dev, if scripts there push to prod), copy the file first, then the same two `sudo`
+    commands there:
+
+    ```bash
+    scp rsutherland@inventree.local:caddy-inventree-root.crt ~/
+    ```
+
+    Write down the thumbprints of the root on the Linux side; they are what Windows must show in step 5. A file
+    copied over the network can't vouch for itself, so compare against this output (read on the server):
+
+    ```bash
+    # SHA-256 (no colons, the format PowerShell prints in step 5)
+    openssl x509 -in ~/caddy-inventree-root.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d :
+    # SHA-1 (the "Thumbprint" in the Windows security warning and in certmgr.msc)
+    openssl x509 -in ~/caddy-inventree-root.crt -noout -fingerprint -sha1 | cut -d= -f2 | tr -d :
+    ```
+
+    Check: `. ~/.profile` then the python line in step 7 prints `200` (before the import it fails with
+    `CERTIFICATE_VERIFY_FAILED`). Undo: `sudo rm /usr/local/share/ca-certificates/caddy-inventree.crt &&
+    sudo update-ca-certificates --fresh`.
+
+5. Trust the root on Windows, in PowerShell (current user store, no admin needed):
+
+    ```powershell
+    scp rsutherland@inventree.local:caddy-inventree-root.crt $HOME\Downloads\
+    # must match the SHA-256 from step 4
+    (New-Object System.Security.Cryptography.X509Certificates.X509Certificate2 "$HOME\Downloads\caddy-inventree-root.crt").GetCertHashString('SHA256')
+    Import-Certificate -FilePath $HOME\Downloads\caddy-inventree-root.crt -CertStoreLocation Cert:\CurrentUser\Root
+    ```
+
+    `Import-Certificate` pops up a security warning naming "Caddy Local Authority - <year> ECC Root" with a
+    Thumbprint (sha1); it must match the SHA-1 from step 4, then click Yes. Restart the browser and open
+    `https://inventree.local` (the padlock's certificate viewer shows the same issuer).
+
+    Edge and Chrome use the Windows store. Firefox does too when `security.enterprise_roots.enabled` is true
+    (`about:config`); otherwise import it in Firefox settings > Certificates. List it with
+    `Get-ChildItem Cert:\CurrentUser\Root | Where-Object Subject -like '*Caddy*'`; remove it with
+    `... | Remove-Item` (or `certmgr.msc`, Trusted Root Certification Authorities).
+    Note: a trusted root is trusted for any site name, so the `root.key` on prod must stay private.
+    Done on the owner's Windows PC 2026-12-04.
+
+6. Point the scripts at https (`~/.profile` on prod; on plain http the token is sent before the redirect):
+
+    ```bash
+    export INVENTREE_URL='https://inventree.local/'
+    ```
+
+7. Test (no `-k`, so certificate checks are on):
+
+    ```bash
+    curl -s https://inventree.local/api/ | head -c 200       # API root over https
+    curl -sI http://inventree.local/ | head -3               # 308 redirect to https
+    . ~/.profile && python3 -c "import os,requests; print(requests.get(os.environ['INVENTREE_URL']+'api/user/me/', headers={'Authorization':'Token '+os.environ['INVENTREE_TOKEN']}).status_code)"   # 200
+    ```
+
+8. Change the admin password and make a new API token (both have crossed the LAN in the clear); put the new token
+   in `~/.profile` and delete the old one (admin > Users > API tokens, or the user settings page).
+
+Undo: set the site URL back to `http://inventree.local`, remove `INVENTREE_SESSION_COOKIE_SECURE`, `docker compose up -d`.
