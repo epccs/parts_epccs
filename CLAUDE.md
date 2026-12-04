@@ -79,4 +79,6 @@ log `~/inventree-backup.log`, mails `INVENTREE_ADMIN_EMAIL` on failure; `BACKEND
 gmail SMTP via the Workspace account (the old `.env` used the wrong `..._USE_TLS/_USE_SSL` names, which InvenTree
 ignores; `BACKEND_SETUP_1.x.md` 1b). Copying backups off the machine was dropped by the owner.
 
-15. **https.** Not working (ToDo at the top of `BACKEND_SETUP_1.x.md`); planned for the next session.
+Done 2026-12-04: (15) https with Caddy's internal CA (`BACKEND_SETUP_1.x.md` 1k): `INVENTREE_SITE_URL` is
+`https://inventree.local`, root imported on prod (Ubuntu store) and the owner's Windows PC; prod `~/.profile` uses https.
+Still open: step 8 (owner changes the admin password and makes a new API token; old ones crossed the LAN in the clear).
