@@ -81,4 +81,4 @@ ignores; `BACKEND_SETUP_1.x.md` 1b). Copying backups off the machine was dropped
 
 Done 2026-12-04: (15) https with Caddy's internal CA (`BACKEND_SETUP_1.x.md` 1k): `INVENTREE_SITE_URL` is
 `https://inventree.local`, root imported on prod (Ubuntu store) and the owner's Windows PC; prod `~/.profile` uses https.
-Still open: step 8 (owner changes the admin password and makes a new API token; old ones crossed the LAN in the clear).
+Step 8 (new admin password + API token, the old ones crossed the LAN in the clear) marked done by the owner 2026-12-04.
