@@ -86,14 +86,17 @@ cat /etc/fstab
 /swap.img       none    swap    sw      0       0
 ```
 
-Use an editor to add the HDD mount to to the end of fstab
+Use an editor to add the HDD mount to the end of fstab. Mount it by **UUID**, not `/dev/sdX`: device names follow
+detection order, so a USB stick plugged in at boot can take `sda` and end up mounted (and shared) in its place.
 
 ```bash
+# find the HDD partition's UUID
+lsblk -o NAME,SIZE,FSTYPE,LABEL,UUID
 sudo nano /etc/fstab
 ```
 
 ```text
-/dev/sda1 /srv/samba-share auto defaults,nofail 0 0
+UUID=<uuid of the HDD partition> /srv/samba-share ext4 defaults,nofail 0 0
 ```
 
 ```bash
@@ -139,7 +142,8 @@ Samba config to serve the HDD mount. It forces all files created through Samba t
 # also the "\r" might be interpreted as an escape sequence
 [global]
 workgroup = INVENTREE
-# netbios name max. 15 chars
+# netbios name max. 15 chars. Only reachable while nmbd runs: Samba 4.23 (Ubuntu 26.04) ships `disable netbios = yes`
+# and a conffile merge can add it to an old smb.conf. Map shares by host name (\\inventree), which needs no NetBIOS.
 netbios name = INVENTREE-SRV
 username map = /etc/samba/users.map
 # add this to the very end of the /etc/samba/smb.conf file
@@ -162,7 +166,9 @@ force group = rsutherland
 sudo service smbd restart
 # Check for errors
 testparm
-# Windows can mount \\INVENTREE-SRV\Samba-Inventree with credentials (and so can Linux)
+# Windows can mount \\inventree\Samba-Inventree with credentials (and so can Linux); use the host name, not the
+# NetBIOS name (\\INVENTREE-SRV), which stops resolving when nmbd is off:
+#   net use Y: \\inventree\Samba-Inventree /user:INVENTREE\rsutherland /persistent:yes
 ```
 
 The Samba share can be mounted on the local system, and will work simular to how it does from Windows. To delay mounting the CIFS share, you can use the noauto and x-systemd.automount options in your /etc/fstab entry. This will prevent the system from mounting the share at boot and instead use systemd to automatically mount it when it is first accessed. Example /etc/fstab entry assuming gid and uid are 1000:
@@ -336,7 +342,7 @@ docker compose exec inventree-server invoke backup
 ls -la /srv/samba-share/inventree-backup
 ```
 
-Backups are then at `\\INVENTREE-SRV\Samba-Inventree\inventree-backup` (restore with `invoke restore`).
+Backups are then at `\\inventree\Samba-Inventree\inventree-backup` (restore with `invoke restore`).
 Caveat: fstab mounts the HDD with `nofail`; if it is not mounted, backups silently land in the empty
 `/srv/samba-share` dir on the NVM, so check the share is populated after a reboot.
 
