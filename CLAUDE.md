@@ -73,6 +73,11 @@ inventree.local; dev and prod pulls identical. Attachments: none on dev, not car
 items) are instance data, not carried. Company address order in JSON is now by content (was pk order).
 
 11. Multi-instance convenience: per-instance env files (e.g. `.env.dev`, `.env.prod`, git-ignored) for URL/token.
+18. Stock locations (added 2026-12-06): research them on dev (`dev-inventree.local`) so a pull/push script pair can
+    carry them as JSON like categories: the API (`stock/location/`, location types, tree/`pathstring`, `structural`,
+    `external`, parameters?), what is definition and what is instance data (stock items themselves are instance
+    data and stay out), and a JSON layout (e.g. `data/locations/`) for `Parts_JSON.md`. The private repo dropped an
+    old `stocklocation.json` (pre format 2 export) waiting for this.
 
 ## TODO — server (inventree.local)
 
