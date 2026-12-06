@@ -29,6 +29,8 @@ and push to an InvenTree instance, so parts/BOMs can be moved between instances.
 - `api/json_to_inv-parts.py` — push the JSON back into an instance
 - `api/inv-companies2json.py`, `api/json2inv-companies.py` — companies pull/push
 - `api/rm-inv-*.py` — delete parts/categories/companies from an instance
+- `api/migrate-format1.py` — one-off, offline: rewrite an old (pre format 2) `data/` tree into format 2 (tested 2026-12-06
+  on the demo data of 3a2c8fd^/2e62b36^ and by a push + pull round trip of converted data; see its header)
 - `data/parameters/` — parameter templates + selection lists (pulled by both pull scripts, pushed on demand)
 - `Parts_JSON.md` — JSON formats; `api_documentation.md` — script CLI usage
 - Level dirs: `0/` holds `category.json` files; level N parts depend only on parts at levels < N
